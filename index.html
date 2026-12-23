@@ -548,139 +548,49 @@
   .ve-studio {
     position: relative;
     width: 100%;
-    height: 690px;
+    height: 820px;
     overflow: hidden;
-    background: #EAECEF;
+    background: #2C2F33;
   }
-  .ve-studio > .wave-over { height: 86px; }
-  .ve-wall {
+  .ve-studio > .wave-over { height: 58px; }
+  .ve-studio-extend {
     position: absolute;
-    top: -24px;
-    left: -24px;
+    inset: -24px;
     width: calc(100% + 48px);
-    height: calc(100% - 140px);
+    height: calc(100% + 48px);
     object-fit: cover;
-    object-position: 38% 36%;
-    filter: saturate(0.08) brightness(1.04) contrast(0.92) blur(6.5px);
+    object-position: center 62%;
+    filter: blur(18px) brightness(0.68) contrast(1.04);
     z-index: 1;
-  }
-  .ve-wall-light {
-    position: absolute;
-    inset: 0;
-    z-index: 2;
     pointer-events: none;
-    background:
-      radial-gradient(ellipse 58% 66% at 14% 12%, rgba(255, 255, 255, 0.50) 0%, transparent 72%),
-      radial-gradient(ellipse 84% 76% at 50% 42%, transparent 42%, rgba(164, 168, 174, 0.24) 100%),
-      linear-gradient(180deg, rgba(210, 214, 218, 0.20) 0%, transparent 22%, rgba(140, 144, 150, 0.14) 74%, transparent 78%);
   }
-  .ve-slab {
+  .ve-studio-photo {
     position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 196px;
-    z-index: 3;
-    overflow: hidden;
-    box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.52);
-  }
-  .ve-slab-surface {
-    position: absolute;
-    inset: -6px;
-    background-image: url('assets/verde-studio-slab.jpg');
-    background-size: cover;
-    background-position: center top;
-    filter: brightness(1.22) contrast(0.84) saturate(0.06) blur(0.6px);
-    transform: perspective(680px) rotateX(18deg) scale(1.18);
-    transform-origin: center top;
-  }
-  .ve-slab-horizon {
-    position: absolute;
-    left: 0;
-    right: 0;
+    left: 50%;
     top: 0;
-    height: 34px;
-    background: linear-gradient(180deg, rgba(226, 229, 233, 0.56) 0%, rgba(226, 229, 233, 0) 100%);
-    pointer-events: none;
+    transform: translateX(-50%);
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 55%;
+    z-index: 2;
   }
-  .ve-slab-shade {
+  .ve-studio-vignette {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg,
-      rgba(128, 132, 138, 0.26) 0%,
-      rgba(235, 237, 240, 0.08) 12%,
-      rgba(255, 255, 255, 0.10) 30%,
-      rgba(11, 25, 20, 0.10) 50%,
-      rgba(11, 25, 20, 0.48) 68%,
-      rgba(11, 25, 20, 0.86) 86%,
-      #0B1914 100%
-    );
-  }
-  .ve-cast-shadow {
-    position: absolute;
-    left: 50%;
-    bottom: 94px;
-    width: 320px;
-    height: 34px;
-    transform: translateX(-14%) skewX(-34deg);
-    border-radius: 50%;
-    background: radial-gradient(ellipse at 22% 50%, rgba(36, 40, 46, 0.42) 0%, rgba(36, 40, 46, 0.16) 46%, transparent 78%);
-    filter: blur(5.5px);
-    z-index: 5;
-  }
-  .ve-ao-wide {
-    position: absolute;
-    left: 50%;
-    bottom: 90px;
-    transform: translateX(-50%);
-    width: 248px;
-    height: 28px;
-    border-radius: 50%;
-    background: radial-gradient(ellipse at 50% 50%, rgba(28, 32, 38, 0.50) 0%, rgba(28, 32, 38, 0.14) 55%, transparent 80%);
-    z-index: 5;
-  }
-  .ve-ao-core {
-    position: absolute;
-    left: 50%;
-    bottom: 95px;
-    transform: translateX(-50%);
-    width: 162px;
-    height: 13px;
-    border-radius: 50%;
-    background: radial-gradient(ellipse at 50% 50%, rgba(16, 18, 22, 0.72) 0%, transparent 76%);
-    z-index: 6;
-  }
-  .ve-caustic {
-    position: absolute;
-    left: 50%;
-    bottom: 89px;
-    transform: translateX(-6%);
-    width: 114px;
-    height: 16px;
-    border-radius: 50%;
-    background: radial-gradient(ellipse at 40% 50%, rgba(235, 192, 68, 0.28) 0%, transparent 75%);
-    filter: blur(4px);
-    z-index: 6;
-  }
-  .ve-bottle-img {
-    position: absolute;
-    left: 50%;
-    bottom: 97px;
-    transform: translateX(-50%);
-    height: 484px;
-    width: auto;
-    filter: brightness(1.01) contrast(1.05) saturate(1.04) drop-shadow(-6px 8px 18px rgba(42, 46, 52, 0.16));
-    z-index: 7;
+    z-index: 3;
+    pointer-events: none;
+    background: radial-gradient(ellipse 96% 90% at 50% 48%, transparent 62%, rgba(11, 20, 17, 0.28) 100%);
   }
   .ve-studio-fade {
     position: absolute;
     left: 0;
     right: 0;
     bottom: 0;
-    height: 100px;
+    height: 102px;
     z-index: 8;
     pointer-events: none;
-    background: linear-gradient(180deg, rgba(11, 25, 20, 0) 0%, rgba(11, 25, 20, 0.36) 36%, rgba(11, 25, 20, 0.80) 72%, #0B1914 100%);
+    background: linear-gradient(180deg, rgba(11, 25, 20, 0) 0%, rgba(11, 25, 20, 0.22) 34%, rgba(11, 25, 20, 0.72) 72%, #0B1914 100%);
   }
   .ve-overlay {
     position: relative;
@@ -1278,6 +1188,12 @@
 
     .werush-birds { left: max(56px, calc((100% - 1340px) / 2 + 40px)); }
 
+    .ve-studio-photo {
+      width: min(100%, 1340px);
+      height: 100%;
+      box-shadow: 0 0 90px rgba(0, 0, 0, 0.55);
+    }
+
     .site-footer {
       padding: 32px max(84px, calc((100% - 1340px) / 2 + 40px));
     }
@@ -1401,31 +1317,19 @@
     }
     .ve-studio { height: 500px; }
     .ve-studio > .wave-over { height: 34px; }
-    .ve-wall {
-      top: -18px;
-      left: -18px;
-      width: calc(100% + 36px);
-      height: calc(100% - 94px);
-      object-position: 34% 36%;
-      filter: saturate(0.08) brightness(1.04) contrast(0.92) blur(5.5px);
+    .ve-studio-extend { display: none; }
+    .ve-studio-photo {
+      left: 0;
+      top: 0;
+      transform: none;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 52%;
+      -webkit-mask-image: none;
+              mask-image: none;
     }
-    .ve-slab { height: 140px; }
-    .ve-slab-surface {
-      background-size: 620px 190px;
-      filter: brightness(1.22) contrast(0.84) saturate(0.06) blur(0.5px);
-      transform: perspective(480px) rotateX(18deg) scale(1.18);
-    }
-    .ve-slab-horizon { height: 24px; }
-    .ve-cast-shadow { bottom: 64px; width: 220px; height: 24px; transform: translateX(-16%) skewX(-34deg); }
-    .ve-ao-wide { bottom: 60px; width: 186px; height: 22px; }
-    .ve-ao-core { bottom: 64px; width: 122px; height: 10px; }
-    .ve-caustic { bottom: 60px; width: 86px; height: 12px; }
-    .ve-bottle-img {
-      bottom: 66px;
-      height: 368px;
-      filter: brightness(1.01) contrast(1.05) saturate(1.04) drop-shadow(-4px 6px 14px rgba(42, 46, 52, 0.16));
-    }
-    .ve-studio-fade { height: 74px; }
+    .ve-studio-fade { height: 82px; }
     .ve-overlay {
       position: relative;
       left: auto;
@@ -1800,22 +1704,13 @@
 
   <section class="ve-product">
     <div class="ve-studio">
-      <img src="assets/verde-studio-wall.jpg" alt="" class="ve-wall" loading="lazy" decoding="sync">
-      <div class="ve-wall-light"></div>
-      <div class="ve-slab">
-        <div class="ve-slab-surface"></div>
-        <div class="ve-slab-horizon"></div>
-        <div class="ve-slab-shade"></div>
-      </div>
+      <img src="assets/verde-studio-extend.jpg" alt="" class="ve-studio-extend" loading="lazy" decoding="sync">
+      <img src="assets/verde-snack-studio.jpg" alt="Garrafa 300 ml Snack Líquido sabor banana Verde Essência" class="ve-studio-photo" loading="lazy" decoding="sync">
+      <div class="ve-studio-vignette"></div>
       <svg class="wave-over" viewBox="0 0 1280 96" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M0,0 L1280,0 L1280,38 C900,100 420,4 0,68 Z" fill="#D5AE56"/>
         <path d="M0,0 L1280,0 L1280,26 C900,88 420,-8 0,56 Z" fill="#13382C"/>
       </svg>
-      <div class="ve-cast-shadow"></div>
-      <div class="ve-ao-wide"></div>
-      <div class="ve-ao-core"></div>
-      <div class="ve-caustic"></div>
-      <img src="assets/verde-bottle-300ml.png" alt="Garrafa 300 ml Snack Líquido sabor banana Verde Essência" class="ve-bottle-img" loading="lazy" decoding="sync">
       <div class="ve-studio-fade"></div>
     </div>
     <div class="ve-overlay reveal">
