@@ -1103,10 +1103,22 @@
     .about-photo { object-position: center 72%; transform: scale(1.03); }
     .about-scene:hover .about-photo { transform: scale(1.06); }
 
+    .ve-product {
+      background:
+        radial-gradient(ellipse 68% 82% at 50% 34%, #828593 0%, #4C4E58 52%, #24262C 88%, #181A1F 100%);
+    }
     .ve-product-bg {
-      object-position: 50% 24%;
-      transform: scale(1.24);
-      transform-origin: 46% 22%;
+      left: 50%;
+      right: auto;
+      width: 100%;
+      max-width: 1460px;
+      height: 100%;
+      object-fit: cover;
+      object-position: 45% 24%;
+      transform: translateX(-50%) scale(1.18);
+      transform-origin: 42% 22%;
+      mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 84%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 84%, transparent 100%);
     }
     .ve-overlay {
       left: max(58px, calc((100% - 1560px) / 2 + 40px));
@@ -1117,6 +1129,22 @@
     .ve-title { font-size: 46px; }
     .benefits-row { font-size: 16px; gap: 10px 12px; }
     .benefits-row span { padding: 8px 15px; }
+
+    .ck-3-photo-band {
+      background: linear-gradient(90deg, #F5F8FA 0%, #F8FBFD 26%, #F1F2F3 76%, #E5E6E7 100%);
+    }
+    .ck-3-bg {
+      left: 50%;
+      right: auto;
+      width: 100%;
+      max-width: 1480px;
+      height: 100%;
+      transform: translateX(-50%);
+      object-fit: cover;
+      object-position: center 54%;
+      mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+    }
 
     .sun-glow { right: max(60px, calc((100% - 1340px) / 2 + 26px)); }
     .kidzz-sun { right: max(98px, calc((100% - 1340px) / 2 + 64px)); }
@@ -1178,6 +1206,7 @@
 
     /* 1. HERO — mantém o encaixe EXATO de Da RAIZ para Sua MESA em escala */
     .hero { height: 680px; }
+    .hero-bg { filter: none; transform: none; }
     .signature-stage {
       top: 49%;
       transform: translate(-50%, -50%) scale(0.415);
@@ -1481,6 +1510,11 @@
       (function () {
         var v = document.getElementById('hero-video');
         if (!v) return;
+        v.muted = true;
+        v.defaultMuted = true;
+        v.playsInline = true;
+        v.setAttribute('muted', '');
+        v.setAttribute('playsinline', '');
         var mob = window.matchMedia('(max-width: 900px)').matches;
         v.poster = mob ? 'assets/hero-poster-mobile.jpg' : 'assets/hero-poster-4k.jpg';
         v.src = mob ? 'assets/video/hero-folha-mobile.mp4' : 'assets/video/hero-folha-4k.mp4';
@@ -1548,7 +1582,7 @@
       </div>
     </div>
     <div class="about-photo-wrap">
-      <img src="assets/hands-bananas.jpg" alt="Mãos segurando bananas selecionadas pela Leal" class="about-photo">
+      <img src="assets/hands-bananas.jpg" alt="Mãos segurando bananas selecionadas pela Leal" class="about-photo" loading="lazy" decoding="async">
       <div class="about-photo-fade"></div>
       <svg class="about-curve-edge" viewBox="0 0 104 780" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M0,0 L46,0 C112,220 -10,480 68,780 L0,780 Z" fill="#FAF7F0"/>
@@ -1570,7 +1604,7 @@
       <article class="bunch-item reveal">
         <div class="bunch-stage">
           <div class="soft-oval"></div>
-          <img src="assets/banana-prata.png" alt="Banana Prata" class="bunch-img">
+          <img src="assets/banana-prata.png" alt="Banana Prata" class="bunch-img" loading="lazy" decoding="async">
         </div>
         <div class="bunch-name-wrap">
           <h2 class="bunch-name">Prata</h2>
@@ -1582,7 +1616,7 @@
       <article class="bunch-item reveal">
         <div class="bunch-stage">
           <div class="soft-oval"></div>
-          <img src="assets/banana-caturra.png" alt="Banana Caturra" class="bunch-img">
+          <img src="assets/banana-caturra.png" alt="Banana Caturra" class="bunch-img" loading="lazy" decoding="async">
         </div>
         <div class="bunch-name-wrap">
           <h2 class="bunch-name">Caturra</h2>
@@ -1594,7 +1628,7 @@
       <article class="bunch-item reveal">
         <div class="bunch-stage">
           <div class="soft-oval"></div>
-          <img src="assets/banana-maca.png" alt="Banana Maçã" class="bunch-img">
+          <img src="assets/banana-maca.png" alt="Banana Maçã" class="bunch-img" loading="lazy" decoding="async">
         </div>
         <div class="bunch-name-wrap">
           <h2 class="bunch-name">Maçã</h2>
@@ -1633,7 +1667,7 @@
 
   <!-- 4. VERDE ESSÊNCIA & SNACK LÍQUIDO 300 ML -->
   <section class="ve-cosmos" id="verde-essencia">
-    <img src="assets/cosmos-poster-4k.jpg" alt="Filme conceito Verde Essência" class="cosmos-bg">
+    <img src="assets/cosmos-poster-4k.jpg" alt="Filme conceito Verde Essência" class="cosmos-bg" loading="lazy" decoding="async">
     <div class="cosmos-vignette"></div>
     <p class="cosmos-top-line">Nos confins do universo, nasce um novo conceito em nutrição.</p>
     <button type="button" class="cosmos-center-play" id="open-video-btn" aria-label="Assistir filme de apresentação da Verde Essência">
@@ -1649,13 +1683,13 @@
 
   <section class="ve-brand">
     <div class="ve-glow"></div>
-    <img src="assets/verde-logo-light-hd.png" alt="Verde Essência" class="ve-logo reveal">
+    <img src="assets/verde-logo-light-hd.png" alt="Verde Essência" class="ve-logo reveal" loading="lazy" decoding="async">
     <div class="ve-rule"></div>
     <h2 class="ve-manifesto reveal">O essencial da natureza,<br>do jeito que a vida pede.</h2>
   </section>
 
   <section class="ve-product">
-    <img src="assets/verde-bottle-hd.jpg" alt="Garrafa 300 ml Snack Líquido sabor banana Verde Essência" class="ve-product-bg">
+    <img src="assets/verde-bottle-hd.jpg" alt="Garrafa 300 ml Snack Líquido sabor banana Verde Essência" class="ve-product-bg" loading="lazy" decoding="async">
     <div class="ve-scrim"></div>
     <svg class="wave-over" viewBox="0 0 1280 96" xmlns="http://www.w3.org/2000/svg">
       <path d="M0,0 L1280,0 L1280,38 C900,100 420,4 0,68 Z" fill="#D5AE56"/>
@@ -1683,13 +1717,13 @@
   <!-- 5. KIDZZ & BANANA KIDS -->
   <section class="kidzz-1" id="kidzz">
     <div class="sun-glow"></div>
-    <img src="assets/kidzz-sun.png" alt="Sol ilustrado" class="kidzz-sun parallax" data-speed="0.06">
-    <img src="assets/kidzz-cloud.png" alt="" class="wc-cloud wc-1 parallax" data-speed="0.04">
-    <img src="assets/kidzz-cloud.png" alt="" class="wc-cloud wc-2 parallax" data-speed="0.08">
-    <img src="assets/kidzz-cloud.png" alt="" class="wc-cloud wc-3 parallax" data-speed="0.05">
+    <img src="assets/kidzz-sun.png" alt="Sol ilustrado" class="kidzz-sun parallax" data-speed="0.06" loading="lazy" decoding="async">
+    <img src="assets/kidzz-cloud.png" alt="" class="wc-cloud wc-1 parallax" data-speed="0.04" loading="lazy" decoding="async">
+    <img src="assets/kidzz-cloud.png" alt="" class="wc-cloud wc-2 parallax" data-speed="0.08" loading="lazy" decoding="async">
+    <img src="assets/kidzz-cloud.png" alt="" class="wc-cloud wc-3 parallax" data-speed="0.05" loading="lazy" decoding="async">
 
     <p class="kidzz-kicker">Marca desenvolvida para oferecer o melhor</p>
-    <img src="assets/kidzz-logo-hd.png" alt="Kidzz" class="kidzz-logo-left reveal">
+    <img src="assets/kidzz-logo-hd.png" alt="Kidzz" class="kidzz-logo-left reveal" loading="lazy" decoding="async">
 
     <div class="slogan-right reveal">
       <h2 class="slogan-text">Lanchinho<br>prático e<br><span class="slogan-word-ul">divertido!<svg class="smile-ul" viewBox="0 0 210 26" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="M6,6 Q105,30 204,6" fill="none" stroke="#FFD433" stroke-width="7.5" stroke-linecap="round"/></svg></span></h2>
@@ -1701,19 +1735,19 @@
       <path d="M0,164 C340,106 640,90 960,122 C1120,138 1220,150 1280,160 L1280,220 L0,220 Z" fill="#F9BE2B"/>
     </svg>
     <div class="squad-shadow"></div>
-    <img src="assets/banana-kids-mascot.png" alt="Turminha de bananas Kidzz" class="banana-squad-center">
+    <img src="assets/banana-kids-mascot.png" alt="Turminha de bananas Kidzz" class="banana-squad-center" loading="lazy" decoding="async">
   </section>
 
   <section class="kidzz-2">
-    <img src="assets/banana-kids-logo.png" alt="Banana Kids" class="bkids-logo-mob reveal">
-    <img src="assets/banana-kids-pack-hd.jpg" alt="Pote transparente com bananas selecionadas Banana Kids" class="pack-bg">
+    <img src="assets/banana-kids-logo.png" alt="Banana Kids" class="bkids-logo-mob reveal" loading="lazy" decoding="async">
+    <img src="assets/banana-kids-pack-hd.jpg" alt="Pote transparente com bananas selecionadas Banana Kids" class="pack-bg" loading="lazy" decoding="async">
     <div class="pack-blend"></div>
     <svg class="wave-over" viewBox="0 0 1280 86" xmlns="http://www.w3.org/2000/svg">
       <path d="M0,0 L1280,0 L1280,32 C920,90 420,4 0,62 Z" fill="#FFF7D6"/>
       <path d="M0,0 L1280,0 L1280,20 C920,78 420,-8 0,50 Z" fill="#F9BE2B"/>
     </svg>
     <div class="pack-copy-side reveal">
-      <img src="assets/banana-kids-logo.png" alt="Banana Kids" class="bkids-logo">
+      <img src="assets/banana-kids-logo.png" alt="Banana Kids" class="bkids-logo" loading="lazy" decoding="async">
       <h3 class="pack-title">Nem grande,<br><span>nem pequena!</span></h3>
       <p class="pack-desc">O tamanho perfeito para a hora do lanche virar festa.</p>
       <a href="https://wa.me/5551996015945?text=Ol%C3%A1!%20Gostaria%20de%20cotar%20a%20linha%20Banana%20Kids." target="_blank" rel="noopener noreferrer" class="pack-cta">Falar sobre Banana Kids →</a>
@@ -1730,11 +1764,11 @@
     <div class="ck-1-inner">
       <div class="ck-mascot-wrap reveal">
         <div class="soft-disc"></div>
-        <img src="assets/chips-mascot-hd.png" alt="Mascote Chips King" class="ck-mascot">
+        <img src="assets/chips-mascot-hd.png" alt="Mascote Chips King" class="ck-mascot" loading="lazy" decoding="async">
       </div>
       <div class="ck-1-brand reveal">
         <p class="ck-kicker">Marca desenvolvida para oferecer o melhor</p>
-        <img src="assets/chips-logo-hd.png" alt="Chips King" class="ck-logo">
+        <img src="assets/chips-logo-hd.png" alt="Chips King" class="ck-logo" loading="lazy" decoding="async">
       </div>
     </div>
   </section>
@@ -1746,14 +1780,14 @@
 
   <section class="ck-2">
     <div class="ck-2-glow"></div>
-    <img src="assets/chips-eagle.png" alt="Brasão Chips King" class="ck-eagle reveal">
+    <img src="assets/chips-eagle.png" alt="Brasão Chips King" class="ck-eagle reveal" loading="lazy" decoding="async">
     <p class="ck-2-line reveal">O reinado do sabor autêntico.</p>
     <div class="ck-2-hair"></div>
   </section>
 
   <!-- Foto das chips 100% desobstruída! -->
   <section class="ck-3-photo-band">
-    <img src="assets/chips-bowl-editorial.jpg" alt="Banana chips douradas Chips King" class="ck-3-bg">
+    <img src="assets/chips-bowl-editorial.jpg" alt="Banana chips douradas Chips King" class="ck-3-bg" loading="lazy" decoding="async">
     <svg class="wave-over" viewBox="0 0 1280 96" xmlns="http://www.w3.org/2000/svg">
       <path d="M0,0 L1280,0 L1280,36 C920,98 420,4 0,68 Z" fill="#D5AE56"/>
       <path d="M0,0 L1280,0 L1280,24 C920,86 420,-8 0,56 Z" fill="#0F3E5E"/>
@@ -1793,7 +1827,7 @@
   <section class="act-sabor" id="sabor-mais">
     <div class="sabor-inner-frame"></div>
     <p class="kicker">Marca desenvolvida para oferecer o melhor</p>
-    <img src="assets/sabor-logo.png" alt="Sabor+" class="sabor-logo reveal">
+    <img src="assets/sabor-logo.png" alt="Sabor+" class="sabor-logo reveal" loading="lazy" decoding="async">
     <div class="sabor-rule"></div>
     <p class="sabor-sub reveal">Seleção especial.</p>
   </section>
@@ -1809,23 +1843,23 @@
     <div class="enso-ring-2"></div>
     <p class="kicker">Marca desenvolvida para oferecer o melhor</p>
     <div class="itdk-stage reveal">
-      <img src="assets/itdk-logo.png" alt="ITADAKIMASU — ITDK" class="itdk-logo">
-      <img src="assets/itdk-cat.png" alt="Maneki-neko ITADAKIMASU" class="itdk-cat">
+      <img src="assets/itdk-logo.png" alt="ITADAKIMASU — ITDK" class="itdk-logo" loading="lazy" decoding="async">
+      <img src="assets/itdk-cat.png" alt="Maneki-neko ITADAKIMASU" class="itdk-cat" loading="lazy" decoding="async">
     </div>
     <span class="dev-whisper">Em desenvolvimento</span>
   </section>
 
   <!-- 9. weRush -->
   <section class="act-werush" id="werush">
-    <img src="assets/werush-sky.jpg" alt="Céu azul e nuvens — weRush" class="sky-bg">
+    <img src="assets/werush-sky.jpg" alt="Céu azul e nuvens — weRush" class="sky-bg" loading="lazy" decoding="async">
     <div class="sky-scrim"></div>
-    <img src="assets/werush-birds-hd.png" alt="" class="werush-birds parallax" data-speed="-0.06" data-rot="-10deg">
+    <img src="assets/werush-birds-hd.png" alt="" class="werush-birds parallax" data-speed="-0.06" data-rot="-10deg" loading="lazy" decoding="async">
     <svg class="wave-over" viewBox="0 0 1280 92" xmlns="http://www.w3.org/2000/svg">
       <path d="M0,0 L1280,0 L1280,34 C900,98 420,4 0,66 Z" fill="#BA282E"/>
       <path d="M0,0 L1280,0 L1280,22 C900,86 420,-8 0,54 Z" fill="#F8F4EC"/>
     </svg>
     <p class="kicker">Marca desenvolvida para oferecer o melhor</p>
-    <img src="assets/werush-white.png" alt="weRush" class="werush-logo reveal">
+    <img src="assets/werush-white.png" alt="weRush" class="werush-logo reveal" loading="lazy" decoding="async">
     <p class="werush-tagline reveal">Juntos. Sem limites.</p>
     <span class="dev-whisper">Em desenvolvimento</span>
     <svg class="wave-over-bottom" viewBox="0 0 1280 76" xmlns="http://www.w3.org/2000/svg">
@@ -1871,7 +1905,7 @@
 
   <footer class="site-footer">
     <div class="footer-left">
-      <img src="assets/leal-logo-light.png" alt="Leal Comércio e Transporte">
+      <img src="assets/leal-logo-light.png" alt="Leal Comércio e Transporte" loading="lazy" decoding="async">
       <span>© 2026 Leal Comércio e Transporte</span>
     </div>
     <div class="footer-placeholders">
