@@ -901,16 +901,57 @@
     color: #F4EFE3;
     padding: 36px 24px 48px;
   }
-  /* Halo escuro removido — águia Ouro Vivo limpa sem sombra */
+  /* Halo escuro removido — águia Ouro Vivo limpa sem sombra + piscadinha ao passar na tela */
   .ck-2-glow {
     display: none;
   }
-  .ck-eagle {
+  .ck-eagle-wrap {
     position: relative;
     z-index: 2;
     width: 196px;
-    height: auto;
     margin: 0 0 32px;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .ck-eagle-inner {
+    position: relative;
+    width: 100%;
+    transform-origin: 50% 62%;
+  }
+  .ck-eagle {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .ck-eagle-blink {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .ck-eagle-wrap.is-winking .ck-eagle-inner {
+    animation: ckEagleTilt 0.72s cubic-bezier(0.34, 1.45, 0.5, 1) forwards;
+  }
+  .ck-eagle-wrap.is-winking .ck-eagle-blink {
+    animation: ckEagleBlink 0.72s ease-in-out forwards;
+  }
+  @keyframes ckEagleBlink {
+    0%   { opacity: 0; }
+    16%  { opacity: 1; }
+    64%  { opacity: 1; }
+    82%  { opacity: 0; }
+    100% { opacity: 0; }
+  }
+  @keyframes ckEagleTilt {
+    0%   { transform: rotate(0deg) scale(1); }
+    24%  { transform: rotate(-3.2deg) scale(1.035); }
+    66%  { transform: rotate(-2.2deg) scale(1.028); }
+    100% { transform: rotate(0deg) scale(1); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ck-eagle-wrap.is-winking .ck-eagle-inner,
+    .ck-eagle-wrap.is-winking .ck-eagle-blink { animation: none; }
   }
   .ck-2-line { position: relative; z-index: 2; font-family: 'Playfair Display', 'Georgia', serif; font-size: 27px; font-weight: 500; font-style: italic; letter-spacing: 0.02em; line-height: 1.35; color: #FAF4E2; text-transform: none; text-shadow: 0 3px 16px rgba(8, 36, 66, 0.42); max-width: 680px; }
   .ck-2-hair { position: relative; z-index: 2; width: 64px; height: 2.5px; background: #FFD028; margin-top: 26px; border-radius: 999px; }
@@ -1623,7 +1664,7 @@
 
     .ck-2 { height: 390px; padding: 36px 24px; }
     .ck-2-glow { display: none; }
-    .ck-eagle { width: 136px; margin: 0 0 24px; }
+    .ck-eagle-wrap { width: 136px; margin: 0 0 24px; }
     .ck-2-line { font-size: 21px; }
 
     .ck-3-photo-band { height: 280px; }

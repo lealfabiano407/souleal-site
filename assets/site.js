@@ -132,4 +132,42 @@
     drawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeDrawer));
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDrawer(); });
   }
+
+  // 7. Chips King eagle wink when scrolling past (and on click/tap)
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const eagleWraps = document.querySelectorAll('.ck-eagle-wrap');
+  if (eagleWraps.length && !reduceMotion) {
+    const triggerWink = (wrap) => {
+      wrap.classList.remove('is-winking');
+      void wrap.offsetWidth;
+      wrap.classList.add('is-winking');
+    };
+    eagleWraps.forEach((wrap) => {
+      wrap.addEventListener('animationend', (e) => {
+        if (e.animationName === 'ckEagleBlink') wrap.classList.remove('is-winking');
+      });
+      wrap.addEventListener('click', () => triggerWink(wrap));
+    });
+    if ('IntersectionObserver' in window) {
+      const timers = new WeakMap();
+      const winkObs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          const el = entry.target;
+          if (entry.isIntersecting) {
+            if (!el.dataset.winkDone) {
+              el.dataset.winkDone = '1';
+              const tid = setTimeout(() => triggerWink(el), 360);
+              timers.set(el, tid);
+            }
+          } else {
+            const tid = timers.get(el);
+            if (tid) clearTimeout(tid);
+            delete el.dataset.winkDone;
+            el.classList.remove('is-winking');
+          }
+        });
+      }, { threshold: 0.45 });
+      eagleWraps.forEach((wrap) => winkObs.observe(wrap));
+    }
+  }
 })();
