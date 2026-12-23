@@ -1368,7 +1368,7 @@
     .hero-bg { filter: none; transform: translate3d(0, 0, 0); will-change: transform; }
     .signature-stage {
       top: 49%;
-      transform: translate(-50%, -50%) scale(0.415);
+      transform: translate(-50%, -50%) scale(0.49);
       transform-origin: center center;
     }
     .origin-line {
