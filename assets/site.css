@@ -901,19 +901,19 @@
     color: #F4EFE3;
     padding: 36px 24px 48px;
   }
-  /* Halo escuro removido — a sombra agora vem apenas no contorno externo da própria imagem */
+  /* Halo escuro removido — águia Ouro Vivo limpa sem sombra */
   .ck-2-glow {
     display: none;
   }
   .ck-eagle {
     position: relative;
     z-index: 2;
-    width: 242px;
+    width: 196px;
     height: auto;
-    margin: -20px 0 0;
+    margin: 0 0 32px;
   }
   .ck-2-line { position: relative; z-index: 2; font-family: 'Playfair Display', 'Georgia', serif; font-size: 27px; font-weight: 500; font-style: italic; letter-spacing: 0.02em; line-height: 1.35; color: #FAF4E2; text-transform: none; text-shadow: 0 3px 16px rgba(8, 36, 66, 0.42); max-width: 680px; }
-  .ck-2-hair { position: relative; z-index: 2; width: 64px; height: 2px; background: rgba(255, 214, 96, 0.92); margin-top: 26px; border-radius: 999px; box-shadow: 0 2px 8px rgba(8, 36, 66, 0.36); }
+  .ck-2-hair { position: relative; z-index: 2; width: 64px; height: 2.5px; background: #FFD028; margin-top: 26px; border-radius: 999px; }
 
   /* Ato 3: Foto em cima 100% LIVRE + slogan em faixa sólida elegante ABAIXO (zero texto cobrindo chips!) */
   .ck-3-photo-band {
@@ -1623,7 +1623,7 @@
 
     .ck-2 { height: 390px; padding: 36px 24px; }
     .ck-2-glow { display: none; }
-    .ck-eagle { width: 168px; margin: -14px 0 2px; }
+    .ck-eagle { width: 136px; margin: 0 0 24px; }
     .ck-2-line { font-size: 21px; }
 
     .ck-3-photo-band { height: 280px; }
