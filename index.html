@@ -665,6 +665,7 @@
     overflow: hidden;
     background: #FFF6DC;
   }
+  .kidzz-2 > .wave-over { height: 112px; }
   .pack-bg {
     position: absolute;
     right: 26px;
@@ -1206,7 +1207,7 @@
 
     /* 1. HERO — mantém o encaixe EXATO de Da RAIZ para Sua MESA em escala */
     .hero { height: 680px; }
-    .hero-bg { filter: none; transform: none; }
+    .hero-bg { filter: none; transform: translate3d(0, 0, 0); will-change: transform; }
     .signature-stage {
       top: 49%;
       transform: translate(-50%, -50%) scale(0.415);
@@ -1376,9 +1377,10 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 46px 0 32px;
+      padding: 64px 0 32px;
       background: #FFF6DC;
     }
+    .kidzz-2 > .wave-over { height: 54px; }
     .bkids-logo-mob {
       display: block;
       position: relative;
@@ -1520,8 +1522,8 @@
         v.setAttribute('muted', '');
         v.setAttribute('playsinline', '');
         var mob = window.matchMedia('(max-width: 900px)').matches;
-        v.poster = mob ? 'assets/hero-poster-mobile.jpg' : 'assets/hero-poster-4k.jpg';
-        v.src = mob ? 'assets/video/hero-folha-mobile.mp4' : 'assets/video/hero-folha-4k.mp4';
+        v.poster = mob ? 'assets/hero-poster-mobile-v2.jpg' : 'assets/hero-poster-4k.jpg';
+        v.src = mob ? 'assets/video/hero-folha-mobile-v2.mp4' : 'assets/video/hero-folha-4k.mp4';
         if (!(navigator.connection && navigator.connection.saveData)) {
           v.preload = 'auto';
         }
@@ -1746,9 +1748,18 @@
     <img src="assets/banana-kids-logo.png" alt="Banana Kids" class="bkids-logo-mob reveal" loading="lazy" decoding="async">
     <img src="assets/banana-kids-pack-hd.jpg" alt="Pote transparente com bananas selecionadas Banana Kids" class="pack-bg" loading="lazy" decoding="async">
     <div class="pack-blend"></div>
-    <svg class="wave-over" viewBox="0 0 1280 86" xmlns="http://www.w3.org/2000/svg">
-      <path d="M0,0 L1280,0 L1280,32 C920,90 420,4 0,62 Z" fill="#FFF7D6"/>
-      <path d="M0,0 L1280,0 L1280,20 C920,78 420,-8 0,50 Z" fill="#F9BE2B"/>
+    <svg class="wave-over" viewBox="0 0 1280 126" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Fundo suave da colina amarela descendo em onda -->
+      <path d="M0,0 L1280,0 L1280,44 C1060,96 820,8 560,64 C320,116 140,68 0,90 Z" fill="#FFE8A3" opacity="0.72"/>
+      <path d="M0,0 L1280,0 L1280,32 C1040,86 800,-4 540,54 C300,108 130,54 0,76 Z" fill="#F9BE2B"/>
+      <!-- Fita azul-céu sutil ecoando o topo do Kidzz -->
+      <path d="M0,84 C160,62 340,122 610,66 C870,12 1080,98 1280,48" fill="none" stroke="#35B5F5" stroke-width="3.5" stroke-linecap="round" opacity="0.72"/>
+      <!-- Fita verde-folha principal dando ritmo e contraste -->
+      <path d="M0,96 C210,128 410,36 690,74 C940,108 1120,66 1280,60" fill="none" stroke="#2F9648" stroke-width="6" stroke-linecap="round"/>
+      <!-- Linha tangerina fina acompanhando a energia do logo Kidzz -->
+      <path d="M0,108 C220,136 430,48 705,86 C955,120 1135,78 1280,72" fill="none" stroke="#F3921B" stroke-width="3.2" stroke-linecap="round" opacity="0.92"/>
+      <!-- Trilha tracejada lúdica abraçando a curva dourada -->
+      <path d="M10,64 C165,44 335,96 555,44 C810,-16 1045,74 1270,22" fill="none" stroke="#FFF9E6" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="10 15" opacity="0.9"/>
     </svg>
     <div class="pack-copy-side reveal">
       <img src="assets/banana-kids-logo.png" alt="Banana Kids" class="bkids-logo" loading="lazy" decoding="async">
@@ -1946,13 +1957,16 @@
       const topbar = document.getElementById('topbar');
       const waFab = document.getElementById('wa-fab');
 
-      // 1. Sticky topbar + floating WhatsApp button + subtle parallax
+      // 1. Sticky topbar + floating WhatsApp button + subtle parallax (rAF + desktop only)
       const parallaxEls = Array.from(document.querySelectorAll('.parallax'));
-      const onScroll = () => {
+      const isMobileView = () => window.matchMedia('(max-width: 900px)').matches;
+      let scrollTicking = false;
+      const updateScroll = () => {
+        scrollTicking = false;
         const y = window.scrollY;
         if (topbar) topbar.classList.toggle('scrolled', y > 40);
         if (waFab) waFab.classList.toggle('visible', y > 500);
-        if (!prefersReduced) {
+        if (!prefersReduced && !isMobileView()) {
           parallaxEls.forEach((el) => {
             const pRect = el.parentElement.getBoundingClientRect();
             const speed = parseFloat(el.dataset.speed || '0.05');
@@ -1963,8 +1977,14 @@
           });
         }
       };
+      const onScroll = () => {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          requestAnimationFrame(updateScroll);
+        }
+      };
       window.addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
+      updateScroll();
 
       // 2. Smooth scroll reveals
       if (!prefersReduced && 'IntersectionObserver' in window) {
