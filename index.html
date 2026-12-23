@@ -1086,6 +1086,76 @@
   .mobile-drawer a:last-child { border-bottom: none; color: #FFD833; }
   .bkids-logo-mob { display: none; }
 
+  /* =========================================================
+     TELAS LARGAS / FULL HD (min-width: 1400px — 1920x1080+)
+     Mantém 1280–1399px (notebook) e <=900px (celular) 100% intactos!
+     Fundos, vídeos, nuvens e ondas continuam de borda a borda.
+     ========================================================= */
+  @media (min-width: 1400px) {
+    .hero { height: clamp(860px, 100vh, 1040px); }
+    .topbar { padding: 0 max(60px, calc((100% - 1340px) / 2 + 40px)); }
+
+    .about-content {
+      width: 50%;
+      padding: 74px 48px 74px max(84px, calc((100% - 1340px) / 2 + 40px));
+    }
+    .about-photo-wrap { width: 52%; }
+    .about-photo { object-position: center 72%; transform: scale(1.03); }
+    .about-scene:hover .about-photo { transform: scale(1.06); }
+
+    .ve-product-bg {
+      object-position: 50% 24%;
+      transform: scale(1.24);
+      transform-origin: 46% 22%;
+    }
+    .ve-overlay {
+      left: max(58px, calc((100% - 1560px) / 2 + 40px));
+      right: max(58px, calc((100% - 1560px) / 2 + 40px));
+      gap: 32px;
+    }
+    .ve-copy { max-width: 520px; }
+    .ve-title { font-size: 46px; }
+    .benefits-row { font-size: 16px; gap: 10px 12px; }
+    .benefits-row span { padding: 8px 15px; }
+
+    .sun-glow { right: max(60px, calc((100% - 1340px) / 2 + 26px)); }
+    .kidzz-sun { right: max(98px, calc((100% - 1340px) / 2 + 64px)); }
+    .wc-1 { left: max(48px, calc((100% - 1340px) / 2 + 28px)); }
+    .wc-2 { left: calc(50% - 220px); }
+    .wc-3 { left: calc(50% + 185px); }
+    .kidzz-logo-left { left: max(74px, calc((100% - 1340px) / 2 + 40px)); }
+    .slogan-right { right: max(34px, calc((100% - 1340px) / 2 + 34px)); }
+
+    .pack-copy-side { left: max(68px, calc((100% - 1340px) / 2 + 40px)); }
+    .pack-bg {
+      right: max(26px, calc((100% - 1340px) / 2 + 20px));
+      mask-image:
+        linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.20) 9%, rgba(0,0,0,0.70) 18%, #000 26%, #000 84%, rgba(0,0,0,0.55) 93%, transparent 100%),
+        linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.55) 10%, #000 22%);
+      -webkit-mask-image:
+        linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.20) 9%, rgba(0,0,0,0.70) 18%, #000 26%, #000 84%, rgba(0,0,0,0.55) 93%, transparent 100%),
+        linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.55) 10%, #000 22%);
+    }
+    .pack-blend {
+      background: linear-gradient(180deg, #FFF6DC 0%, rgba(255, 246, 220, 0.14) 14%, transparent 26%);
+    }
+
+    .ck-3-caption-band {
+      padding: 62px max(58px, calc((100% - 1340px) / 2 + 40px)) 104px;
+    }
+
+    .sabor-inner-frame {
+      left: max(44px, calc((100% - 1340px) / 2 + 44px));
+      right: max(44px, calc((100% - 1340px) / 2 + 44px));
+    }
+
+    .werush-birds { left: max(56px, calc((100% - 1340px) / 2 + 40px)); }
+
+    .site-footer {
+      padding: 32px max(84px, calc((100% - 1340px) / 2 + 40px));
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .scroll-btn { animation: none; }
     .js-anim .reveal { opacity: 1; transform: none; }
