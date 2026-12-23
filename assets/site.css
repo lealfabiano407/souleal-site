@@ -457,18 +457,33 @@
   }
   .cosmos-top-line {
     position: absolute;
-    top: 52px;
+    top: 40px;
     left: 0;
     right: 0;
     text-align: center;
     z-index: 4;
-    font-family: 'Fraunces', 'Georgia', serif;
-    font-size: 28px;
-    font-style: italic;
-    color: rgba(250, 245, 230, 0.94);
-    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.72);
-    padding: 0 48px;
+    font-family: 'Exo 2', 'Inter', sans-serif;
+    text-transform: uppercase;
+    text-shadow: 0 4px 24px rgba(0, 0, 0, 0.92), 0 0 26px rgba(255, 210, 110, 0.22);
+    padding: 0 40px;
   }
+  .cosmos-l1 {
+    display: block;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0.26em;
+    color: rgba(235, 244, 255, 0.90);
+    margin-bottom: 8px;
+  }
+  .cosmos-l2 {
+    display: block;
+    font-size: 40px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    line-height: 1.14;
+    color: #FFFFFF;
+  }
+  .cosmos-l2 b { color: #FACE48; font-weight: 800; }
   .cosmos-center-play {
     position: absolute;
     left: 50%;
@@ -1438,7 +1453,10 @@
 
     /* 4. VERDE ESSÊNCIA */
     .ve-cosmos { height: 420px; }
-    .cosmos-top-line { top: 30px; font-size: 19px; line-height: 1.35; padding: 0 22px; }
+    .cosmos-top-line { top: 24px; padding: 0 18px; }
+    .cosmos-l1 { font-size: 11px; letter-spacing: 0.20em; margin-bottom: 5px; }
+    .cosmos-l2 { font-size: 21px; letter-spacing: 0.04em; line-height: 1.18; }
+    .cosmos-center-play { top: 58%; }
     .play-ring { width: 72px; height: 72px; }
     .play-ring svg { width: 22px; height: 22px; }
     .play-caption { font-size: 11px; letter-spacing: 0.14em; }
