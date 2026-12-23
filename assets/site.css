@@ -1502,34 +1502,34 @@
     .ve-cta { width: 100%; justify-content: center; padding: 15px 22px; font-size: 14.5px; }
 
     /* 5. KIDZZ & BANANA KIDS — sem translateX para nunca conflitar com .reveal! */
-    .kidzz-1 { height: 670px; }
+    .kidzz-1 { height: 640px; }
     .sun-glow { right: 8px; top: 8px; width: 120px; height: 120px; }
     .kidzz-sun { right: 16px; top: 18px; width: 92px; }
     .wc-1 { left: 10px; top: 28px; width: 104px; }
-    .wc-2 { left: auto; right: 20px; top: 164px; width: 82px; opacity: 0.64; }
+    .wc-2 { left: auto; right: 16px; top: 180px; width: 80px; opacity: 0.64; }
     .wc-3 { display: none; }
-    .kidzz-kicker { top: 112px; font-size: 10px; letter-spacing: 0.12em; padding: 0 20px; }
+    .kidzz-kicker { top: 130px; font-size: 10px; letter-spacing: 0.12em; padding: 0 20px; }
     .kidzz-logo-left {
       left: 0;
       right: 0;
-      top: 204px;
+      top: 196px;
       margin: 0 auto;
-      width: 248px;
+      width: 244px;
     }
     .slogan-right {
-      right: 10px;
+      right: 12px;
       left: auto;
-      top: 372px;
+      top: 356px;
       margin: 0;
-      width: 162px;
+      width: 160px;
       text-align: center;
     }
     .slogan-text { font-size: 20px; line-height: 1.08; }
     .slogan-word-ul { padding-bottom: 10px; }
     .smile-ul { height: 11px; bottom: -1px; }
-    .hill-base { height: 132px; }
-    .squad-shadow { left: 42%; bottom: 26px; width: 280px; height: 22px; }
-    .banana-squad-center { left: 42%; bottom: 30px; width: 300px; }
+    .hill-base { height: 126px; }
+    .squad-shadow { left: 42%; bottom: 24px; width: 272px; height: 22px; }
+    .banana-squad-center { left: 42%; bottom: 28px; width: 292px; }
 
     .kidzz-2 {
       height: auto;
