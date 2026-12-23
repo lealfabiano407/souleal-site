@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/assets/kidzz-logo-hd.webp" type="image/webp" fetchpriority="high">
-<link rel="stylesheet" href="/assets/site.css?v=16">
+<link rel="stylesheet" href="/assets/site.css?v=17">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -183,7 +183,10 @@
   <h1 class="sr-only">Kidzz e Banana Kids</h1>
   <section class="kidzz-1" id="kidzz">
     <div class="sun-glow"></div>
-    <img src="/assets/kidzz-sun.webp" alt="Sol ilustrado" class="kidzz-sun parallax" data-speed="0.06" loading="lazy" decoding="async" width="520" height="509">
+    <div class="kidzz-sun parallax" data-speed="0.06" aria-hidden="true">
+      <img src="/assets/kidzz-sun-rays.webp" alt="" class="kidzz-sun-layer kidzz-sun-rays" loading="lazy" decoding="async" width="520" height="509">
+      <img src="/assets/kidzz-sun-core.webp" alt="" class="kidzz-sun-layer" loading="lazy" decoding="async" width="520" height="509">
+    </div>
     <img src="/assets/kidzz-cloud.webp" alt="" class="wc-cloud wc-1 parallax" data-speed="0.04" loading="lazy" decoding="async" width="640" height="381">
     <img src="/assets/kidzz-cloud.webp" alt="" class="wc-cloud wc-2 parallax" data-speed="0.08" loading="lazy" decoding="async" width="640" height="381">
     <img src="/assets/kidzz-cloud.webp" alt="" class="wc-cloud wc-3 parallax" data-speed="0.05" loading="lazy" decoding="async" width="640" height="381">
@@ -201,7 +204,12 @@
       <path d="M0,164 C340,106 640,90 960,122 C1120,138 1220,150 1280,160 L1280,220 L0,220 Z" fill="#F9BE2B"/>
     </svg>
     <div class="squad-shadow"></div>
-    <img src="/assets/banana-kids-mascot.webp" alt="Turminha de bananas Kidzz" class="banana-squad-center" loading="lazy" decoding="async" width="400" height="280">
+    <div class="banana-squad-center">
+      <div class="squad-inner">
+        <img src="/assets/banana-kids-body-hd.webp" alt="Turminha de bananas Kidzz" class="squad-body" loading="lazy" decoding="async" width="960" height="666">
+        <img src="/assets/banana-kids-arm-hd.webp" alt="" aria-hidden="true" class="squad-arm" loading="eager" decoding="async" width="960" height="666">
+      </div>
+    </div>
   </section>
 
   <section class="kidzz-2">
@@ -273,6 +281,6 @@
   </a>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="/assets/site.js?v=3"></script>
+  <script src="/assets/site.js?v=4"></script>
 </body>
 </html>

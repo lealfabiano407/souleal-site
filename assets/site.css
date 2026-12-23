@@ -740,7 +740,10 @@
     overflow: hidden;
   }
   .sun-glow { position: absolute; right: 60px; top: 32px; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 240, 140, 0.52) 0%, rgba(255, 218, 70, 0.18) 48%, transparent 72%); z-index: 1; }
-  .kidzz-sun { position: absolute; right: 98px; top: 60px; width: 184px; height: auto; z-index: 2; filter: drop-shadow(0 0 28px rgba(255, 216, 64, 0.55)); transition: transform 0.2s linear; }
+  .kidzz-sun { position: absolute; right: 98px; top: 60px; width: 184px; aspect-ratio: 520 / 509; z-index: 2; filter: drop-shadow(0 0 28px rgba(255, 216, 64, 0.55)); transition: transform 0.2s linear; }
+  .kidzz-sun-layer { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .kidzz-sun-rays { transform-origin: 50.7% 48.9%; animation: kidzzSunSpin 56s linear infinite; will-change: transform; }
+  @keyframes kidzzSunSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
   .wc-cloud { position: absolute; height: auto; z-index: 2; transition: transform 0.2s linear; }
   .wc-1 { left: 48px; top: 62px; width: 196px; opacity: 0.90; }
   .wc-2 { left: 410px; top: 170px; width: 165px; opacity: 0.72; }
@@ -748,7 +751,32 @@
   .kidzz-kicker { position: absolute; top: 118px; left: 0; right: 0; text-align: center; font-size: 13px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(6, 62, 24, 0.80); z-index: 5; }
   .kidzz-logo-left { position: absolute; left: 74px; top: 232px; width: 444px; height: auto; z-index: 7; filter: drop-shadow(0 16px 26px rgba(8, 72, 122, 0.24)); }
   .squad-shadow { position: absolute; left: 50%; transform: translateX(-50%); bottom: 66px; width: 440px; height: 36px; border-radius: 50%; background: radial-gradient(ellipse at 50% 50%, rgba(124, 72, 0, 0.34) 0%, rgba(124, 72, 0, 0.12) 55%, transparent 78%); z-index: 5; }
-  .banana-squad-center { position: absolute; left: 50%; transform: translateX(-50%); bottom: 72px; width: 470px; height: auto; z-index: 6; filter: drop-shadow(0 10px 14px rgba(96, 56, 0, 0.16)); }
+  .banana-squad-center { position: absolute; left: 50%; transform: translateX(-50%); bottom: 72px; width: 470px; z-index: 6; filter: drop-shadow(0 10px 14px rgba(96, 56, 0, 0.16)); cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
+  .squad-inner { position: relative; width: 100%; transform-origin: 50% 96%; }
+  .squad-body { display: block; width: 100%; height: auto; }
+  .squad-arm { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; transform-origin: 65% 42.9%; }
+  .banana-squad-center.is-waving .squad-inner { animation: kidzzSquadSway 1.65s ease-in-out forwards; }
+  .banana-squad-center.is-waving .squad-arm { animation: kidzzArmWave 1.65s ease-in-out forwards; }
+  @keyframes kidzzSquadSway {
+    0%   { transform: rotate(0deg); }
+    22%  { transform: rotate(-1.3deg); }
+    48%  { transform: rotate(1.1deg); }
+    74%  { transform: rotate(-0.8deg); }
+    100% { transform: rotate(0deg); }
+  }
+  @keyframes kidzzArmWave {
+    0%   { transform: rotate(0deg); }
+    18%  { transform: rotate(10deg); }
+    38%  { transform: rotate(-3deg); }
+    58%  { transform: rotate(9deg); }
+    78%  { transform: rotate(-2deg); }
+    100% { transform: rotate(0deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .kidzz-sun-rays { animation: none; }
+    .banana-squad-center.is-waving .squad-inner,
+    .banana-squad-center.is-waving .squad-arm { animation: none; }
+  }
   .slogan-right { position: absolute; right: 34px; top: 348px; width: 374px; text-align: center; z-index: 6; }
   .slogan-text { font-family: 'Lazydog', 'Fredoka', system-ui, sans-serif; font-size: 52px; font-weight: 400; line-height: 1.06; letter-spacing: 0.013em; color: #074B1C; }
   .slogan-word-ul { position: relative; display: inline-block; padding-bottom: 18px; }

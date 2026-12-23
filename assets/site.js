@@ -170,4 +170,41 @@
       eagleWraps.forEach((wrap) => winkObs.observe(wrap));
     }
   }
+
+  // 8. Kidzz banana squad wave + gentle sway on scroll (and click/tap)
+  const squadWraps = document.querySelectorAll('.banana-squad-center');
+  if (squadWraps.length && !reduceMotion) {
+    const triggerWave = (wrap) => {
+      wrap.classList.remove('is-waving');
+      void wrap.offsetWidth;
+      wrap.classList.add('is-waving');
+    };
+    squadWraps.forEach((wrap) => {
+      wrap.addEventListener('animationend', (e) => {
+        if (e.animationName === 'kidzzArmWave') wrap.classList.remove('is-waving');
+      });
+      wrap.addEventListener('click', () => triggerWave(wrap));
+    });
+    if ('IntersectionObserver' in window) {
+      const waveTimers = new WeakMap();
+      const waveObs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          const el = entry.target;
+          if (entry.isIntersecting) {
+            if (!el.dataset.waveDone) {
+              el.dataset.waveDone = '1';
+              const tid = setTimeout(() => triggerWave(el), 300);
+              waveTimers.set(el, tid);
+            }
+          } else {
+            const tid = waveTimers.get(el);
+            if (tid) clearTimeout(tid);
+            delete el.dataset.waveDone;
+            el.classList.remove('is-waving');
+          }
+        });
+      }, { threshold: 0.35 });
+      squadWraps.forEach((wrap) => waveObs.observe(wrap));
+    }
+  }
 })();
