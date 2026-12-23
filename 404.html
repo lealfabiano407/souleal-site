@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Página não encontrada — Leal Comércio e Transporte</title>
+<meta name="robots" content="noindex, follow">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<meta name="theme-color" content="#0C2519">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chonburi&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 20px;
+    background:
+      radial-gradient(ellipse 70% 55% at 50% 35%, rgba(44, 128, 86, 0.30) 0%, transparent 70%),
+      linear-gradient(180deg, #0D2D1E 0%, #091F15 100%);
+    color: #F6F0DF;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    text-align: center;
+  }
+  .logo {
+    height: 54px;
+    width: auto;
+    margin-bottom: 34px;
+    filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.38));
+  }
+  .code {
+    font-family: 'Chonburi', Georgia, serif;
+    font-size: clamp(78px, 16vw, 132px);
+    line-height: 0.95;
+    color: #FFE033;
+    text-shadow: 0 8px 0 rgba(7, 26, 18, 0.50), 0 20px 38px rgba(0, 0, 0, 0.45);
+    margin-bottom: 14px;
+  }
+  h1 {
+    font-size: clamp(22px, 4vw, 30px);
+    font-weight: 800;
+    color: #FFFDF7;
+    margin-bottom: 10px;
+  }
+  p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: rgba(246, 240, 223, 0.80);
+    max-width: 440px;
+    margin-bottom: 30px;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 26px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary {
+    background: #FFE033;
+    color: #102B1F;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+  }
+  .btn-secondary {
+    background: rgba(255, 255, 255, 0.08);
+    color: #FFFDF7;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+  }
+  .btn-secondary:hover { background: rgba(255, 255, 255, 0.14); }
+</style>
+</head>
+<body>
+  <a href="/" aria-label="Leal — página inicial">
+    <img src="/assets/leal-logo-light.png" alt="Leal Comércio e Transporte" class="logo" width="480" height="194">
+  </a>
+  <div class="code" aria-hidden="true">404</div>
+  <h1>Página não encontrada</h1>
+  <p>O endereço que você procurou não existe ou foi movido. Volte para o início ou explore nossos produtos e marcas.</p>
+  <nav class="actions" aria-label="Navegação de recuperação">
+    <a href="/" class="btn btn-primary">Ir para o início</a>
+    <a href="/produtos/" class="btn btn-secondary">Ver produtos</a>
+    <a href="/contato/" class="btn btn-secondary">Contato</a>
+  </nav>
+</body>
+</html>
