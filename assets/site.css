@@ -258,6 +258,7 @@
     pointer-events: none;
   }
   .about-curve-edge { position: absolute; top: 0; left: -1px; height: 100%; width: 104px; z-index: 3; pointer-events: none; }
+  .about-mob-wave-top, .about-mob-wave-bot { display: none; }
   .about-content {
     position: relative;
     z-index: 5;
@@ -918,6 +919,8 @@
     overflow: hidden;
     background: #F4F4F2;
   }
+  .ck-3-photo-band > .wave-over { height: 48px; }
+  .ck-3-photo-band > .wave-over-bottom { height: 28px; }
   .ck-3-bg {
     position: absolute;
     inset: 0;
@@ -1382,14 +1385,26 @@
       top: auto;
       right: auto;
       width: 100%;
-      height: 470px;
+      height: 400px;
+      overflow: hidden;
+      background: #FAF7F0;
     }
-    .about-photo { object-position: center 68%; transform: scale(1); }
+    .about-photo { object-position: center 74%; transform: scale(1); filter: contrast(1.03) saturate(1.04); }
     .about-scene:hover .about-photo { transform: scale(1); }
     .about-curve-edge { display: none; }
-    .about-photo-fade {
-      background: linear-gradient(180deg, #FAF7F0 0%, rgba(250, 247, 240, 0.28) 12%, transparent 24%, transparent 86%, #FAF7F0 100%);
+    .about-photo-fade { display: none; }
+    .about-mob-wave-top, .about-mob-wave-bot {
+      position: absolute;
+      left: 0;
+      right: 0;
+      width: 100%;
+      height: 46px;
+      z-index: 4;
+      pointer-events: none;
+      display: block;
     }
+    .about-mob-wave-top { top: -1px; }
+    .about-mob-wave-bot { bottom: -1px; }
 
     /* 3. BANANAS SELECIONADAS */
     .varieties-scene { padding: 54px 20px 68px; }
@@ -1428,7 +1443,7 @@
 
     .ve-brand { height: auto; padding: 54px 24px 62px; }
     .ve-glow { width: 320px; height: 260px; }
-    .ve-logo { height: 118px; margin-bottom: 28px; }
+    .ve-logo { height: 78px; margin-bottom: 22px; }
     .ve-rule { margin-bottom: 22px; }
     .ve-manifesto { font-size: 25px; line-height: 1.3; }
 
@@ -1597,6 +1612,8 @@
     .ck-2-line { font-size: 21px; }
 
     .ck-3-photo-band { height: 280px; }
+    .ck-3-photo-band > .wave-over { height: 28px; }
+    .ck-3-photo-band > .wave-over-bottom { height: 18px; }
     .ck-3-caption-band {
       flex-direction: column;
       align-items: center;

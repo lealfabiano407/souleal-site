@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Allura&family=Anton&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Kaushan+Script&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=4">
+<link rel="stylesheet" href="/assets/site.css?v=5">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -158,8 +158,8 @@
         v.setAttribute('muted', '');
         v.setAttribute('playsinline', '');
         var mob = window.matchMedia('(max-width: 900px)').matches;
-        v.poster = mob ? '/assets/hero-poster-mobile-v3.jpg' : '/assets/hero-poster-4k.jpg';
-        v.src = mob ? '/assets/video/hero-folha-mobile-v3.mp4' : '/assets/video/hero-folha-4k.mp4';
+        v.poster = mob ? '/assets/hero-poster-mobile-v4.jpg' : '/assets/hero-poster-4k.jpg';
+        v.src = mob ? '/assets/video/hero-folha-mobile-v4.mp4' : '/assets/video/hero-folha-4k.mp4';
         if (!(navigator.connection && navigator.connection.saveData)) {
           v.preload = 'auto';
         }
@@ -203,6 +203,14 @@
     <div class="about-photo-wrap">
       <img src="/assets/hands-bananas.jpg" alt="Mãos segurando bananas selecionadas pela Leal" class="about-photo" loading="lazy" decoding="async" width="900" height="1350">
       <div class="about-photo-fade"></div>
+            <svg class="about-mob-wave-top" viewBox="0 0 390 46" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,0 L390,0 L390,18 C278,44 126,2 0,30 Z" fill="#FAF7F0"/>
+        <path d="M0,30 C126,2 278,44 390,18" fill="none" stroke="#F4BE22" stroke-width="2.6" opacity="0.82"/>
+      </svg>
+      <svg class="about-mob-wave-bot" viewBox="0 0 390 46" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,26 C128,4 274,44 390,16 L390,46 L0,46 Z" fill="#FAF7F0"/>
+        <path d="M0,26 C128,4 274,44 390,16" fill="none" stroke="#F4BE22" stroke-width="2.6" opacity="0.82"/>
+      </svg>
       <svg class="about-curve-edge" viewBox="0 0 104 780" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M0,0 L46,0 C112,220 -10,480 68,780 L0,780 Z" fill="#FAF7F0"/>
         <path d="M46,0 C112,220 -10,480 68,780" fill="none" stroke="#F4BE22" stroke-width="3.5" opacity="0.72"/>
@@ -424,11 +432,11 @@
 
   <section class="ck-3-photo-band">
     <img src="/assets/chips-bowl-editorial.jpg" alt="Banana chips douradas Chips King" class="ck-3-bg" loading="lazy" decoding="async" width="1823" height="1241">
-    <svg class="wave-over" viewBox="0 0 1280 96" xmlns="http://www.w3.org/2000/svg">
+    <svg class="wave-over" viewBox="0 0 1280 96" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M0,0 L1280,0 L1280,36 C920,98 420,4 0,68 Z" fill="#D5AE56"/>
       <path d="M0,0 L1280,0 L1280,24 C920,86 420,-8 0,56 Z" fill="#0F3E5E"/>
     </svg>
-    <svg class="wave-over-bottom" viewBox="0 0 1280 54" xmlns="http://www.w3.org/2000/svg">
+    <svg class="wave-over-bottom" viewBox="0 0 1280 54" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M0,28 C360,58 900,-4 1280,34 L1280,54 L0,54 Z" fill="#0D3350"/>
     </svg>
   </section>
