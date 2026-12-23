@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Allura&family=Anton&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Kaushan+Script&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=2">
+<link rel="stylesheet" href="/assets/site.css?v=3">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -158,8 +158,8 @@
         v.setAttribute('muted', '');
         v.setAttribute('playsinline', '');
         var mob = window.matchMedia('(max-width: 900px)').matches;
-        v.poster = mob ? '/assets/hero-poster-mobile-v2.jpg' : '/assets/hero-poster-4k.jpg';
-        v.src = mob ? '/assets/video/hero-folha-mobile-v2.mp4' : '/assets/video/hero-folha-4k.mp4';
+        v.poster = mob ? '/assets/hero-poster-mobile-v3.jpg' : '/assets/hero-poster-4k.jpg';
+        v.src = mob ? '/assets/video/hero-folha-mobile-v3.mp4' : '/assets/video/hero-folha-4k.mp4';
         if (!(navigator.connection && navigator.connection.saveData)) {
           v.preload = 'auto';
         }
@@ -359,9 +359,6 @@
   </section>
 
   <section class="kidzz-2">
-    <img src="/assets/banana-kids-logo.png" alt="Banana Kids" class="bkids-logo-mob reveal" loading="lazy" decoding="async" width="420" height="203">
-    <img src="/assets/banana-kids-pack-hd.jpg" alt="Pote transparente com bananas selecionadas Banana Kids" class="pack-bg" loading="lazy" decoding="async" width="2380" height="1792">
-    <div class="pack-blend"></div>
     <svg class="wave-over" viewBox="0 0 1280 126" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
       <!-- Fundo suave da colina amarela descendo em onda -->
       <path d="M0,0 L1280,0 L1280,44 C1060,96 820,8 560,64 C320,116 140,68 0,90 Z" fill="#FFE8A3" opacity="0.72"/>
@@ -375,11 +372,23 @@
       <!-- Trilha tracejada lúdica abraçando a curva dourada -->
       <path d="M10,64 C165,44 335,96 555,44 C810,-16 1045,74 1270,22" fill="none" stroke="#FFF9E6" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="10 15" opacity="0.9"/>
     </svg>
-    <div class="pack-copy-side reveal">
-      <img src="/assets/banana-kids-logo.png" alt="Banana Kids" class="bkids-logo" loading="lazy" decoding="async" width="420" height="203">
-      <h3 class="pack-title">Nem grande,<br><span>nem pequena!</span></h3>
-      <p class="pack-desc">O tamanho perfeito para a hora do lanche virar festa.</p>
-      <a href="https://wa.me/5551996015945?text=Ol%C3%A1!%20Gostaria%20de%20cotar%20a%20linha%20Banana%20Kids." target="_blank" rel="noopener noreferrer" class="pack-cta">Falar sobre Banana Kids →</a>
+    <div class="bk-stage">
+      <div class="pack-copy-side reveal">
+        <img src="/assets/banana-kids-logo.png" alt="Banana Kids" class="bkids-logo" loading="lazy" decoding="async" width="420" height="203">
+        <div class="bk-badges">
+          <span class="bk-badge">Pronta para a lancheira</span>
+          <span class="bk-badge">Porção ideal</span>
+        </div>
+        <h3 class="pack-title">Nem grande,<br><span>nem pequena!</span></h3>
+        <p class="pack-desc">O tamanho perfeito para a hora do lanche virar festa.</p>
+        <a href="https://wa.me/5551996015945?text=Ol%C3%A1!%20Gostaria%20de%20cotar%20a%20linha%20Banana%20Kids." target="_blank" rel="noopener noreferrer" class="pack-cta">Falar sobre Banana Kids →</a>
+      </div>
+      <div class="bk-card-wrap reveal">
+        <img src="/assets/banana-kids-logo.png" alt="Banana Kids" class="bkids-logo-mob" loading="lazy" decoding="async" width="420" height="203">
+        <div class="bk-photo-card">
+          <img src="/assets/banana-kids-pack-hd.jpg" alt="Pote transparente com bananas selecionadas Banana Kids" class="pack-bg" loading="lazy" decoding="async" width="2380" height="1792">
+        </div>
+      </div>
     </div>
   </section>
 

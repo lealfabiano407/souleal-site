@@ -56,15 +56,15 @@
     object-fit: cover;
     object-position: center center;
     transform: scale(1.03);
-    filter: contrast(1.06) saturate(1.16) brightness(0.74);
+    filter: brightness(1.02) contrast(1.06) saturate(0.84) hue-rotate(24deg);
   }
   .hero-sun {
     position: absolute;
     inset: 0;
     background:
-      radial-gradient(ellipse 52% 48% at 84% 12%, rgba(255, 224, 96, 0.22) 0%, transparent 66%),
-      radial-gradient(ellipse 68% 60% at 50% 50%, rgba(8, 30, 15, 0.56) 0%, rgba(8, 30, 15, 0.26) 66%, rgba(5, 20, 10, 0.48) 100%),
-      linear-gradient(180deg, rgba(6, 24, 13, 0.56) 0%, transparent 26%, transparent 70%, rgba(5, 22, 12, 0.62) 100%);
+      radial-gradient(ellipse 64% 58% at 78% 12%, rgba(140, 212, 255, 0.28) 0%, transparent 70%),
+      radial-gradient(ellipse 74% 66% at 50% 50%, rgba(12, 52, 82, 0.32) 0%, rgba(12, 46, 74, 0.18) 66%, rgba(6, 26, 46, 0.36) 100%),
+      linear-gradient(180deg, rgba(10, 40, 68, 0.40) 0%, rgba(28, 108, 162, 0.14) 36%, rgba(18, 76, 118, 0.12) 70%, rgba(6, 24, 42, 0.44) 100%);
     z-index: 2;
   }
   /* Sticky topbar that gets refined solid glass on scroll */
@@ -736,52 +736,65 @@
   .smile-ul { position: absolute; left: -6px; right: -6px; bottom: -2px; width: calc(100% + 12px); height: 22px; overflow: visible; filter: drop-shadow(0 3px 0 rgba(6, 64, 25, 0.14)); }
   .hill-base { position: absolute; left: 0; right: 0; bottom: -2px; width: 100%; height: 220px; z-index: 4; }
 
-  /* Caixa mais recuada e levemente à esquerda: 100% visível sem cortar nada! */
+  /* Opção 1 aprovada: Card arredondado 100% nítido + logo pop + selos (PC e celular!) */
   .kidzz-2 {
     position: relative;
     width: 100%;
-    height: 760px;
+    height: auto;
+    min-height: 760px;
     overflow: hidden;
-    background: #FFF6DC;
+    background: linear-gradient(180deg, #FFF6DC 0%, #FFF9E9 58%, #FFF5D6 100%);
+    padding: 156px 72px 86px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
   .kidzz-2 > .wave-over { height: 112px; }
-  .pack-bg {
-    position: absolute;
-    right: 26px;
-    bottom: 0;
-    height: 678px;
+  .bk-stage {
+    position: relative;
+    z-index: 4;
+    width: 100%;
+    max-width: 1220px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 56px;
+  }
+  .pack-copy-side {
+    position: relative;
+    left: auto;
+    top: auto;
+    flex: 0 0 420px;
+    max-width: 420px;
+    z-index: 7;
+    color: #09451D;
+  }
+  .bkids-logo {
+    height: 152px;
     width: auto;
-    max-width: none;
-    z-index: 1;
-    filter: contrast(1.04) saturate(1.08);
-    mask-image:
-      linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.22) 7%, rgba(0,0,0,0.72) 15%, #000 22%, #000 94%, transparent 100%),
-      linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.55) 10%, #000 22%);
-    mask-composite: intersect;
-    -webkit-mask-image:
-      linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.22) 7%, rgba(0,0,0,0.72) 15%, #000 22%, #000 94%, transparent 100%),
-      linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.55) 10%, #000 22%);
-    -webkit-mask-composite: source-in;
+    margin-bottom: 18px;
+    filter: drop-shadow(0 12px 20px rgba(120, 74, 0, 0.22));
   }
-  .pack-blend {
-    position: absolute;
-    inset: 0;
-    background:
-      linear-gradient(90deg,
-        #FFF6DC 0%,
-        #FFF6DC 24%,
-        rgba(255, 246, 220, 0.72) 30%,
-        rgba(255, 246, 220, 0.24) 36%,
-        rgba(255, 246, 220, 0) 42%
-      ),
-      linear-gradient(180deg, #FFF6DC 0%, rgba(255, 246, 220, 0.16) 16%, transparent 28%);
-    z-index: 2;
+  .bk-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    margin-bottom: 16px;
   }
-  .pack-copy-side { position: absolute; left: 68px; top: 196px; max-width: 380px; z-index: 7; color: #09451D; }
-  .bkids-logo { height: 154px; width: auto; margin-bottom: 26px; filter: drop-shadow(0 12px 20px rgba(120, 74, 0, 0.22)); }
-  .pack-title { font-family: 'Fredoka', system-ui, sans-serif; font-size: 49px; font-weight: 700; line-height: 1.04; color: #09451D; margin-bottom: 16px; }
+  .bk-badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #0E5828;
+    background: #E4F5E9;
+    border: 1px solid rgba(25, 122, 58, 0.22);
+    padding: 6px 14px;
+    border-radius: 999px;
+  }
+  .pack-title { font-family: 'Fredoka', system-ui, sans-serif; font-size: 52px; font-weight: 700; line-height: 1.04; color: #09451D; margin-bottom: 16px; }
   .pack-title span { color: #C98200; }
-  .pack-desc { font-size: 19px; line-height: 1.5; color: #3C5636; max-width: 340px; margin-bottom: 32px; }
+  .pack-desc { font-size: 19px; line-height: 1.5; color: #3C5636; max-width: 360px; margin-bottom: 30px; }
   .pack-cta {
     display: inline-flex;
     align-items: center;
@@ -795,6 +808,32 @@
     transition: transform 0.2s ease, background-color 0.2s ease;
   }
   .pack-cta:hover { transform: translateY(-2px); background: #146934; }
+  .bk-card-wrap {
+    position: relative;
+    flex: 1;
+    max-width: 680px;
+  }
+  .bk-photo-card {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 30px;
+    overflow: hidden;
+    border: 6px solid #FFFFFF;
+    box-shadow: 0 26px 58px rgba(126, 86, 12, 0.22), 0 6px 16px rgba(126, 86, 12, 0.12);
+    background: #EFE7D2;
+  }
+  .pack-bg {
+    position: static;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 62%;
+    display: block;
+    filter: contrast(1.03) saturate(1.05);
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+  .pack-blend { display: none; }
 
   /* =========================================================
      6. CHIPS KING (Mascote MAIOR à esquerda + logo à direita; Ato 3 slogan sem tampar chips!)
@@ -1234,19 +1273,8 @@
     .kidzz-logo-left { left: max(74px, calc((100% - 1340px) / 2 + 40px)); }
     .slogan-right { right: max(34px, calc((100% - 1340px) / 2 + 34px)); }
 
-    .pack-copy-side { left: max(68px, calc((100% - 1340px) / 2 + 40px)); }
-    .pack-bg {
-      right: max(26px, calc((100% - 1340px) / 2 + 20px));
-      mask-image:
-        linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.20) 9%, rgba(0,0,0,0.70) 18%, #000 26%, #000 84%, rgba(0,0,0,0.55) 93%, transparent 100%),
-        linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.55) 10%, #000 22%);
-      -webkit-mask-image:
-        linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.20) 9%, rgba(0,0,0,0.70) 18%, #000 26%, #000 84%, rgba(0,0,0,0.55) 93%, transparent 100%),
-        linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.55) 10%, #000 22%);
-    }
-    .pack-blend {
-      background: linear-gradient(180deg, #FFF6DC 0%, rgba(255, 246, 220, 0.14) 14%, transparent 26%);
-    }
+    .bk-stage { max-width: 1280px; gap: 72px; }
+    .bk-card-wrap { max-width: 720px; }
 
     .ck-3-caption-band {
       padding: 62px max(58px, calc((100% - 1340px) / 2 + 40px)) 104px;
@@ -1462,51 +1490,69 @@
 
     .kidzz-2 {
       height: auto;
+      min-height: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 64px 0 32px;
-      background: #FFF6DC;
+      padding: 68px 18px 42px;
+      background: linear-gradient(180deg, #FFF6DC 0%, #FFF9E9 58%, #FFF5D6 100%);
     }
     .kidzz-2 > .wave-over { height: 54px; }
+    .bk-stage {
+      flex-direction: column;
+      gap: 0;
+      width: 100%;
+    }
+    .bk-card-wrap {
+      order: 1;
+      width: 100%;
+      max-width: 390px;
+      margin: 46px auto 20px;
+    }
     .bkids-logo-mob {
       display: block;
-      position: relative;
+      position: absolute;
+      left: 50%;
+      top: -62px;
+      transform: translateX(-50%);
       z-index: 7;
-      order: 1;
-      height: 112px;
+      height: 108px;
       width: auto;
-      margin: 0 auto 4px;
-      filter: drop-shadow(0 10px 18px rgba(120, 74, 0, 0.22));
+      margin: 0;
+      filter: drop-shadow(0 10px 18px rgba(105, 58, 0, 0.26));
+    }
+    .bk-photo-card {
+      width: 100%;
+      aspect-ratio: 4 / 3.05;
+      border-radius: 24px;
+      border: 4px solid #FFFFFF;
+      box-shadow: 0 18px 40px rgba(126, 86, 12, 0.22), 0 4px 10px rgba(126, 86, 12, 0.12);
     }
     .pack-bg {
-      order: 2;
-      position: relative;
-      right: auto;
-      bottom: auto;
       width: 100%;
-      height: auto;
-      max-width: none;
-      margin: 0 0 2px;
-      z-index: 3;
-      mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.48) 5%, #000 11%, #000 80%, rgba(0,0,0,0.58) 90%, transparent 100%);
-      -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.48) 5%, #000 11%, #000 80%, rgba(0,0,0,0.58) 90%, transparent 100%);
-      mask-composite: add;
-      -webkit-mask-composite: source-over;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 62%;
+      mask-image: none;
+      -webkit-mask-image: none;
     }
     .pack-copy-side {
-      order: 3;
+      order: 2;
       position: relative;
       left: auto;
       top: auto;
-      max-width: 100%;
-      padding: 0 20px;
+      flex: none;
+      width: 100%;
+      max-width: 390px;
+      padding: 0 10px;
       text-align: center;
-      margin-bottom: 10px;
+      margin: 0 auto;
     }
     .pack-copy-side .bkids-logo { display: none; }
-    .pack-title { font-size: 36px; margin-bottom: 12px; }
-    .pack-desc { font-size: 16px; margin: 0 auto 24px; max-width: 300px; }
+    .bk-badges { justify-content: center; gap: 8px; margin-bottom: 14px; }
+    .bk-badge { font-size: 11.5px; padding: 5px 12px; }
+    .pack-title { font-size: 36px; margin-bottom: 10px; }
+    .pack-desc { font-size: 15.5px; margin: 0 auto 22px; max-width: 290px; }
     .pack-cta { width: 100%; max-width: 290px; justify-content: center; padding: 14px 24px; }
     .pack-blend { display: none; }
 
