@@ -892,9 +892,7 @@
   .ck-2 {
     position: relative;
     height: 520px;
-    background:
-      radial-gradient(ellipse 86% 52% at 50% 0%, rgba(162, 218, 252, 0.38) 0%, transparent 72%),
-      linear-gradient(180deg, #4A9FD6 0%, #2779B1 42%, #155382 100%);
+    background: linear-gradient(180deg, #4A9FD6 0%, #378DC5 55%, #2779B1 100%);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -952,9 +950,7 @@
   .ck-3-caption-band {
     position: relative;
     width: 100%;
-    background:
-      radial-gradient(ellipse 86% 52% at 50% 0%, rgba(162, 218, 252, 0.42) 0%, transparent 74%),
-      linear-gradient(180deg, #4A9FD6 0%, #2779B1 42%, #155382 100%);
+    background: linear-gradient(180deg, #4A9FD6 0%, #378DC5 55%, #2779B1 100%);
     color: #FFFDF7;
     padding: 62px 58px 104px;
     display: flex;
