@@ -1,0 +1,135 @@
+(function () {
+  'use strict';
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isSubpage = document.body.classList.contains('subpage');
+  const topbar = document.getElementById('topbar');
+  const waFab = document.getElementById('wa-fab');
+
+  // 1. Sticky topbar + floating WhatsApp button + subtle parallax (rAF + desktop only)
+  const parallaxEls = Array.from(document.querySelectorAll('.parallax'));
+  const isMobileView = () => window.matchMedia('(max-width: 900px)').matches;
+  let scrollTicking = false;
+  const updateScroll = () => {
+    scrollTicking = false;
+    const y = window.scrollY;
+    if (topbar) topbar.classList.toggle('scrolled', isSubpage || y > 40);
+    if (waFab) waFab.classList.toggle('visible', isSubpage ? y > 180 : y > 500);
+    if (!prefersReduced && !isMobileView()) {
+      parallaxEls.forEach((el) => {
+        const pRect = el.parentElement.getBoundingClientRect();
+        const speed = parseFloat(el.dataset.speed || '0.05');
+        const raw = (pRect.top + pRect.height / 2 - window.innerHeight / 2) * speed;
+        const shift = Math.max(-28, Math.min(28, raw));
+        const rot = el.dataset.rot || '0deg';
+        el.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0) rotate(${rot})`;
+      });
+    }
+  };
+  const onScroll = () => {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      requestAnimationFrame(updateScroll);
+    }
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  updateScroll();
+
+  // 2. Smooth scroll reveals
+  if (!prefersReduced && 'IntersectionObserver' in window && !isSubpage) {
+    document.documentElement.classList.add('js-anim');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.14 });
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+  } else {
+    document.querySelectorAll('.reveal').forEach((el) => el.classList.add('in'));
+  }
+
+  // 3. Active nav highlight (hash anchors only; page URLs use aria-current)
+  const navLinks = Array.from(document.querySelectorAll('.nav a'));
+  const hashLinks = navLinks.filter((a) => (a.getAttribute('href') || '').startsWith('#'));
+  const targets = hashLinks.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  if ('IntersectionObserver' in window && targets.length) {
+    const nio = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          const id = '#' + e.target.id;
+          hashLinks.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === id));
+        }
+      });
+    }, { rootMargin: '-35% 0px -55% 0px' });
+    targets.forEach((t) => nio.observe(t));
+  }
+
+  // 4. Cosmic Teaser Video Modal (root-relative paths work on every page)
+  const openBtn = document.getElementById('open-video-btn');
+  const modal = document.getElementById('video-modal');
+  const closeBtn = document.getElementById('close-video-btn');
+  const video = document.getElementById('cosmos-video');
+  const modalTitle = document.getElementById('cosmos-modal-title');
+  const openModal = () => {
+    if (!modal) return;
+    const isMob = window.matchMedia('(max-width: 900px)').matches;
+    const desiredSrc = isMob ? '/assets/video/teaser-cosmos-mobile.mp4' : '/assets/video/teaser-cosmos-4k-audio.mp4';
+    if (modalTitle) {
+      modalTitle.textContent = isMob ? 'Verde Essência — Filme de apresentação' : 'Verde Essência — Filme de apresentação (4K)';
+    }
+    if (video && video.getAttribute('src') !== desiredSrc) {
+      video.setAttribute('src', desiredSrc);
+      video.load();
+    }
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    if (video) { video.currentTime = 0; video.play().catch(() => {}); }
+  };
+  const closeModal = () => {
+    if (!modal) return;
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+    if (video) video.pause();
+  };
+  if (openBtn) openBtn.addEventListener('click', openModal);
+  if (closeBtn) closeBtn.addEventListener('click', closeModal);
+  if (modal) modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+  // 5. Copy-to-clipboard toast hint on phone/email double-action
+  const toast = document.getElementById('toast');
+  let toastTimer;
+  const showToast = (msg) => {
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+  };
+  document.querySelectorAll('[data-copy]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const val = el.dataset.copy;
+      if (navigator.clipboard && val) {
+        navigator.clipboard.writeText(val).then(() => showToast(`Copiado: ${val}`)).catch(() => {});
+      }
+    });
+  });
+
+  // 6. Mobile hamburger drawer
+  const menuBtn = document.getElementById('menu-toggle');
+  const drawer = document.getElementById('mobile-drawer');
+  if (menuBtn && drawer) {
+    const closeDrawer = () => {
+      drawer.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    };
+    menuBtn.addEventListener('click', () => {
+      const isOpen = drawer.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+    drawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeDrawer));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDrawer(); });
+  }
+})();
