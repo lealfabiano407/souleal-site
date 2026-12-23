@@ -755,18 +755,18 @@
     position: relative;
     z-index: 4;
     width: 100%;
-    max-width: 1220px;
+    max-width: 1240px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 56px;
+    gap: 40px;
   }
   .pack-copy-side {
     position: relative;
     left: auto;
     top: auto;
-    flex: 0 0 420px;
-    max-width: 420px;
+    flex: 0 0 385px;
+    max-width: 385px;
     z-index: 7;
     color: #09451D;
   }
@@ -812,7 +812,7 @@
   .bk-card-wrap {
     position: relative;
     flex: 1;
-    max-width: 680px;
+    max-width: 780px;
   }
   .bk-photo-card {
     width: 100%;
@@ -921,6 +921,8 @@
   }
   .ck-3-photo-band > .wave-over { height: 48px; }
   .ck-3-photo-band > .wave-over-bottom { height: 28px; }
+  .ck-wave-top { height: 46px; }
+  .ck-wave-bottom { height: 34px; }
   .ck-3-bg {
     position: absolute;
     inset: 0;
@@ -1285,13 +1287,13 @@
       left: 50%;
       right: auto;
       width: 100%;
-      max-width: 1520px;
+      max-width: 1560px;
       height: 100%;
-      transform: translateX(-46%);
+      transform: translateX(-50%);
       object-fit: cover;
       object-position: center 54%;
-      mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.35) 5%, rgba(0, 0, 0, 0.85) 11%, #000 16%, #000 72%, rgba(0, 0, 0, 0.72) 76%, rgba(0, 0, 0, 0.25) 80%, transparent 84%);
-      -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.35) 5%, rgba(0, 0, 0, 0.85) 11%, #000 16%, #000 72%, rgba(0, 0, 0, 0.72) 76%, rgba(0, 0, 0, 0.25) 80%, transparent 84%);
+      mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.35) 5%, rgba(0, 0, 0, 0.88) 10%, #000 13%, #000 80.5%, rgba(0, 0, 0, 0.42) 82.5%, transparent 84.5%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.35) 5%, rgba(0, 0, 0, 0.88) 10%, #000 13%, #000 80.5%, rgba(0, 0, 0, 0.42) 82.5%, transparent 84.5%);
     }
 
     .sun-glow { right: max(60px, calc((100% - 1340px) / 2 + 26px)); }
@@ -1302,8 +1304,8 @@
     .kidzz-logo-left { left: max(74px, calc((100% - 1340px) / 2 + 40px)); }
     .slogan-right { right: max(34px, calc((100% - 1340px) / 2 + 34px)); }
 
-    .bk-stage { max-width: 1280px; gap: 72px; }
-    .bk-card-wrap { max-width: 720px; }
+    .bk-stage { max-width: 1420px; gap: 56px; }
+    .bk-card-wrap { max-width: 880px; }
 
     .ck-3-caption-band {
       padding: 62px max(58px, calc((100% - 1340px) / 2 + 40px)) 104px;
@@ -1614,6 +1616,8 @@
     .ck-3-photo-band { height: 280px; }
     .ck-3-photo-band > .wave-over { height: 28px; }
     .ck-3-photo-band > .wave-over-bottom { height: 18px; }
+    .ck-wave-top { height: 28px; }
+    .ck-wave-bottom { height: 22px; }
     .ck-3-caption-band {
       flex-direction: column;
       align-items: center;
