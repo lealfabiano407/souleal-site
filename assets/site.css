@@ -901,28 +901,16 @@
     color: #F4EFE3;
     padding: 36px 24px 48px;
   }
-  /* Sombra radial suave atrás da águia para destacar cabeça e coroa sobre o azul mais claro */
+  /* Halo escuro removido — a sombra agora vem apenas no contorno externo da própria imagem */
   .ck-2-glow {
-    position: absolute;
-    width: 620px;
-    height: 440px;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -56%);
-    border-radius: 50%;
-    background: radial-gradient(ellipse at 50% 50%, rgba(8, 38, 68, 0.34) 0%, rgba(12, 48, 84, 0.14) 40%, transparent 66%);
-    z-index: 1;
+    display: none;
   }
   .ck-eagle {
     position: relative;
     z-index: 2;
-    width: 196px;
+    width: 242px;
     height: auto;
-    margin-bottom: 32px;
-    filter:
-      drop-shadow(0 2px 5px rgba(5, 22, 42, 0.64))
-      drop-shadow(0 14px 28px rgba(4, 18, 36, 0.56))
-      contrast(1.05) saturate(1.10);
+    margin: -20px 0 0;
   }
   .ck-2-line { position: relative; z-index: 2; font-family: 'Playfair Display', 'Georgia', serif; font-size: 27px; font-weight: 500; font-style: italic; letter-spacing: 0.02em; line-height: 1.35; color: #FAF4E2; text-transform: none; text-shadow: 0 3px 16px rgba(8, 36, 66, 0.42); max-width: 680px; }
   .ck-2-hair { position: relative; z-index: 2; width: 64px; height: 2px; background: rgba(255, 214, 96, 0.92); margin-top: 26px; border-radius: 999px; box-shadow: 0 2px 8px rgba(8, 36, 66, 0.36); }
@@ -1634,8 +1622,8 @@
     .ck-logo { width: 238px; margin: 0 auto; }
 
     .ck-2 { height: 390px; padding: 36px 24px; }
-    .ck-2-glow { width: 310px; height: 280px; transform: translate(-50%, -60%); }
-    .ck-eagle { width: 136px; margin-bottom: 24px; }
+    .ck-2-glow { display: none; }
+    .ck-eagle { width: 168px; margin: -14px 0 2px; }
     .ck-2-line { font-size: 21px; }
 
     .ck-3-photo-band { height: 280px; }
