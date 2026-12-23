@@ -535,7 +535,7 @@
   .ve-rule { position: relative; z-index: 2; width: 56px; height: 1.5px; background: rgba(250, 206, 72, 0.72); margin-bottom: 30px; }
   .ve-manifesto { position: relative; z-index: 2; font-family: 'Fraunces', 'Georgia', serif; font-size: 39px; font-style: italic; font-weight: 400; line-height: 1.24; color: #F6F0DF; max-width: 680px; }
 
-  /* Garrafa limpa em destaque acima + slogan, selos e botão ampliados na faixa inferior (estilo celular, em escala PC!) */
+  /* Novo estúdio claro de pedra/concreto desfocado + garrafa 300 ml INTEIRA + degradê suave na base */
   .ve-product {
     position: relative;
     width: 100%;
@@ -545,44 +545,142 @@
     overflow: hidden;
     background: #0B1914;
   }
-  .ve-product::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 820px;
-    background:
-      radial-gradient(ellipse 64% 82% at 50% 34%, #828593 0%, #4C4E58 52%, #24262C 88%, #14171A 100%);
-    z-index: 0;
-  }
-  .ve-product-bg {
+  .ve-studio {
     position: relative;
-    inset: auto;
-    align-self: center;
     width: 100%;
-    max-width: 1520px;
-    height: 740px;
-    flex-shrink: 0;
-    object-fit: cover;
-    object-position: 48% 24%;
-    transform: scale(1.18);
-    transform-origin: 45% 22%;
-    z-index: 1;
-    mask-image: linear-gradient(90deg, transparent 0%, #000 9%, #000 84%, transparent 100%);
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 9%, #000 84%, transparent 100%);
+    height: 690px;
+    overflow: hidden;
+    background: #EAECEF;
   }
-  .ve-scrim {
+  .ve-studio > .wave-over { height: 86px; }
+  .ve-wall {
     position: absolute;
-    top: 0;
+    top: -24px;
+    left: -24px;
+    width: calc(100% + 48px);
+    height: calc(100% - 140px);
+    object-fit: cover;
+    object-position: 38% 36%;
+    filter: saturate(0.08) brightness(1.04) contrast(0.92) blur(6.5px);
+    z-index: 1;
+  }
+  .ve-wall-light {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 58% 66% at 14% 12%, rgba(255, 255, 255, 0.50) 0%, transparent 72%),
+      radial-gradient(ellipse 84% 76% at 50% 42%, transparent 42%, rgba(164, 168, 174, 0.24) 100%),
+      linear-gradient(180deg, rgba(210, 214, 218, 0.20) 0%, transparent 22%, rgba(140, 144, 150, 0.14) 74%, transparent 78%);
+  }
+  .ve-slab {
+    position: absolute;
     left: 0;
     right: 0;
-    bottom: auto;
-    height: 900px;
-    background:
-      linear-gradient(180deg, rgba(19, 56, 44, 0.22) 0%, transparent 18%, transparent 56%, rgba(11, 25, 20, 0.72) 72%, #0B1914 82%, #0B1914 100%);
+    bottom: 0;
+    height: 196px;
     z-index: 3;
+    overflow: hidden;
+    box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.52);
+  }
+  .ve-slab-surface {
+    position: absolute;
+    inset: -6px;
+    background-image: url('assets/verde-studio-slab.jpg');
+    background-size: cover;
+    background-position: center top;
+    filter: brightness(1.22) contrast(0.84) saturate(0.06) blur(0.6px);
+    transform: perspective(680px) rotateX(18deg) scale(1.18);
+    transform-origin: center top;
+  }
+  .ve-slab-horizon {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 34px;
+    background: linear-gradient(180deg, rgba(226, 229, 233, 0.56) 0%, rgba(226, 229, 233, 0) 100%);
     pointer-events: none;
+  }
+  .ve-slab-shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg,
+      rgba(128, 132, 138, 0.26) 0%,
+      rgba(235, 237, 240, 0.08) 12%,
+      rgba(255, 255, 255, 0.10) 30%,
+      rgba(11, 25, 20, 0.10) 50%,
+      rgba(11, 25, 20, 0.48) 68%,
+      rgba(11, 25, 20, 0.86) 86%,
+      #0B1914 100%
+    );
+  }
+  .ve-cast-shadow {
+    position: absolute;
+    left: 50%;
+    bottom: 94px;
+    width: 320px;
+    height: 34px;
+    transform: translateX(-14%) skewX(-34deg);
+    border-radius: 50%;
+    background: radial-gradient(ellipse at 22% 50%, rgba(36, 40, 46, 0.42) 0%, rgba(36, 40, 46, 0.16) 46%, transparent 78%);
+    filter: blur(5.5px);
+    z-index: 5;
+  }
+  .ve-ao-wide {
+    position: absolute;
+    left: 50%;
+    bottom: 90px;
+    transform: translateX(-50%);
+    width: 248px;
+    height: 28px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at 50% 50%, rgba(28, 32, 38, 0.50) 0%, rgba(28, 32, 38, 0.14) 55%, transparent 80%);
+    z-index: 5;
+  }
+  .ve-ao-core {
+    position: absolute;
+    left: 50%;
+    bottom: 95px;
+    transform: translateX(-50%);
+    width: 162px;
+    height: 13px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at 50% 50%, rgba(16, 18, 22, 0.72) 0%, transparent 76%);
+    z-index: 6;
+  }
+  .ve-caustic {
+    position: absolute;
+    left: 50%;
+    bottom: 89px;
+    transform: translateX(-6%);
+    width: 114px;
+    height: 16px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at 40% 50%, rgba(235, 192, 68, 0.28) 0%, transparent 75%);
+    filter: blur(4px);
+    z-index: 6;
+  }
+  .ve-bottle-img {
+    position: absolute;
+    left: 50%;
+    bottom: 97px;
+    transform: translateX(-50%);
+    height: 484px;
+    width: auto;
+    filter: brightness(1.01) contrast(1.05) saturate(1.04) drop-shadow(-6px 8px 18px rgba(42, 46, 52, 0.16));
+    z-index: 7;
+  }
+  .ve-studio-fade {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 100px;
+    z-index: 8;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(11, 25, 20, 0) 0%, rgba(11, 25, 20, 0.36) 36%, rgba(11, 25, 20, 0.80) 72%, #0B1914 100%);
   }
   .ve-overlay {
     position: relative;
@@ -591,9 +689,9 @@
     bottom: auto;
     width: 100%;
     max-width: 1360px;
-    margin: -46px auto 0;
-    padding: 28px 72px 132px;
-    z-index: 7;
+    margin: -14px auto 0;
+    padding: 18px 72px 132px;
+    z-index: 9;
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
@@ -1301,39 +1399,45 @@
       background: #0B1914;
       overflow: hidden;
     }
-    .ve-product::before { display: none; }
-    .ve-product-bg {
-      position: relative;
-      inset: auto;
-      width: 100%;
-      max-width: none;
-      height: 490px;
-      flex-shrink: 0;
-      object-fit: cover;
-      object-position: 50% 22%;
-      transform: scale(1.22);
-      transform-origin: 50% 18%;
-      mask-image: none;
-      -webkit-mask-image: none;
+    .ve-studio { height: 500px; }
+    .ve-studio > .wave-over { height: 34px; }
+    .ve-wall {
+      top: -18px;
+      left: -18px;
+      width: calc(100% + 36px);
+      height: calc(100% - 94px);
+      object-position: 34% 36%;
+      filter: saturate(0.08) brightness(1.04) contrast(0.92) blur(5.5px);
     }
-    .ve-scrim {
-      height: 590px;
-      bottom: auto;
-      background:
-        linear-gradient(180deg, rgba(19, 56, 44, 0.22) 0%, transparent 18%, transparent 56%, rgba(11, 25, 20, 0.82) 74%, #0B1914 82%, #0B1914 100%);
+    .ve-slab { height: 140px; }
+    .ve-slab-surface {
+      background-size: 620px 190px;
+      filter: brightness(1.22) contrast(0.84) saturate(0.06) blur(0.5px);
+      transform: perspective(480px) rotateX(18deg) scale(1.18);
     }
+    .ve-slab-horizon { height: 24px; }
+    .ve-cast-shadow { bottom: 64px; width: 220px; height: 24px; transform: translateX(-16%) skewX(-34deg); }
+    .ve-ao-wide { bottom: 60px; width: 186px; height: 22px; }
+    .ve-ao-core { bottom: 64px; width: 122px; height: 10px; }
+    .ve-caustic { bottom: 60px; width: 86px; height: 12px; }
+    .ve-bottle-img {
+      bottom: 66px;
+      height: 368px;
+      filter: brightness(1.01) contrast(1.05) saturate(1.04) drop-shadow(-4px 6px 14px rgba(42, 46, 52, 0.16));
+    }
+    .ve-studio-fade { height: 74px; }
     .ve-overlay {
       position: relative;
       left: auto;
       right: auto;
       bottom: auto;
-      margin-top: -28px;
-      padding: 20px 20px 66px;
-      background: linear-gradient(180deg, rgba(11, 25, 20, 0) 0%, #0B1914 12%, #0B1914 100%);
+      width: 100%;
+      margin-top: -10px;
+      padding: 12px 20px 66px;
       flex-direction: column;
       align-items: stretch;
       gap: 20px;
-      z-index: 7;
+      z-index: 9;
     }
     .ve-kicker { font-size: 11px; letter-spacing: 0.13em; margin-bottom: 8px; }
     .ve-title { font-size: 32px; line-height: 1.08; margin-bottom: 16px; }
@@ -1695,12 +1799,25 @@
   </section>
 
   <section class="ve-product">
-    <img src="assets/verde-bottle-hd.jpg" alt="Garrafa 300 ml Snack Líquido sabor banana Verde Essência" class="ve-product-bg" loading="lazy" decoding="async">
-    <div class="ve-scrim"></div>
-    <svg class="wave-over" viewBox="0 0 1280 96" xmlns="http://www.w3.org/2000/svg">
-      <path d="M0,0 L1280,0 L1280,38 C900,100 420,4 0,68 Z" fill="#D5AE56"/>
-      <path d="M0,0 L1280,0 L1280,26 C900,88 420,-8 0,56 Z" fill="#13382C"/>
-    </svg>
+    <div class="ve-studio">
+      <img src="assets/verde-studio-wall.jpg" alt="" class="ve-wall" loading="lazy" decoding="sync">
+      <div class="ve-wall-light"></div>
+      <div class="ve-slab">
+        <div class="ve-slab-surface"></div>
+        <div class="ve-slab-horizon"></div>
+        <div class="ve-slab-shade"></div>
+      </div>
+      <svg class="wave-over" viewBox="0 0 1280 96" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,0 L1280,0 L1280,38 C900,100 420,4 0,68 Z" fill="#D5AE56"/>
+        <path d="M0,0 L1280,0 L1280,26 C900,88 420,-8 0,56 Z" fill="#13382C"/>
+      </svg>
+      <div class="ve-cast-shadow"></div>
+      <div class="ve-ao-wide"></div>
+      <div class="ve-ao-core"></div>
+      <div class="ve-caustic"></div>
+      <img src="assets/verde-bottle-300ml.png" alt="Garrafa 300 ml Snack Líquido sabor banana Verde Essência" class="ve-bottle-img" loading="lazy" decoding="sync">
+      <div class="ve-studio-fade"></div>
+    </div>
     <div class="ve-overlay reveal">
       <div class="ve-copy">
         <p class="ve-kicker">Snack líquido · Sabor banana · 300 ml</p>
