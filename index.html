@@ -1319,14 +1319,14 @@
     .kidzz-logo-left {
       left: 0;
       right: 0;
-      top: 174px;
+      top: 204px;
       margin: 0 auto;
       width: 248px;
     }
     .slogan-right {
       right: 10px;
       left: auto;
-      top: 358px;
+      top: 372px;
       margin: 0;
       width: 162px;
       text-align: center;
@@ -1343,7 +1343,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 46px 20px 24px;
+      padding: 46px 0 32px;
       background: #FFF6DC;
     }
     .bkids-logo-mob {
@@ -1351,9 +1351,9 @@
       position: relative;
       z-index: 7;
       order: 1;
-      height: 118px;
+      height: 112px;
       width: auto;
-      margin: 0 auto -14px;
+      margin: 0 auto 4px;
       filter: drop-shadow(0 10px 18px rgba(120, 74, 0, 0.22));
     }
     .pack-bg {
@@ -1361,12 +1361,15 @@
       position: relative;
       right: auto;
       bottom: auto;
-      width: calc(100% + 40px);
+      width: 100%;
       height: auto;
       max-width: none;
-      margin: 0 -20px -10px;
-      mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.16) 7%, rgba(0,0,0,0.58) 15%, #000 24%, #000 66%, rgba(0,0,0,0.72) 76%, rgba(0,0,0,0.30) 86%, rgba(0,0,0,0.06) 95%, transparent 100%);
-      -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.16) 7%, rgba(0,0,0,0.58) 15%, #000 24%, #000 66%, rgba(0,0,0,0.72) 76%, rgba(0,0,0,0.30) 86%, rgba(0,0,0,0.06) 95%, transparent 100%);
+      margin: 0 0 2px;
+      z-index: 3;
+      mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.48) 5%, #000 11%, #000 80%, rgba(0,0,0,0.58) 90%, transparent 100%);
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.48) 5%, #000 11%, #000 80%, rgba(0,0,0,0.58) 90%, transparent 100%);
+      mask-composite: add;
+      -webkit-mask-composite: source-over;
     }
     .pack-copy-side {
       order: 3;
@@ -1374,6 +1377,7 @@
       left: auto;
       top: auto;
       max-width: 100%;
+      padding: 0 20px;
       text-align: center;
       margin-bottom: 10px;
     }
@@ -1472,9 +1476,20 @@
 
   <!-- 1. HERO -->
   <section class="hero" id="inicio">
-    <video class="hero-bg" autoplay muted loop playsinline poster="assets/hero-poster-4k.jpg" preload="auto">
-      <source src="assets/video/hero-folha-4k.mp4" type="video/mp4">
-    </video>
+    <video class="hero-bg" id="hero-video" autoplay muted loop playsinline preload="metadata"></video>
+    <script>
+      (function () {
+        var v = document.getElementById('hero-video');
+        if (!v) return;
+        var mob = window.matchMedia('(max-width: 900px)').matches;
+        v.poster = mob ? 'assets/hero-poster-mobile.jpg' : 'assets/hero-poster-4k.jpg';
+        v.src = mob ? 'assets/video/hero-folha-mobile.mp4' : 'assets/video/hero-folha-4k.mp4';
+        if (!(navigator.connection && navigator.connection.saveData)) {
+          v.preload = 'auto';
+        }
+        v.play && v.play().catch(function () {});
+      })();
+    </script>
     <div class="hero-sun"></div>
 
     <header class="topbar" id="topbar">
@@ -1877,12 +1892,10 @@
   <div class="video-modal" id="video-modal" role="dialog" aria-modal="true" aria-label="Filme de apresentação Verde Essência">
     <div class="video-modal-inner">
       <div class="video-modal-bar">
-        <span>Verde Essência — Filme de apresentação (4K)</span>
+        <span id="cosmos-modal-title">Verde Essência — Filme de apresentação</span>
         <button type="button" class="modal-close" id="close-video-btn" aria-label="Fechar vídeo">×</button>
       </div>
-      <video id="cosmos-video" controls playsinline poster="assets/cosmos-poster-4k.jpg" preload="none">
-        <source src="assets/video/teaser-cosmos-4k-audio.mp4" type="video/mp4">
-      </video>
+      <video id="cosmos-video" controls playsinline poster="assets/cosmos-poster-4k.jpg" preload="none"></video>
     </div>
   </div>
 
@@ -1949,8 +1962,18 @@
       const modal = document.getElementById('video-modal');
       const closeBtn = document.getElementById('close-video-btn');
       const video = document.getElementById('cosmos-video');
+      const modalTitle = document.getElementById('cosmos-modal-title');
       const openModal = () => {
         if (!modal) return;
+        const isMob = window.matchMedia('(max-width: 900px)').matches;
+        const desiredSrc = isMob ? 'assets/video/teaser-cosmos-mobile.mp4' : 'assets/video/teaser-cosmos-4k-audio.mp4';
+        if (modalTitle) {
+          modalTitle.textContent = isMob ? 'Verde Essência — Filme de apresentação' : 'Verde Essência — Filme de apresentação (4K)';
+        }
+        if (video && video.getAttribute('src') !== desiredSrc) {
+          video.setAttribute('src', desiredSrc);
+          video.load();
+        }
         modal.classList.add('open');
         document.body.style.overflow = 'hidden';
         if (video) { video.currentTime = 0; video.play().catch(() => {}); }
