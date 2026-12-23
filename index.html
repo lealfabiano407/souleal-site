@@ -548,49 +548,131 @@
   .ve-studio {
     position: relative;
     width: 100%;
-    height: 820px;
+    height: 690px;
     overflow: hidden;
-    background: #2C2F33;
+    background: #55595D;
   }
-  .ve-studio > .wave-over { height: 58px; }
-  .ve-studio-extend {
+  .ve-studio > .wave-over { height: 86px; }
+  .ve-bg-blur {
     position: absolute;
-    inset: -24px;
-    width: calc(100% + 48px);
-    height: calc(100% + 48px);
+    inset: -26px;
+    width: calc(100% + 52px);
+    height: calc(100% + 52px);
     object-fit: cover;
-    object-position: center 62%;
-    filter: blur(18px) brightness(0.68) contrast(1.04);
+    object-position: center 88%;
+    filter: blur(8px) brightness(1.06) contrast(1.03);
     z-index: 1;
     pointer-events: none;
   }
-  .ve-studio-photo {
+  .ve-bg-sharp {
     position: absolute;
-    left: 50%;
-    top: 0;
-    transform: translateX(-50%);
-    width: 100%;
-    height: 100%;
+    inset: -26px;
+    width: calc(100% + 52px);
+    height: calc(100% + 52px);
     object-fit: cover;
-    object-position: center 55%;
+    object-position: center 88%;
+    filter: blur(1.2px) brightness(1.05) contrast(1.04);
     z-index: 2;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, transparent 56%, rgba(0, 0, 0, 0.45) 68%, rgba(0, 0, 0, 1) 79%, rgba(0, 0, 0, 0.85) 90%, rgba(0, 0, 0, 0.3) 100%);
+            mask-image: linear-gradient(180deg, transparent 0%, transparent 56%, rgba(0, 0, 0, 0.45) 68%, rgba(0, 0, 0, 1) 79%, rgba(0, 0, 0, 0.85) 90%, rgba(0, 0, 0, 0.3) 100%);
   }
-  .ve-studio-vignette {
+  .ve-light {
     position: absolute;
     inset: 0;
     z-index: 3;
     pointer-events: none;
-    background: radial-gradient(ellipse 96% 90% at 50% 48%, transparent 62%, rgba(11, 20, 17, 0.28) 100%);
+    background:
+      radial-gradient(ellipse 46% 62% at 50% 42%, rgba(255, 255, 255, 0.14) 0%, transparent 72%),
+      radial-gradient(ellipse 92% 84% at 50% 44%, transparent 52%, rgba(11, 20, 17, 0.28) 100%);
+  }
+  .ve-bottle-refl {
+    position: absolute;
+    left: 50%;
+    top: 590px;
+    transform: translateX(-50%) scaleY(-0.24);
+    transform-origin: top center;
+    height: 484px;
+    width: auto;
+    opacity: 0.14;
+    filter: blur(3.5px) brightness(0.8);
+    -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.8) 0%, transparent 28%);
+            mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.8) 0%, transparent 28%);
+    z-index: 4;
+    pointer-events: none;
+  }
+  .ve-cast-shadow {
+    position: absolute;
+    left: 50%;
+    bottom: 93px;
+    width: 310px;
+    height: 36px;
+    transform: translateX(-16%) skewX(-30deg);
+    border-radius: 50%;
+    background: radial-gradient(ellipse at 24% 50%, rgba(10, 14, 14, 0.56) 0%, rgba(10, 14, 14, 0.22) 48%, transparent 80%);
+    filter: blur(7px);
+    z-index: 5;
+  }
+  .ve-ao-wide {
+    position: absolute;
+    left: 50%;
+    bottom: 88px;
+    transform: translateX(-50%);
+    width: 264px;
+    height: 32px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at 50% 50%, rgba(10, 14, 14, 0.64) 0%, rgba(10, 14, 14, 0.20) 56%, transparent 82%);
+    filter: blur(3px);
+    z-index: 5;
+  }
+  .ve-ao-core {
+    position: absolute;
+    left: 50%;
+    bottom: 95px;
+    transform: translateX(-50%);
+    width: 164px;
+    height: 14px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at 50% 50%, rgba(5, 8, 8, 0.86) 0%, rgba(5, 8, 8, 0.35) 55%, transparent 80%);
+    z-index: 6;
+  }
+  .ve-caustic {
+    position: absolute;
+    left: 50%;
+    bottom: 89px;
+    transform: translateX(-50%);
+    width: 150px;
+    height: 18px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at 50% 50%, rgba(250, 206, 72, 0.28) 0%, transparent 74%);
+    filter: blur(5px);
+    z-index: 6;
+  }
+  .ve-bottle-img {
+    position: absolute;
+    left: 50%;
+    bottom: 97px;
+    transform: translateX(-50%);
+    height: 484px;
+    width: auto;
+    filter: brightness(1.02) contrast(1.04) saturate(1.04) drop-shadow(0 10px 26px rgba(0, 0, 0, 0.34));
+    z-index: 7;
   }
   .ve-studio-fade {
     position: absolute;
     left: 0;
     right: 0;
     bottom: 0;
-    height: 102px;
+    height: 156px;
     z-index: 8;
     pointer-events: none;
-    background: linear-gradient(180deg, rgba(11, 25, 20, 0) 0%, rgba(11, 25, 20, 0.22) 34%, rgba(11, 25, 20, 0.72) 72%, #0B1914 100%);
+    background: linear-gradient(180deg,
+      rgba(11, 25, 20, 0) 0%,
+      rgba(11, 25, 20, 0.18) 28%,
+      rgba(11, 25, 20, 0.54) 58%,
+      rgba(11, 25, 20, 0.88) 84%,
+      #0B1914 100%
+    );
   }
   .ve-overlay {
     position: relative;
@@ -1188,10 +1270,9 @@
 
     .werush-birds { left: max(56px, calc((100% - 1340px) / 2 + 40px)); }
 
-    .ve-studio-photo {
-      width: min(100%, 1340px);
-      height: 100%;
-      box-shadow: 0 0 90px rgba(0, 0, 0, 0.55);
+    .ve-bg-blur,
+    .ve-bg-sharp {
+      object-position: center 68%;
     }
 
     .site-footer {
@@ -1317,19 +1398,29 @@
     }
     .ve-studio { height: 500px; }
     .ve-studio > .wave-over { height: 34px; }
-    .ve-studio-extend { display: none; }
-    .ve-studio-photo {
-      left: 0;
-      top: 0;
-      transform: none;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 52%;
-      -webkit-mask-image: none;
-              mask-image: none;
+    .ve-bg-blur {
+      inset: -18px;
+      width: calc(100% + 36px);
+      height: calc(100% + 36px);
+      object-position: center center;
+      filter: blur(6.5px) brightness(1.06) contrast(1.03);
     }
-    .ve-studio-fade { height: 82px; }
+    .ve-bg-sharp {
+      inset: -18px;
+      width: calc(100% + 36px);
+      height: calc(100% + 36px);
+      object-position: center center;
+      filter: blur(1px) brightness(1.05) contrast(1.04);
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, transparent 58%, rgba(0, 0, 0, 0.5) 70%, rgba(0, 0, 0, 1) 80%, rgba(0, 0, 0, 0.85) 91%, rgba(0, 0, 0, 0.3) 100%);
+              mask-image: linear-gradient(180deg, transparent 0%, transparent 58%, rgba(0, 0, 0, 0.5) 70%, rgba(0, 0, 0, 1) 80%, rgba(0, 0, 0, 0.85) 91%, rgba(0, 0, 0, 0.3) 100%);
+    }
+    .ve-bottle-refl { top: 432px; height: 368px; filter: blur(3px) brightness(0.8); }
+    .ve-cast-shadow { bottom: 63px; width: 224px; height: 26px; transform: translateX(-18%) skewX(-30deg); }
+    .ve-ao-wide { bottom: 59px; width: 194px; height: 24px; }
+    .ve-ao-core { bottom: 64px; width: 124px; height: 11px; }
+    .ve-caustic { bottom: 60px; width: 112px; height: 14px; }
+    .ve-bottle-img { bottom: 66px; height: 368px; filter: brightness(1.02) contrast(1.04) saturate(1.04) drop-shadow(0 8px 20px rgba(0, 0, 0, 0.34)); }
+    .ve-studio-fade { height: 118px; }
     .ve-overlay {
       position: relative;
       left: auto;
@@ -1704,13 +1795,19 @@
 
   <section class="ve-product">
     <div class="ve-studio">
-      <img src="assets/verde-studio-extend.jpg" alt="" class="ve-studio-extend" loading="lazy" decoding="sync">
-      <img src="assets/verde-snack-studio.jpg" alt="Garrafa 300 ml Snack Líquido sabor banana Verde Essência" class="ve-studio-photo" loading="lazy" decoding="sync">
-      <div class="ve-studio-vignette"></div>
+      <img src="assets/verde-studio-bg-v5.jpg" alt="" class="ve-bg-blur" loading="lazy" decoding="sync">
+      <img src="assets/verde-studio-bg-v5.jpg" alt="" class="ve-bg-sharp" loading="lazy" decoding="sync">
+      <div class="ve-light"></div>
       <svg class="wave-over" viewBox="0 0 1280 96" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M0,0 L1280,0 L1280,38 C900,100 420,4 0,68 Z" fill="#D5AE56"/>
         <path d="M0,0 L1280,0 L1280,26 C900,88 420,-8 0,56 Z" fill="#13382C"/>
       </svg>
+      <img src="assets/verde-bottle-300ml.png" alt="" class="ve-bottle-refl" loading="lazy" decoding="sync">
+      <div class="ve-cast-shadow"></div>
+      <div class="ve-ao-wide"></div>
+      <div class="ve-ao-core"></div>
+      <div class="ve-caustic"></div>
+      <img src="assets/verde-bottle-300ml.png" alt="Garrafa 300 ml Snack Líquido sabor banana Verde Essência" class="ve-bottle-img" loading="lazy" decoding="sync">
       <div class="ve-studio-fade"></div>
     </div>
     <div class="ve-overlay reveal">
