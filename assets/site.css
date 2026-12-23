@@ -73,7 +73,7 @@
     top: 0;
     left: 0;
     right: 0;
-    height: 84px;
+    height: 98px;
     padding: 0 60px;
     display: flex;
     align-items: center;
@@ -82,12 +82,13 @@
     transition: background-color 0.3s ease, box-shadow 0.3s ease, height 0.3s ease, backdrop-filter 0.3s ease;
   }
   .topbar.scrolled {
-    height: 70px;
+    height: 72px;
     background: rgba(12, 38, 28, 0.90);
     backdrop-filter: blur(14px);
     box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
   }
-  .brand-logo { height: 44px; width: auto; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.34)); transition: transform 0.25s ease; }
+  .brand-logo { height: 64px; width: auto; filter: drop-shadow(0 5px 14px rgba(0, 0, 0, 0.36)); transition: transform 0.25s ease, height 0.3s ease; }
+  .topbar.scrolled .brand-logo { height: 48px; }
   .brand-logo:hover { transform: scale(1.04); }
   .nav { display: flex; align-items: center; gap: 40px; }
   .nav a {
@@ -132,8 +133,8 @@
     left: 50%;
     top: 50%;
     transform: translate(-50%, -48%);
-    width: 900px;
-    height: 500px;
+    width: 1100px;
+    height: 570px;
     z-index: 7;
   }
   .impact {
@@ -146,8 +147,8 @@
     text-shadow: 0 9px 0 rgba(7, 26, 36, 0.40), 0 20px 40px rgba(0, 0, 0, 0.46);
     white-space: nowrap;
   }
-  .word-raiz { font-size: 162px; left: 288px; top: 34px; transform: rotate(-1.5deg); z-index: 2; }
-  .word-mesa { font-size: 162px; left: 270px; top: 280px; transform: rotate(-1.5deg); z-index: 2; }
+  .word-raiz { font-size: 210px; left: 326px; top: 14px; transform: rotate(-1.5deg); z-index: 2; }
+  .word-mesa { font-size: 210px; left: 302px; top: 312px; transform: rotate(-1.5deg); z-index: 2; }
   .brush {
     position: absolute;
     font-family: 'Bilbo Swash Caps', cursive;
@@ -158,25 +159,25 @@
   }
   /* "Da" bem no MEIO vertical da letra R de RAIZ */
   .word-da {
-    font-size: 142px;
-    left: 132px;
-    top: 44px;
+    font-size: 154px;
+    left: 156px;
+    top: 52px;
     transform: rotate(-7deg);
     z-index: 6;
   }
   /* "para" entrando com fluidez entre RAIZ e MESA */
   .word-para {
-    font-size: 148px;
-    left: 514px;
-    top: 158px;
+    font-size: 156px;
+    left: 610px;
+    top: 180px;
     transform: translateX(-50%) rotate(-4deg);
     z-index: 6;
   }
   /* "Sua" bem no MEIO vertical da letra M de MESA */
   .word-sua {
-    font-size: 138px;
-    left: 114px;
-    top: 294px;
+    font-size: 150px;
+    left: 130px;
+    top: 348px;
     transform: rotate(-6deg);
     z-index: 6;
   }
@@ -1288,6 +1289,8 @@
   @media (min-width: 1400px) {
     .hero { height: clamp(860px, 100vh, 1040px); }
     .topbar { padding: 0 max(60px, calc((100% - 1340px) / 2 + 40px)); }
+    .brand-logo { height: 72px; }
+    .topbar.scrolled .brand-logo { height: 50px; }
 
     .about-content {
       width: 50%;
@@ -1361,16 +1364,17 @@
     .topbar { height: 66px; padding: 0 18px; }
     .topbar.scrolled { height: 60px; }
     .brand-logo { height: 32px; }
+    .topbar.scrolled .brand-logo { height: 30px; }
     .nav { display: none; }
     .nav-cta { padding: 9px 15px; font-size: 13px; }
     .menu-toggle { display: inline-flex; }
 
-    /* 1. HERO — mantém o encaixe EXATO de Da RAIZ para Sua MESA em escala */
+    /* 1. HERO — mantém o encaixe EXATO de Da RAIZ para Sua MESA em escala equilibrada */
     .hero { height: 680px; }
     .hero-bg { filter: none; transform: translate3d(0, 0, 0); will-change: transform; }
     .signature-stage {
       top: 49%;
-      transform: translate(-50%, -50%) scale(0.47);
+      transform: translate(-50%, -50%) scale(0.37);
       transform-origin: center center;
     }
     .origin-line {
