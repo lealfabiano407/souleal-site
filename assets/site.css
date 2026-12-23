@@ -132,49 +132,51 @@
     left: 50%;
     top: 50%;
     transform: translate(-50%, -48%);
-    width: 860px;
-    height: 520px;
+    width: 900px;
+    height: 500px;
     z-index: 7;
   }
   .impact {
     position: absolute;
-    font-family: 'Anton', system-ui, sans-serif;
+    font-family: 'Chonburi', Georgia, serif;
     text-transform: uppercase;
     letter-spacing: 0.02em;
-    line-height: 0.88;
+    line-height: 0.92;
     color: #FFE033;
-    text-shadow: 0 10px 0 rgba(9, 38, 18, 0.42), 0 22px 44px rgba(0, 0, 0, 0.44);
+    text-shadow: 0 9px 0 rgba(7, 26, 36, 0.40), 0 20px 40px rgba(0, 0, 0, 0.46);
+    white-space: nowrap;
   }
-  .word-raiz { font-size: 212px; left: 224px; top: 8px; transform: rotate(-1.5deg); z-index: 2; }
-  .word-mesa { font-size: 220px; left: 262px; top: 282px; transform: rotate(-1.5deg); z-index: 2; }
+  .word-raiz { font-size: 162px; left: 288px; top: 34px; transform: rotate(-1.5deg); z-index: 2; }
+  .word-mesa { font-size: 162px; left: 270px; top: 280px; transform: rotate(-1.5deg); z-index: 2; }
   .brush {
     position: absolute;
-    font-family: 'Kaushan Script', cursive;
+    font-family: 'Bilbo Swash Caps', cursive;
     color: #FFFDF7;
-    line-height: 1;
-    text-shadow: 0 5px 0 rgba(8, 32, 16, 0.50), 0 14px 26px rgba(0, 0, 0, 0.46);
+    line-height: 0.94;
+    text-shadow: 0 5px 18px rgba(0, 0, 0, 0.68), 0 2px 5px rgba(0, 0, 0, 0.56);
+    white-space: nowrap;
   }
   /* "Da" bem no MEIO vertical da letra R de RAIZ */
   .word-da {
-    font-size: 102px;
-    left: 112px;
-    top: 66px;
+    font-size: 142px;
+    left: 132px;
+    top: 44px;
     transform: rotate(-7deg);
     z-index: 6;
   }
-  /* "para" levemente maior, com a perna do 'p' entrando na perna direita da letra M */
+  /* "para" entrando com fluidez entre RAIZ e MESA */
   .word-para {
-    font-size: 114px;
-    left: 484px;
-    top: 168px;
+    font-size: 148px;
+    left: 514px;
+    top: 158px;
     transform: translateX(-50%) rotate(-4deg);
     z-index: 6;
   }
   /* "Sua" bem no MEIO vertical da letra M de MESA */
   .word-sua {
-    font-size: 102px;
-    left: 110px;
-    top: 342px;
+    font-size: 138px;
+    left: 114px;
+    top: 294px;
     transform: rotate(-6deg);
     z-index: 6;
   }
@@ -1368,7 +1370,7 @@
     .hero-bg { filter: none; transform: translate3d(0, 0, 0); will-change: transform; }
     .signature-stage {
       top: 49%;
-      transform: translate(-50%, -50%) scale(0.49);
+      transform: translate(-50%, -50%) scale(0.47);
       transform-origin: center center;
     }
     .origin-line {
