@@ -906,7 +906,7 @@
     border-radius: 50%;
     background: radial-gradient(circle, rgba(249, 190, 43, 0.26) 0%, rgba(249, 190, 43, 0.06) 58%, transparent 74%);
   }
-  .ck-mascot { position: relative; z-index: 2; width: 592px; height: auto; filter: drop-shadow(0 28px 42px rgba(56, 38, 12, 0.20)); transition: transform 0.35s ease; }
+  .ck-mascot { position: relative; z-index: 2; width: 592px; height: auto; filter: drop-shadow(0 16px 24px rgba(56, 38, 12, 0.12)); transition: transform 0.35s ease; }
   .ck-1:hover .ck-mascot { transform: scale(1.03) rotate(-1deg); }
   .ck-1-brand { max-width: 450px; flex: 0.9; text-align: left; }
   .ck-kicker { font-size: 13px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #8E7647; margin-bottom: 24px; }
@@ -1001,13 +1001,25 @@
   .ck-3-photo-band > .wave-over-bottom { height: 28px; }
   .ck-wave-top { height: 46px; }
   .ck-wave-bottom { height: 34px; }
-  .ck-3-bg {
+  .ck-3-bg-studio {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center 54%;
+    object-position: center;
+    z-index: 1;
+  }
+  .ck-3-bowl {
+    position: absolute;
+    left: 50%;
+    top: 56%;
+    transform: translate(-43.75%, -50%);
+    height: 82%;
+    width: auto;
+    max-width: none;
+    z-index: 2;
+    pointer-events: none;
   }
   .ck-3-caption-band {
     position: relative;
@@ -1359,19 +1371,10 @@
     .about-scene:hover .about-photo { transform: scale(1.06); }
 
     .ck-3-photo-band {
-      background: linear-gradient(90deg, #F6F9FB 0%, #F5F7FA 26%, #EEEFF2 70%, #E7E9ED 100%);
+      background: #E9EAEB;
     }
-    .ck-3-bg {
-      left: 50%;
-      right: auto;
-      width: 100%;
-      max-width: 1560px;
-      height: 100%;
-      transform: translateX(-50%);
-      object-fit: cover;
-      object-position: center 54%;
-      mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.35) 5%, rgba(0, 0, 0, 0.88) 10%, #000 13%, #000 80.5%, rgba(0, 0, 0, 0.42) 82.5%, transparent 84.5%);
-      -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.35) 5%, rgba(0, 0, 0, 0.88) 10%, #000 13%, #000 80.5%, rgba(0, 0, 0, 0.42) 82.5%, transparent 84.5%);
+    .ck-3-bowl {
+      height: 84%;
     }
 
     .sun-glow { right: max(60px, calc((100% - 1340px) / 2 + 26px)); }
@@ -1700,7 +1703,8 @@
     .ck-eagle-wrap { width: 136px; margin: 0 0 24px; }
     .ck-2-line { font-size: 21px; }
 
-    .ck-3-photo-band { height: 280px; }
+    .ck-3-photo-band { height: 290px; }
+    .ck-3-bowl { height: auto; width: 112%; top: 58%; transform: translate(-43.75%, -50%); }
     .ck-3-photo-band > .wave-over { height: 28px; }
     .ck-3-photo-band > .wave-over-bottom { height: 18px; }
     .ck-wave-top { height: 28px; }
