@@ -208,3 +208,45 @@
     }
   }
 })();
+
+// 7. Formulário de contato -> contato@souleal.com (via FormSubmit)
+(() => {
+  const form = document.getElementById('contact-form');
+  if (!form) return;
+  const status = document.getElementById('cf-status');
+  const btn = form.querySelector('.cf-btn');
+  const btnHTML = btn.innerHTML;
+  const setStatus = (html, cls) => { status.className = 'cf-status ' + (cls || ''); status.innerHTML = html; };
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const fields = ['nome', 'contato', 'mensagem'].map((n) => form.elements[n]);
+    fields.forEach((f) => f.classList.remove('cf-invalid'));
+    const bad = fields.filter((f) => f.value.trim().length < (f.name === 'mensagem' ? 5 : 3));
+    if (bad.length) {
+      bad.forEach((f) => f.classList.add('cf-invalid'));
+      bad[0].focus();
+      setStatus('Preencha nome, contato e mensagem para enviar.', 'err');
+      return;
+    }
+    if (form.elements._honey.value) return; // bot
+    btn.disabled = true;
+    btn.textContent = 'Enviando…';
+    setStatus('');
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/contato@souleal.com', {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: new FormData(form),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.success === 'false' || data.success === false) throw new Error('send failed');
+      form.reset();
+      setStatus('Mensagem enviada! Entraremos em contato em breve.', 'ok');
+    } catch (err) {
+      setStatus('Não foi possível enviar agora. Fale com a gente pelo <a href="https://wa.me/5551996015945" target="_blank" rel="noopener noreferrer">WhatsApp</a> ou em <a href="mailto:contato@souleal.com">contato@souleal.com</a>.', 'err');
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = btnHTML;
+    }
+  });
+})();
