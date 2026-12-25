@@ -31,9 +31,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bilbo+Swash+Caps&family=Exo+2:wght@600;800&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Kaushan+Script&family=Montserrat:ital,wght@0,900;1,700&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="/assets/hero-poster-mobile-v4.webp" type="image/webp" media="(max-width: 900px)" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/hero-mobile-static.webp" type="image/webp" media="(max-width: 900px)" fetchpriority="high">
 <link rel="preload" as="image" href="/assets/hero-poster-4k.webp" type="image/webp" media="(min-width: 901px)" fetchpriority="high">
-<link rel="stylesheet" href="/assets/site.css?v=51">
+<link rel="stylesheet" href="/assets/site.css?v=52">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -155,19 +155,20 @@
 
   <main>
   <section class="hero" id="inicio">
-    <video class="hero-bg" id="hero-video" autoplay muted loop playsinline preload="metadata"></video>
+    <img class="hero-bg-mob" src="/assets/hero-mobile-static.webp" alt="" width="608" height="1080" fetchpriority="high" decoding="async" aria-hidden="true">
+    <video class="hero-bg" id="hero-video" autoplay muted loop playsinline preload="none"></video>
     <script>
       (function () {
         var v = document.getElementById('hero-video');
         if (!v) return;
+        if (window.matchMedia('(max-width: 900px)').matches) return;
         v.muted = true;
         v.defaultMuted = true;
         v.playsInline = true;
         v.setAttribute('muted', '');
         v.setAttribute('playsinline', '');
-        var mob = window.matchMedia('(max-width: 900px)').matches;
-        v.poster = mob ? '/assets/hero-poster-mobile-v4.webp' : '/assets/hero-poster-4k.webp';
-        v.src = mob ? '/assets/video/hero-folha-mobile-v4.mp4' : '/assets/video/hero-folha-4k.mp4';
+        v.poster = '/assets/hero-poster-4k.webp';
+        v.src = '/assets/video/hero-folha-4k.mp4';
         if (!(navigator.connection && navigator.connection.saveData)) {
           v.preload = 'auto';
         }
@@ -199,6 +200,20 @@
               <stop offset="88%" stop-color="#FFD84D" stop-opacity="0.92"/>
               <stop offset="100%" stop-color="#FFE678" stop-opacity="0"/>
             </linearGradient>
+            <linearGradient id="silkGoldAuraMob" x1="388" y1="172" x2="758" y2="358" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFD84D" stop-opacity="0"/>
+              <stop offset="16%" stop-color="#FFD84D" stop-opacity="0.34"/>
+              <stop offset="50%" stop-color="#FFF2B2" stop-opacity="0.46"/>
+              <stop offset="84%" stop-color="#FFD84D" stop-opacity="0.34"/>
+              <stop offset="100%" stop-color="#FFD84D" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="silkGoldCoreMob" x1="388" y1="172" x2="758" y2="358" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFE678" stop-opacity="0"/>
+              <stop offset="12%" stop-color="#FFD84D" stop-opacity="0.92"/>
+              <stop offset="50%" stop-color="#FFF9D6" stop-opacity="1"/>
+              <stop offset="88%" stop-color="#FFD84D" stop-opacity="0.92"/>
+              <stop offset="100%" stop-color="#FFE678" stop-opacity="0"/>
+            </linearGradient>
             <filter id="silkAuraBlur" x="-15%" y="-25%" width="130%" height="150%">
               <feGaussianBlur stdDeviation="2.6"/>
             </filter>
@@ -209,7 +224,8 @@
           </defs>
           <path class="journey-arc-path journey-arc-desk" d="M 460 143 C 615 144, 670 364, 786 368" stroke="url(#silkGoldAura)" stroke-width="5.2" stroke-linecap="round" fill="none" filter="url(#silkAuraBlur)"/>
           <path class="journey-arc-path journey-arc-desk" d="M 460 143 C 615 144, 670 364, 786 368" stroke="url(#silkGoldCore)" stroke-width="2.1" stroke-linecap="round" fill="none" filter="url(#silkCoreGlow)"/>
-          <path class="journey-arc-path journey-arc-mob" d="M 430 176 C 535 194, 705 330, 818 352" stroke="url(#silkGoldCore)" stroke-width="2" stroke-linecap="round" fill="none" filter="url(#silkCoreGlow)"/>
+          <path class="journey-arc-path journey-arc-mob" d="M 388 172 C 618 178, 636 346, 758 358" stroke="url(#silkGoldAuraMob)" stroke-width="5.2" vector-effect="non-scaling-stroke" stroke-linecap="round" fill="none" filter="url(#silkAuraBlur)"/>
+          <path class="journey-arc-path journey-arc-mob" d="M 388 172 C 618 178, 636 346, 758 358" stroke="url(#silkGoldCoreMob)" stroke-width="2.1" vector-effect="non-scaling-stroke" stroke-linecap="round" fill="none" filter="url(#silkCoreGlow)"/>
         </svg>
 
         <span class="journey-para">para</span>
@@ -221,9 +237,9 @@
       </h1>
 
       <!-- 3D foreground banana leaf layer passing IN FRONT OF RAIZ -->
-      <img src="/assets/hero-leaf-fg.webp" alt="" aria-hidden="true" class="hero-leaf-fg hero-leaf-fg-main">
-      <img src="/assets/hero-leaf-fg.webp" alt="" aria-hidden="true" class="hero-leaf-fg hero-leaf-fg-base">
-      <img src="/assets/hero-leaf-fg.webp" alt="" aria-hidden="true" class="hero-leaf-fg hero-leaf-fg-right">
+      <picture><source media="(max-width: 900px)" srcset="/assets/hero-leaf-fg-mob.webp"><img src="/assets/hero-leaf-fg.webp" alt="" aria-hidden="true" class="hero-leaf-fg hero-leaf-fg-main"></picture>
+      <picture><source media="(max-width: 900px)" srcset="/assets/hero-leaf-fg-mob.webp"><img src="/assets/hero-leaf-fg.webp" alt="" aria-hidden="true" class="hero-leaf-fg hero-leaf-fg-base"></picture>
+      <picture><source media="(max-width: 900px)" srcset="/assets/hero-leaf-fg-mob.webp"><img src="/assets/hero-leaf-fg.webp" alt="" aria-hidden="true" class="hero-leaf-fg hero-leaf-fg-right"></picture>
     </div>
 
     <p class="origin-line"><b>Leal Comércio e Transporte</b> · Três Cachoeiras, RS</p>
