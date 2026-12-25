@@ -11,7 +11,7 @@
   const updateScroll = () => {
     scrollTicking = false;
     const y = window.scrollY;
-    if (topbar) topbar.classList.toggle('scrolled', isSubpage || y > 40);
+    if (topbar) topbar.classList.toggle('scrolled', isSubpage || y > 24);
     if (!prefersReduced && !isMobileView()) {
       parallaxEls.forEach((el) => {
         const pRect = el.parentElement.getBoundingClientRect();
