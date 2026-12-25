@@ -33,7 +33,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bilbo+Swash+Caps&family=Exo+2:wght@600;800&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Kaushan+Script&family=Montserrat:ital,wght@0,900;1,700&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/assets/hero-poster-mobile-v4.webp" type="image/webp" media="(max-width: 900px)" fetchpriority="high">
 <link rel="preload" as="image" href="/assets/hero-poster-4k.webp" type="image/webp" media="(min-width: 901px)" fetchpriority="high">
-<link rel="stylesheet" href="/assets/site.css?v=29">
+<link rel="stylesheet" href="/assets/site.css?v=43">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -185,16 +185,21 @@
           <span class="journey-raiz">RAIZ</span>
         </span>
 
-        <svg class="journey-arc" viewBox="0 0 680 340" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <svg class="journey-arc" viewBox="0 0 1240 460" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <defs>
-            <linearGradient id="journeyGoldGrad" x1="40" y1="30" x2="620" y2="300" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#FFD63B" stop-opacity="0.22"/>
-              <stop offset="48%" stop-color="#FFE678" stop-opacity="0.92"/>
-              <stop offset="100%" stop-color="#FFD63B" stop-opacity="0.98"/>
+            <linearGradient id="silkGoldA" x1="420" y1="176" x2="820" y2="352" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFE678" stop-opacity="0"/>
+              <stop offset="18%" stop-color="#FFE678" stop-opacity="0.88"/>
+              <stop offset="50%" stop-color="#FFF5BD" stop-opacity="0.96"/>
+              <stop offset="82%" stop-color="#FFE678" stop-opacity="0.88"/>
+              <stop offset="100%" stop-color="#FFE678" stop-opacity="0"/>
             </linearGradient>
+            <filter id="softGoldGlow" x="-10%" y="-20%" width="120%" height="140%">
+              <feGaussianBlur stdDeviation="1.4" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
           </defs>
-          <path class="journey-arc-path" d="M 48 48 C 200 54, 290 212, 444 274 C 514 300, 568 304, 620 304" stroke="url(#journeyGoldGrad)" stroke-width="2.4" stroke-linecap="round"/>
-          <circle class="journey-arc-dot" cx="620" cy="304" r="5" fill="#FFF3B0"/>
+          <path class="journey-arc-path" d="M 430 176 C 535 194, 705 330, 818 352" stroke="url(#silkGoldA)" stroke-width="2" stroke-linecap="round" fill="none" filter="url(#softGoldGlow)"/>
         </svg>
 
         <span class="journey-para">para</span>
@@ -211,6 +216,7 @@
       <img src="/assets/hero-leaf-fg.webp" alt="" aria-hidden="true" class="hero-leaf-fg hero-leaf-fg-right">
     </div>
 
+    <p class="origin-line"><b>Leal Comércio e Transporte</b> · Três Cachoeiras, RS</p>
     <a href="#quem-somos" class="scroll-btn" aria-label="Rolar para Quem Somos">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
     </a>
@@ -270,7 +276,6 @@
           <h2 class="bunch-name">Prata</h2>
           <span class="bunch-underline"></span>
         </div>
-        <p class="bunch-meta">Firme, leve e maior durabilidade</p>
       </article>
 
       <article class="bunch-item reveal">
@@ -282,7 +287,6 @@
           <h2 class="bunch-name">Caturra</h2>
           <span class="bunch-underline"></span>
         </div>
-        <p class="bunch-meta">Doce, macia e ótimo giro de gôndola</p>
       </article>
 
       <article class="bunch-item reveal">
@@ -294,7 +298,6 @@
           <h2 class="bunch-name">Maçã</h2>
           <span class="bunch-underline"></span>
         </div>
-        <p class="bunch-meta">Aromática, delicada e sabor marcante</p>
       </article>
     </div>
 
@@ -332,17 +335,19 @@
     </button>
   </section>
 
-  <svg class="wave" style="background:#070A0D; margin-top:-1px; margin-bottom:-2px;" viewBox="0 0 1280 96" xmlns="http://www.w3.org/2000/svg">
-    <path d="M0,40 C340,98 760,2 1280,58 L1280,96 L0,96 Z" fill="#D5AE56"/>
-    <path d="M0,52 C350,108 780,14 1280,70 L1280,96 L0,96 Z" fill="#13382C"/>
-  </svg>
-
   <section class="ve-brand">
+    <svg class="wave-over ve-brand-wave-top" viewBox="0 0 1280 96" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M0,0 L1280,0 L1280,70 C780,14 350,108 0,52 Z" fill="#D5AE56"/>
+      <path d="M0,0 L1280,0 L1280,58 C760,2 340,98 0,40 Z" fill="#070A0D"/>
+    </svg>
     <div class="ve-glow"></div>
     <p class="kicker ve-brand-kicker">Nutrição natural</p>
     <img src="/assets/verde-logo-light-hd.webp" alt="Verde Essência" class="ve-logo reveal" loading="lazy" decoding="async" width="2238" height="798">
     <div class="ve-rule"></div>
-    <h2 class="ve-manifesto reveal">O essencial da natureza,<br>do jeito que a vida pede.</h2>
+    <h2 class="ve-manifesto reveal">
+      <span class="ve-man-l1">O essencial da natureza,</span>
+      <span class="ve-man-l2">do jeito que a vida pede.</span>
+    </h2>
   </section>
 
   <section class="ve-product">
@@ -425,8 +430,10 @@
       <div class="pack-copy-side reveal">
         <img src="/assets/banana-kids-logo.webp" alt="Banana Kids" class="bkids-logo" loading="lazy" decoding="async" width="420" height="203">
         <h3 class="pack-title">
-          <span class="pack-title-top">Nem grande,</span>
-          <span class="pack-title-bot">nem <span class="bk-smile-wrap">pequena!<svg class="bk-smile-svg" viewBox="0 0 180 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M8 6 Q90 24 172 6" stroke="#FFC82C" stroke-width="6.5" stroke-linecap="round"/></svg></span></span>
+          <span class="bk-nem">Nem</span>
+          <span class="bk-word-big">GRANDE</span>
+          <span class="bk-nem">Nem</span>
+          <span class="bk-word-small"><span class="bk-smile-wrap">pequena<svg class="bk-smile-svg" viewBox="0 0 180 22" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M8 6 Q90 24 172 6" stroke="#FFC82C" stroke-width="6.5" stroke-linecap="round"/></svg></span><span class="bk-bang" aria-hidden="true">!</span></span>
         </h3>
         <p class="pack-desc">O tamanho perfeito para a hora do lanche virar festa.</p>
         <a href="https://wa.me/5551996015945?text=Ol%C3%A1!%20Gostaria%20de%20cotar%20a%20linha%20Banana%20Kids." target="_blank" rel="noopener noreferrer" class="bk-cta">Solicitar cotação <span aria-hidden="true">→</span></a>
@@ -470,12 +477,11 @@
         </div>
       </div>
     </div>
+    <svg class="wave-over-bottom bk-wave-bottom" viewBox="0 0 1280 76" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M0,30 C360,80 860,2 1280,48 L1280,76 L0,76 Z" fill="#F9BE2B"/>
+      <path d="M0,40 C360,86 860,12 1280,58 L1280,76 L0,76 Z" fill="#FFFDF8"/>
+    </svg>
   </section>
-
-  <svg class="wave" style="background:#FFF6DC; margin-top:-1px; margin-bottom:-2px;" viewBox="0 0 1280 76" xmlns="http://www.w3.org/2000/svg">
-    <path d="M0,30 C360,80 860,2 1280,48 L1280,76 L0,76 Z" fill="#F9BE2B"/>
-    <path d="M0,40 C360,86 860,12 1280,58 L1280,76 L0,76 Z" fill="#FFFDF8"/>
-  </svg>
 
   <section class="ck-1" id="chips-king">
     <div class="ck-1-inner">
@@ -492,7 +498,7 @@
 
   <svg class="wave ck-wave-top" style="background:#FBF7EC; margin-top:-1px; margin-bottom:-2px;" viewBox="0 0 1280 96" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
     <path d="M0,38 C320,96 760,0 1280,54 L1280,96 L0,96 Z" fill="#D5AE56"/>
-    <path d="M0,50 C340,104 780,12 1280,66 L1280,96 L0,96 Z" fill="#4A9FD6"/>
+    <path d="M0,50 C340,104 780,12 1280,66 L1280,96 L0,96 Z" fill="#1D6EA3"/>
   </svg>
 
   <section class="ck-2">
@@ -512,10 +518,10 @@
     <img src="/assets/chips-bowl-cutout.webp" alt="Banana chips douradas Chips King" class="ck-3-bowl" loading="lazy" decoding="async" width="1441" height="842">
     <svg class="wave-over" viewBox="0 0 1280 96" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M0,0 L1280,0 L1280,36 C920,98 420,4 0,68 Z" fill="#D5AE56"/>
-      <path d="M0,0 L1280,0 L1280,24 C920,86 420,-8 0,56 Z" fill="#2779B1"/>
+      <path d="M0,0 L1280,0 L1280,24 C920,86 420,-8 0,56 Z" fill="#11446C"/>
     </svg>
     <svg class="wave-over-bottom" viewBox="0 0 1280 54" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M0,28 C360,58 900,-4 1280,34 L1280,54 L0,54 Z" fill="#2779B1"/>
+      <path d="M0,28 C360,58 900,-4 1280,34 L1280,54 L0,54 Z" fill="#1D6EA3"/>
     </svg>
   </section>
 
@@ -534,17 +540,16 @@
         </span>
         <span class="ck-3-sub">a cada mordida.</span>
       </h2>
-      <p class="ck-3-note">Leve, dourada e gostosa — pronta para qualquer pausa do dia.</p>
+      <p class="ck-3-note">Leve, dourada e gostosa • pronta para qualquer pausa do dia.</p>
     </div>
     <a href="https://wa.me/5551996015945?text=Ol%C3%A1!%20Gostaria%20de%20cotar%20a%20linha%20Chips%20King." target="_blank" rel="noopener noreferrer" class="ck-3-cta">Solicitar cotação →</a>
   </section>
 
-  <svg class="wave ck-wave-bottom" style="background:#11446C; margin-top:-1px; margin-bottom:-2px;" viewBox="0 0 1280 70" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M0,34 C340,74 820,4 1280,44 L1280,70 L0,70 Z" fill="#C9A45C"/>
-    <path d="M0,46 C350,82 830,16 1280,54 L1280,70 L0,70 Z" fill="#E3E0DA"/>
-  </svg>
-
   <section class="act-sabor" id="sabor-mais">
+    <svg class="wave-over ck-wave-bottom" viewBox="0 0 1280 70" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M0,0 L1280,0 L1280,54 C830,16 350,82 0,46 Z" fill="#C9A45C"/>
+      <path d="M0,0 L1280,0 L1280,44 C820,4 340,74 0,34 Z" fill="#11446C"/>
+    </svg>
     <div class="sabor-inner-frame"></div>
     <p class="kicker">Linha premium</p>
     <img src="/assets/sabor-logo.webp" alt="Sabor+" class="sabor-logo reveal" loading="lazy" decoding="async" width="440" height="174">

@@ -157,36 +157,36 @@
   .signature-stage {
     position: absolute;
     left: 50%;
-    top: 52%;
+    top: 50%;
     transform: translate(-50%, -50%);
     width: min(1240px, 92vw);
-    height: clamp(390px, 56vh, 520px);
+    height: 460px;
     z-index: 4;
   }
   .journey-origin {
     position: absolute;
     left: 2%;
-    top: 8%;
+    top: 2%;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    z-index: 3;
+    z-index: 5;
   }
   .journey-da {
     font-family: 'Kaushan Script', cursive;
     font-style: normal;
     font-weight: 400;
-    font-size: clamp(40px, 4.4vw, 64px);
-    line-height: 0.98;
+    font-size: clamp(52px, 5.6vw, 80px);
+    line-height: 0.96;
     color: #FFFDF7;
-    margin-bottom: -6px;
-    margin-left: 4px;
-    text-shadow: 0 4px 18px rgba(4, 18, 12, 0.55);
+    margin-bottom: -4px;
+    margin-left: 21.5%;
+    text-shadow: 0 4px 18px rgba(4, 18, 12, 0.58);
   }
   .journey-raiz {
     font-family: 'Montserrat', 'Inter', sans-serif;
     font-weight: 900;
-    font-size: clamp(112px, 13vw, 188px);
+    font-size: clamp(104px, 12.2vw, 174px);
     letter-spacing: -0.04em;
     line-height: 0.84;
     text-transform: uppercase;
@@ -195,30 +195,20 @@
   }
   .journey-arc {
     position: absolute;
-    left: 24%;
-    top: 14%;
-    width: 48%;
-    height: 74%;
-    z-index: 4;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
     overflow: visible;
-    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.35));
   }
   .journey-arc-path {
-    stroke-dasharray: 820;
+    stroke-dasharray: 620;
     stroke-dashoffset: 0;
-    animation: drawJourneyArc 1.5s cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-  .journey-arc-dot {
-    animation: pulseJourneyDot 2.8s ease-in-out infinite;
-    transform-origin: 620px 304px;
+    animation: drawJourneyArc 1.7s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
   @keyframes drawJourneyArc {
-    from { stroke-dashoffset: 820; opacity: 0.2; }
+    from { stroke-dashoffset: 620; opacity: 0.2; }
     to { stroke-dashoffset: 0; opacity: 1; }
-  }
-  @keyframes pulseJourneyDot {
-    0%, 100% { transform: scale(1); opacity: 0.92; }
-    50% { transform: scale(1.45); opacity: 1; }
   }
   .journey-para {
     position: absolute;
@@ -227,7 +217,7 @@
     transform: translate(-50%, -48%);
     font-family: 'Kaushan Script', cursive;
     font-weight: 400;
-    font-size: clamp(68px, 7.8vw, 114px);
+    font-size: clamp(82px, 9.2vw, 134px);
     line-height: 0.96;
     color: #FFFDF7;
     white-space: nowrap;
@@ -237,26 +227,26 @@
   .journey-dest {
     position: absolute;
     right: 2%;
-    bottom: 8%;
+    bottom: 6%;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    z-index: 3;
+    z-index: 5;
   }
   .journey-sua {
     font-family: 'Kaushan Script', cursive;
     font-weight: 400;
-    font-size: clamp(40px, 4.4vw, 64px);
-    line-height: 0.98;
+    font-size: clamp(52px, 5.6vw, 80px);
+    line-height: 0.96;
     color: #FFFDF7;
-    margin-bottom: -6px;
-    margin-left: 4px;
-    text-shadow: 0 4px 18px rgba(4, 18, 12, 0.55);
+    margin-bottom: -4px;
+    margin-left: 44%;
+    text-shadow: 0 4px 18px rgba(4, 18, 12, 0.58);
   }
   .journey-mesa {
     font-family: 'Montserrat', 'Inter', sans-serif;
     font-weight: 900;
-    font-size: clamp(82px, 9.6vw, 138px);
+    font-size: clamp(78px, 9.2vw, 132px);
     letter-spacing: -0.02em;
     line-height: 0.88;
     text-transform: uppercase;
@@ -315,6 +305,21 @@
     .hero-leaf-fg, .journey-arc-path, .journey-arc-dot { animation: none; }
   }
 
+  .origin-line {
+    position: absolute;
+    left: 50%;
+    bottom: 98px;
+    transform: translateX(-50%);
+    z-index: 9;
+    font-size: 12.5px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 253, 245, 0.88);
+    text-shadow: 0 2px 12px rgba(4, 16, 10, 0.65);
+    white-space: nowrap;
+  }
+  .origin-line b { color: #FFD63B; font-weight: 700; }
   .scroll-btn {
     position: absolute;
     left: 50%;
@@ -643,7 +648,8 @@
   }
   .ve-brand {
     position: relative;
-    height: 600px;
+    height: 640px;
+    overflow: hidden;
     background: #13382C;
     display: flex;
     flex-direction: column;
@@ -652,11 +658,13 @@
     text-align: center;
     padding: 48px 56px 56px;
   }
+  .ve-brand-wave-top { height: 84px; }
   .ve-glow { position: absolute; width: 680px; height: 520px; border-radius: 50%; background: radial-gradient(circle, rgba(36, 98, 76, 0.72) 0%, transparent 70%); z-index: 1; }
   .ve-brand-kicker { position: relative; z-index: 2; color: #FACE48; margin-bottom: 24px; }
   .ve-logo { position: relative; z-index: 2; height: 184px; width: auto; margin-bottom: 42px; filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.24)); }
-  .ve-rule { position: relative; z-index: 2; width: 56px; height: 1.5px; background: rgba(250, 206, 72, 0.72); margin-bottom: 30px; }
-  .ve-manifesto { position: relative; z-index: 2; font-family: 'Fraunces', 'Georgia', serif; font-size: 39px; font-style: italic; font-weight: 400; line-height: 1.24; color: #F6F0DF; max-width: 680px; }
+  .ve-rule { position: relative; z-index: 2; width: 96px; height: 1.5px; background: linear-gradient(90deg, transparent, rgba(250, 206, 72, 0.92), transparent); margin-bottom: 28px; }
+  .ve-manifesto { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 10px; max-width: 720px; }
+  .ve-man-l1, .ve-man-l2 { font-family: 'Inter', system-ui, sans-serif; font-size: 15px; font-weight: 700; font-style: normal; letter-spacing: 0.28em; text-transform: uppercase; color: #FACE48; line-height: 1.5; }
 
   /* Novo estúdio claro de pedra/concreto desfocado + garrafa 300 ml INTEIRA + degradê suave na base */
   .ve-product {
@@ -816,7 +824,7 @@
   .ve-kicker { font-size: 14px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: #FACE48; margin-bottom: 14px; }
   .ve-title { font-size: 62px; font-weight: 800; line-height: 1.03; letter-spacing: -0.025em; color: #FFFDF7; text-shadow: 0 8px 28px rgba(0, 0, 0, 0.42); margin-bottom: 30px; }
   .ve-title span { color: #FACE48; }
-  .benefits-row { display: flex; flex-wrap: wrap; gap: 14px 16px; font-size: 19px; font-weight: 700; color: #FFFDF7; }
+  .benefits-row { display: grid; grid-template-columns: max-content max-content; gap: 12px 14px; font-size: 19px; font-weight: 700; color: #FFFDF7; }
   .benefits-row span {
     display: inline-flex;
     align-items: center;
@@ -902,12 +910,13 @@
     min-height: 760px;
     overflow: hidden;
     background: linear-gradient(180deg, #FFFDF5 0%, #FFF7DB 58%, #FFF0B3 100%);
-    padding: 152px 72px 92px;
+    padding: 152px 72px 136px;
     display: flex;
     align-items: center;
     justify-content: center;
   }
   .kidzz-2 > .wave-over { height: 112px; }
+  .bk-wave-bottom { height: 64px; }
   .bk-sun-glow {
     position: absolute;
     right: 6%;
@@ -944,14 +953,38 @@
     filter: drop-shadow(0 12px 22px rgba(90, 42, 6, 0.22));
   }
   .pack-title {
+    display: inline-grid;
+    grid-template-columns: auto auto;
+    column-gap: 12px;
+    row-gap: 4px;
+    align-items: baseline;
+    justify-items: start;
     font-family: 'Fredoka', system-ui, sans-serif;
-    font-size: 56px;
+    font-size: 52px;
     font-weight: 700;
     line-height: 1.04;
-    margin-bottom: 20px;
+    margin-bottom: 22px;
+    text-align: left;
   }
-  .pack-title-top { display: block; color: #421E05; }
-  .pack-title-bot { display: block; color: #B84C00; }
+  .bk-nem {
+    font-family: 'Kaushan Script', cursive;
+    font-weight: 400;
+    font-size: 40px;
+    color: #6E3C16;
+    justify-self: center;
+    line-height: 1;
+  }
+  .bk-word-big,
+  .bk-word-small {
+    font-family: 'Fredoka', system-ui, sans-serif;
+    font-weight: 700;
+    font-size: 52px;
+    line-height: 1.04;
+    justify-self: start;
+  }
+  .bk-word-big { color: #421E05; letter-spacing: -0.0145em; }
+  .bk-word-small { color: #B84C00; position: relative; display: inline-block; }
+  .bk-bang { position: absolute; left: 100%; top: 0; margin-left: 1px; color: #B84C00; }
   .bk-smile-wrap { position: relative; display: inline-block; padding-bottom: 14px; }
   .bk-smile-svg {
     position: absolute;
@@ -1119,14 +1152,14 @@
   }
   .ck-mascot { position: relative; z-index: 2; width: 592px; height: auto; filter: drop-shadow(0 16px 24px rgba(56, 38, 12, 0.12)); transition: transform 0.35s ease; }
   .ck-1:hover .ck-mascot { transform: scale(1.03) rotate(-1deg); }
-  .ck-1-brand { max-width: none; flex: 0.9; text-align: left; }
+  .ck-1-brand { max-width: none; flex: 0.9; display: flex; flex-direction: column; align-items: center; text-align: center; }
   .ck-kicker { font-size: 12.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #6B5733; margin-bottom: 24px; white-space: nowrap; }
-  .ck-logo { width: 355px; height: auto; margin-bottom: 24px; }
+  .ck-logo { width: 355px; height: auto; margin-bottom: 24px; display: block; }
 
   .ck-2 {
     position: relative;
     height: 520px;
-    background: linear-gradient(180deg, #4A9FD6 0%, #378DC5 55%, #2779B1 100%);
+    background: linear-gradient(180deg, #1D6EA3 0%, #165985 55%, #11446C 100%);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1233,16 +1266,18 @@
   }
   .ck-3-caption-band {
     position: relative;
+    z-index: 9;
+    margin-top: -2px;
     width: 100%;
-    background: linear-gradient(180deg, #1D6EA3 0%, #165985 55%, #11446C 100%);
+    background: linear-gradient(180deg, #1D6EA3 0%, #1D6EA3 18px, #165985 55%, #11446C 100%);
     color: #FFFDF7;
-    padding: 62px 58px 104px;
+    padding: 64px 58px 104px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 28px;
   }
-  .ck-3-copy { max-width: 900px; }
+  .ck-3-copy { max-width: 900px; display: flex; flex-direction: column; align-items: center; text-align: center; }
   .ck-3-slogan {
     display: flex;
     align-items: baseline;
@@ -1284,7 +1319,7 @@
     margin-left: 2px;
     text-shadow: 0 3px 16px rgba(8, 36, 66, 0.42);
   }
-  .ck-3-note { margin-top: 16px; font-size: 17px; line-height: 1.5; color: rgba(255, 255, 255, 0.94); max-width: 600px; text-shadow: 0 1px 8px rgba(8, 36, 66, 0.28); }
+  .ck-3-note { margin-top: 16px; font-size: 19.5px; font-weight: 500; line-height: 1.48; color: rgba(255, 255, 255, 0.95); max-width: none; text-align: center; text-shadow: 0 1px 8px rgba(8, 36, 66, 0.28); }
   .ck-3-cta {
     display: inline-flex;
     align-items: center;
@@ -1315,7 +1350,7 @@
     overflow: hidden;
     padding: 68px 48px 40px;
   }
-  .sabor-inner-frame { position: absolute; inset: 34px 44px; border: 1px solid rgba(176, 138, 72, 0.24); pointer-events: none; z-index: 1; }
+  .sabor-inner-frame { position: absolute; inset: 48px 44px 34px; border: 1px solid rgba(176, 138, 72, 0.24); pointer-events: none; z-index: 1; }
   .act-sabor .kicker { position: relative; z-index: 3; color: #5C4630; margin-bottom: 44px; }
   .sabor-logo { position: relative; z-index: 3; width: 450px; height: auto; margin-top: 10px; margin-bottom: 24px; filter: drop-shadow(0 6px 14px rgba(84, 54, 28, 0.10)); }
   .sabor-rule { position: relative; z-index: 3; width: 58px; height: 1.5px; background: #B89352; margin-bottom: 18px; }
@@ -1601,7 +1636,9 @@
     .kidzz-2 { padding: 132px 36px 76px; }
     .bk-stage { gap: 32px; }
     .pack-copy-side { flex: 0 0 340px; max-width: 340px; }
-    .pack-title { font-size: 44px; }
+    .pack-title { font-size: 42px; }
+    .bk-nem { font-size: 32px; }
+    .bk-word-big, .bk-word-small { font-size: 42px; }
     .ck-1 { padding: 20px 36px; }
     .ck-mascot { width: 460px; }
     .soft-disc { width: 420px; height: 420px; }
@@ -1630,22 +1667,30 @@
     .hero { height: clamp(580px, 88svh, 690px); }
     .hero-bg { filter: brightness(0.96) contrast(1.06) saturate(0.84) hue-rotate(24deg); transform: translate3d(0, 0, 0); }
     .signature-stage {
-      width: 88vw;
+      width: 90vw;
       height: 360px;
-      top: 50%;
+      top: 49%;
       transform: translate(-50%, -48%);
     }
     .journey-origin { left: 0; top: 4%; bottom: auto; }
-    .journey-da { font-size: 32px; margin-bottom: -4px; }
-    .journey-raiz { font-size: clamp(68px, 20vw, 90px); }
-    .journey-arc { left: 12%; top: 18%; width: 76%; height: 64%; }
-    .journey-para { font-size: clamp(46px, 13vw, 62px); top: 50%; }
-    .journey-dest { right: 0; bottom: 6%; top: auto; }
-    .journey-sua { font-size: 32px; margin-bottom: -4px; }
+    .journey-da { font-size: 40px; margin-bottom: -2px; margin-left: 18.5%; }
+    .journey-raiz { font-size: clamp(68px, 20vw, 88px); }
+    .journey-arc { inset: 0; width: 100%; height: 100%; opacity: 0.9; transform: translate(5%, -2%); }
+    .journey-para { font-size: clamp(58px, 16vw, 76px); top: 49%; }
+    .journey-dest { right: 0; bottom: 8%; top: auto; align-items: flex-start; }
+    .journey-sua { font-size: 40px; margin-bottom: -2px; margin-left: 42%; }
     .journey-mesa { font-size: clamp(50px, 14.5vw, 66px); }
     .hero-leaf-fg-main { width: 150px; left: -12%; top: 28%; bottom: auto; }
     .hero-leaf-fg-base { width: 140px; left: -14%; bottom: -8%; }
     .hero-leaf-fg-right { width: 145px; right: -14%; bottom: -8%; }
+    .origin-line {
+      bottom: 76px;
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      max-width: 92vw;
+      white-space: nowrap;
+      text-align: center;
+    }
     .scroll-btn { bottom: 26px; width: 40px; height: 40px; }
     .hero-wave { height: 28px; }
 
@@ -1730,11 +1775,13 @@
     .play-ring svg { width: 22px; height: 22px; }
     .play-caption { font-size: 11px; letter-spacing: 0.14em; }
 
-    .ve-brand { height: auto; padding: 54px 24px 62px; }
+    .ve-brand { height: auto; padding: 84px 24px 62px; }
+    .ve-brand-wave-top { height: 42px; }
     .ve-glow { width: 320px; height: 260px; }
     .ve-logo { height: 78px; margin-bottom: 22px; }
     .ve-rule { margin-bottom: 22px; }
-    .ve-manifesto { font-size: 25px; line-height: 1.3; }
+    .ve-manifesto { gap: 6px; }
+    .ve-man-l1, .ve-man-l2 { font-size: 11.5px; letter-spacing: 0.20em; line-height: 1.55; }
 
     .ve-product {
       height: auto;
@@ -1783,7 +1830,7 @@
     }
     .ve-kicker { font-size: 11px; letter-spacing: 0.13em; margin-bottom: 8px; }
     .ve-title { font-size: 32px; line-height: 1.08; margin-bottom: 16px; }
-    .benefits-row { gap: 8px; font-size: 13.5px; }
+    .benefits-row { display: flex; flex-wrap: wrap; gap: 8px; font-size: 13.5px; }
     .benefits-row span { padding: 7px 12px; gap: 7px; }
     .benefits-row b { font-size: 14.5px; }
     .ve-cta { width: 100%; justify-content: center; padding: 15px 22px; font-size: 14.5px; }
@@ -1862,7 +1909,9 @@
       margin: 0 auto;
     }
     .pack-copy-side .bkids-logo { display: none; }
-    .pack-title { font-size: 38px; margin-bottom: 14px; }
+    .pack-title { font-size: 36px; column-gap: 9px; margin-bottom: 16px; }
+    .bk-nem { font-size: 28px; }
+    .bk-word-big, .bk-word-small { font-size: 36px; }
     .bk-smile-svg { height: 14px; }
     .pack-desc { font-size: 16px; margin: 0 auto 24px; max-width: 300px; }
     .bk-cta { width: 100%; max-width: 280px; justify-content: center; padding: 14px 24px; font-size: 15px; }
@@ -1903,7 +1952,7 @@
     .ck-3-script, .ck-3-sub { font-size: 32px; }
     .real-spot { font-size: 48px; }
     .crown-gold { width: 38px; height: 22px; top: -20px; }
-    .ck-3-note { font-size: 15px; margin-top: 12px; }
+    .ck-3-note { font-size: 16px; margin-top: 12px; }
     .ck-3-cta { width: 100%; max-width: 280px; justify-content: center; padding: 14px 24px; }
 
     /* 7. SABOR+ */

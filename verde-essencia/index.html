@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;800&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/assets/verde-bottle-300ml.webp" type="image/webp" fetchpriority="high">
-<link rel="stylesheet" href="/assets/site.css?v=29">
+<link rel="stylesheet" href="/assets/site.css?v=43">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -179,17 +179,19 @@
     </button>
   </section>
 
-  <svg class="wave" style="background:#070A0D; margin-top:-1px; margin-bottom:-2px;" viewBox="0 0 1280 96" xmlns="http://www.w3.org/2000/svg">
-    <path d="M0,40 C340,98 760,2 1280,58 L1280,96 L0,96 Z" fill="#D5AE56"/>
-    <path d="M0,52 C350,108 780,14 1280,70 L1280,96 L0,96 Z" fill="#13382C"/>
-  </svg>
-
   <section class="ve-brand">
+    <svg class="wave-over ve-brand-wave-top" viewBox="0 0 1280 96" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M0,0 L1280,0 L1280,70 C780,14 350,108 0,52 Z" fill="#D5AE56"/>
+      <path d="M0,0 L1280,0 L1280,58 C760,2 340,98 0,40 Z" fill="#070A0D"/>
+    </svg>
     <div class="ve-glow"></div>
     <p class="kicker ve-brand-kicker">Nutrição natural</p>
     <img src="/assets/verde-logo-light-hd.webp" alt="Verde Essência" class="ve-logo reveal" loading="lazy" decoding="async" width="2238" height="798">
     <div class="ve-rule"></div>
-    <h2 class="ve-manifesto reveal">O essencial da natureza,<br>do jeito que a vida pede.</h2>
+    <h2 class="ve-manifesto reveal">
+      <span class="ve-man-l1">O essencial da natureza,</span>
+      <span class="ve-man-l2">do jeito que a vida pede.</span>
+    </h2>
   </section>
 
   <section class="ve-product">
