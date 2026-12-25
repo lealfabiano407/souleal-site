@@ -1862,9 +1862,9 @@
     }
     .ve-kicker { font-size: 11px; letter-spacing: 0.13em; margin-bottom: 8px; }
     .ve-title { font-size: 32px; line-height: 1.08; margin-bottom: 16px; }
-    .benefits-row { display: flex; flex-wrap: wrap; gap: 8px; font-size: 13.5px; }
-    .benefits-row span { padding: 7px 12px; gap: 7px; }
-    .benefits-row b { font-size: 14.5px; }
+    .benefits-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; font-size: clamp(10.2px, 2.95vw, 12.2px); }
+    .benefits-row span { padding: 8px 9px; gap: 5px; width: 100%; justify-content: flex-start; line-height: 1.2; white-space: nowrap; }
+    .benefits-row b { font-size: clamp(11px, 3.15vw, 13px); flex-shrink: 0; }
     .ve-cta { width: 100%; justify-content: center; padding: 15px 22px; font-size: 14.5px; }
 
     /* 5. KIDZZ & BANANA KIDS — sem translateX para nunca conflitar com .reveal! */
