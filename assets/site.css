@@ -13,11 +13,17 @@
     font-style: normal;
     font-display: swap;
   }
+  :root {
+    --shadow-sm: 0 4px 14px rgba(8, 28, 20, 0.12);
+    --shadow-md: 0 12px 28px rgba(8, 28, 20, 0.18);
+    --shadow-lg: 0 24px 52px rgba(8, 28, 20, 0.24);
+    --shadow-warm: 0 22px 46px rgba(126, 86, 12, 0.20), 0 6px 14px rgba(126, 86, 12, 0.10);
+  }
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
   body {
     width: 100%;
-    min-width: 1280px;
+    min-width: 0;
     background: #FAF7F0;
     font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
     color: #16241D;
@@ -31,21 +37,21 @@
   .wave-over { position: absolute; top: -1px; left: 0; width: 100%; height: auto; z-index: 6; display: block; }
   .wave-over-bottom { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: auto; z-index: 8; }
   .kicker {
-    font-size: 12px;
+    font-size: 12.5px;
     font-weight: 700;
     letter-spacing: 0.18em;
     text-transform: uppercase;
   }
 
   /* =========================================================
-     1. HERO — DA RAIZ PARA SUA MESA (Da/Sua alinhados no meio de R e M!)
+     1. HERO v6 — DA RAIZ PARA SUA MESA (3D foreground leaf + golden arc)
      ========================================================= */
   .hero {
     position: relative;
     width: 100%;
-    height: 860px;
+    height: clamp(640px, 100svh, 960px);
     overflow: hidden;
-    background: #102D1B;
+    background: #0B261B;
     color: #FFFDF7;
   }
   .hero-bg {
@@ -56,50 +62,62 @@
     object-fit: cover;
     object-position: center center;
     transform: scale(1.03);
-    filter: brightness(1.02) contrast(1.06) saturate(0.84) hue-rotate(24deg);
+    /* Menos amarelo, verde natural limpo e fresco (mesma calibragem refinada) */
+    filter: brightness(0.96) contrast(1.06) saturate(0.84) hue-rotate(24deg);
   }
   .hero-sun {
     position: absolute;
     inset: 0;
     background:
-      radial-gradient(ellipse 64% 58% at 78% 12%, rgba(140, 212, 255, 0.28) 0%, transparent 70%),
-      radial-gradient(ellipse 74% 66% at 50% 50%, rgba(12, 52, 82, 0.32) 0%, rgba(12, 46, 74, 0.18) 66%, rgba(6, 26, 46, 0.36) 100%),
-      linear-gradient(180deg, rgba(10, 40, 68, 0.40) 0%, rgba(28, 108, 162, 0.14) 36%, rgba(18, 76, 118, 0.12) 70%, rgba(6, 24, 42, 0.44) 100%);
+      radial-gradient(ellipse 68% 60% at 80% 10%, rgba(164, 222, 232, 0.20) 0%, transparent 68%),
+      radial-gradient(ellipse 84% 72% at 50% 50%, rgba(8, 36, 46, 0.26) 0%, rgba(8, 36, 46, 0.14) 58%, rgba(5, 22, 28, 0.42) 100%),
+      linear-gradient(180deg, rgba(8, 32, 28, 0.44) 0%, rgba(14, 52, 42, 0.10) 34%, rgba(12, 44, 34, 0.12) 68%, rgba(6, 22, 18, 0.48) 100%);
     z-index: 2;
   }
-  /* Sticky topbar that gets refined solid glass on scroll */
+
+  /* Header v3: faixa fina, edge-to-edge, transparente + logo Leal maior */
   .topbar {
     position: fixed;
     top: 0;
     left: 0;
     right: 0;
-    height: 98px;
-    padding: 0 60px;
+    height: 92px;
+    padding: 0 56px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     z-index: 50;
-    transition: background-color 0.3s ease, box-shadow 0.3s ease, height 0.3s ease, backdrop-filter 0.3s ease;
+    background: rgba(11, 36, 26, 0.34);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease, height 0.3s ease, border-color 0.3s ease;
   }
   .topbar.scrolled {
-    height: 72px;
-    background: rgba(12, 38, 28, 0.90);
-    backdrop-filter: blur(14px);
-    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+    height: 70px;
+    background: rgba(10, 34, 24, 0.92);
+    border-bottom-color: rgba(255, 216, 51, 0.16);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.24);
   }
-  .brand-logo { height: 64px; width: auto; filter: drop-shadow(0 5px 14px rgba(0, 0, 0, 0.36)); transition: transform 0.25s ease, height 0.3s ease; }
-  .topbar.scrolled .brand-logo { height: 48px; }
-  .brand-logo:hover { transform: scale(1.04); }
-  .nav { display: flex; align-items: center; gap: 40px; }
+  .brand-logo {
+    height: 54px;
+    width: auto;
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.32));
+    transition: transform 0.25s ease, height 0.3s ease;
+  }
+  .topbar.scrolled .brand-logo { height: 44px; }
+  .brand-logo:hover { transform: scale(1.03); }
+  .nav { display: flex; align-items: center; gap: 38px; }
   .nav a {
     position: relative;
-    font-size: 15px;
-    font-weight: 700;
-    color: #FFFDF7;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.34);
+    font-size: 14.5px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: rgba(255, 253, 247, 0.94);
     padding: 4px 0;
     transition: color 0.2s ease;
   }
+  .nav a:hover { color: #FFD833; }
   .nav a::after {
     content: '';
     position: absolute;
@@ -116,109 +134,212 @@
   .nav-cta {
     display: inline-flex;
     align-items: center;
-    padding: 12px 24px;
+    gap: 8px;
+    padding: 10px 22px;
     border-radius: 999px;
-    background: #FFD833;
+    background: #F8D552;
     color: #0E341A;
     font-size: 14px;
     font-weight: 800;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
     transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
   }
-  .nav-cta:hover { transform: translateY(-2px); background: #ffe35c; box-shadow: 0 12px 26px rgba(0, 0, 0, 0.28); }
+  .nav-cta:hover { transform: translateY(-2px); background: #ffe36e; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28); }
 
-  /* Da & Sua alinhados exatamente no MEIO vertical das letras R e M! */
+  /* Palco da jornada escultórica "Da RAIZ para Sua MESA" + folhas 3D */
+  .hero-journey-wrap {
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    overflow: hidden;
+    pointer-events: none;
+  }
   .signature-stage {
+    position: absolute;
+    left: 50%;
+    top: 52%;
+    transform: translate(-50%, -50%);
+    width: min(1240px, 92vw);
+    height: clamp(390px, 56vh, 520px);
+    z-index: 4;
+  }
+  .journey-origin {
+    position: absolute;
+    left: 2%;
+    top: 8%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    z-index: 3;
+  }
+  .journey-da {
+    font-family: 'Kaushan Script', cursive;
+    font-style: normal;
+    font-weight: 400;
+    font-size: clamp(40px, 4.4vw, 64px);
+    line-height: 0.98;
+    color: #FFFDF7;
+    margin-bottom: -6px;
+    margin-left: 4px;
+    text-shadow: 0 4px 18px rgba(4, 18, 12, 0.55);
+  }
+  .journey-raiz {
+    font-family: 'Montserrat', 'Inter', sans-serif;
+    font-weight: 900;
+    font-size: clamp(112px, 13vw, 188px);
+    letter-spacing: -0.04em;
+    line-height: 0.84;
+    text-transform: uppercase;
+    color: #FFD63B;
+    text-shadow: 0 14px 36px rgba(4, 18, 12, 0.42);
+  }
+  .journey-arc {
+    position: absolute;
+    left: 24%;
+    top: 14%;
+    width: 48%;
+    height: 74%;
+    z-index: 4;
+    overflow: visible;
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.35));
+  }
+  .journey-arc-path {
+    stroke-dasharray: 820;
+    stroke-dashoffset: 0;
+    animation: drawJourneyArc 1.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .journey-arc-dot {
+    animation: pulseJourneyDot 2.8s ease-in-out infinite;
+    transform-origin: 620px 304px;
+  }
+  @keyframes drawJourneyArc {
+    from { stroke-dashoffset: 820; opacity: 0.2; }
+    to { stroke-dashoffset: 0; opacity: 1; }
+  }
+  @keyframes pulseJourneyDot {
+    0%, 100% { transform: scale(1); opacity: 0.92; }
+    50% { transform: scale(1.45); opacity: 1; }
+  }
+  .journey-para {
     position: absolute;
     left: 50%;
     top: 50%;
     transform: translate(-50%, -48%);
-    width: 1100px;
-    height: 570px;
-    z-index: 7;
-  }
-  .impact {
-    position: absolute;
-    font-family: 'Chonburi', Georgia, serif;
-    text-transform: uppercase;
-    letter-spacing: 0.02em;
-    line-height: 0.92;
-    color: #FFE033;
-    text-shadow: 0 9px 0 rgba(7, 26, 36, 0.40), 0 20px 40px rgba(0, 0, 0, 0.46);
-    white-space: nowrap;
-  }
-  .word-raiz { font-size: 210px; left: 326px; top: 14px; transform: rotate(-1.5deg); z-index: 2; }
-  .word-mesa { font-size: 210px; left: 302px; top: 312px; transform: rotate(-1.5deg); z-index: 2; }
-  .brush {
-    position: absolute;
-    font-family: 'Bilbo Swash Caps', cursive;
+    font-family: 'Kaushan Script', cursive;
+    font-weight: 400;
+    font-size: clamp(68px, 7.8vw, 114px);
+    line-height: 0.96;
     color: #FFFDF7;
-    line-height: 0.94;
-    text-shadow: 0 5px 18px rgba(0, 0, 0, 0.68), 0 2px 5px rgba(0, 0, 0, 0.56);
     white-space: nowrap;
-  }
-  /* "Da" bem no MEIO vertical da letra R de RAIZ */
-  .word-da {
-    font-size: 154px;
-    left: 156px;
-    top: 52px;
-    transform: rotate(-7deg);
     z-index: 6;
+    text-shadow: 0 6px 24px rgba(4, 18, 12, 0.62), 0 2px 6px rgba(4, 18, 12, 0.48);
   }
-  /* "para" entrando com fluidez entre RAIZ e MESA */
-  .word-para {
-    font-size: 156px;
-    left: 610px;
-    top: 180px;
-    transform: translateX(-50%) rotate(-4deg);
-    z-index: 6;
-  }
-  /* "Sua" bem no MEIO vertical da letra M de MESA */
-  .word-sua {
-    font-size: 150px;
-    left: 130px;
-    top: 348px;
-    transform: rotate(-6deg);
-    z-index: 6;
-  }
-  .origin-line {
+  .journey-dest {
     position: absolute;
-    left: 50%;
-    bottom: 114px;
-    transform: translateX(-50%);
-    z-index: 8;
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    color: rgba(255, 252, 236, 0.90);
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
-    white-space: nowrap;
+    right: 2%;
+    bottom: 8%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    z-index: 3;
   }
-  .origin-line b { color: #FFE033; }
+  .journey-sua {
+    font-family: 'Kaushan Script', cursive;
+    font-weight: 400;
+    font-size: clamp(40px, 4.4vw, 64px);
+    line-height: 0.98;
+    color: #FFFDF7;
+    margin-bottom: -6px;
+    margin-left: 4px;
+    text-shadow: 0 4px 18px rgba(4, 18, 12, 0.55);
+  }
+  .journey-mesa {
+    font-family: 'Montserrat', 'Inter', sans-serif;
+    font-weight: 900;
+    font-size: clamp(82px, 9.6vw, 138px);
+    letter-spacing: -0.02em;
+    line-height: 0.88;
+    text-transform: uppercase;
+    color: #FFD63B;
+    text-shadow: 0 14px 36px rgba(4, 18, 12, 0.42);
+  }
+
+  /* Folhas de bananeira reais em 1º plano — profundidade 3D suave sem tampar a leitura */
+  .hero-leaf-fg {
+    position: absolute;
+    pointer-events: none;
+    user-select: none;
+    filter: saturate(0.84) hue-rotate(16deg) contrast(1.04) brightness(0.92) drop-shadow(0 18px 28px rgba(2, 12, 8, 0.48));
+    will-change: transform;
+  }
+  .hero-leaf-fg-main {
+    width: clamp(230px, 27vw, 390px);
+    left: -5%;
+    top: 28%;
+    z-index: 5;
+    transform-origin: 10% 80%;
+    animation: heroLeafSwayMain 8.5s ease-in-out infinite;
+  }
+  .hero-leaf-fg-base {
+    width: clamp(210px, 22vw, 340px);
+    left: 2%;
+    bottom: -15%;
+    z-index: 5;
+    transform-origin: 30% 95%;
+    filter: saturate(0.82) hue-rotate(18deg) brightness(0.78) drop-shadow(0 10px 22px rgba(2, 12, 8, 0.52));
+    animation: heroLeafSwayBase 10s ease-in-out infinite;
+  }
+  .hero-leaf-fg-right {
+    width: clamp(220px, 24vw, 360px);
+    right: -7%;
+    bottom: -12%;
+    z-index: 5;
+    transform-origin: 85% 90%;
+    opacity: 0.90;
+    filter: saturate(0.82) hue-rotate(18deg) brightness(0.84) drop-shadow(0 14px 26px rgba(2, 12, 8, 0.46));
+    animation: heroLeafSwayRight 9.5s ease-in-out infinite;
+  }
+  @keyframes heroLeafSwayMain {
+    0%, 100% { transform: scaleX(-1) rotate(-18deg) translate3d(0, 0, 0); }
+    50% { transform: scaleX(-1) rotate(-15deg) translate3d(4px, -5px, 0); }
+  }
+  @keyframes heroLeafSwayBase {
+    0%, 100% { transform: scaleX(-1) rotate(-30deg) translate3d(0, 0, 0); }
+    50% { transform: scaleX(-1) rotate(-27deg) translate3d(-4px, -4px, 0); }
+  }
+  @keyframes heroLeafSwayRight {
+    0%, 100% { transform: rotate(-16deg) translate3d(0, 0, 0); }
+    50% { transform: rotate(-13deg) translate3d(-5px, -5px, 0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-leaf-fg, .journey-arc-path, .journey-arc-dot { animation: none; }
+  }
+
   .scroll-btn {
     position: absolute;
     left: 50%;
-    bottom: 52px;
+    bottom: 44px;
     transform: translateX(-50%);
     z-index: 9;
     width: 44px;
     height: 44px;
     border-radius: 50%;
-    background: rgba(255, 253, 247, 0.14);
-    border: 1.5px solid rgba(255, 253, 247, 0.54);
+    background: rgba(12, 34, 24, 0.34);
+    backdrop-filter: blur(8px);
+    border: 1.5px solid rgba(255, 253, 247, 0.56);
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #FFE033;
-    transition: transform 0.25s ease, background-color 0.25s ease;
+    color: #FFFDF7;
+    transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
     animation: gentleBob 2.6s ease-in-out infinite;
   }
-  .scroll-btn:hover { background: rgba(255, 216, 51, 0.24); }
+  .scroll-btn:hover { background: rgba(255, 214, 59, 0.28); border-color: #FFD63B; color: #FFD63B; }
   @keyframes gentleBob {
     0%, 100% { transform: translate(-50%, 0); }
     50% { transform: translate(-50%, 6px); }
   }
-  .hero-wave { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: auto; z-index: 10; }
+  .hero-wave { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 42px; z-index: 10; }
 
   /* =========================================================
      2. QUEM SOMOS — Fluidez total nas bordas (topo, lado e base!)
@@ -357,7 +478,7 @@
     transition: transform 0.3s ease, opacity 0.3s ease;
   }
   .bunch-item:hover .soft-oval { transform: scaleX(0.88); opacity: 0.72; }
-  .bunch-img { position: relative; z-index: 2; max-width: 310px; max-height: 265px; width: auto; height: auto; object-fit: contain; filter: drop-shadow(0 20px 24px rgba(58, 44, 14, 0.16)); }
+  .bunch-img { position: relative; z-index: 2; max-width: 310px; max-height: 265px; width: auto; height: auto; object-fit: contain; filter: drop-shadow(0 10px 14px rgba(58, 44, 14, 0.12)); }
   .bunch-name-wrap { display: inline-block; position: relative; margin-bottom: 12px; }
   .bunch-name { font-family: 'Anton', system-ui, sans-serif; font-size: 46px; letter-spacing: 0.03em; line-height: 1; text-transform: uppercase; color: #123629; }
   .bunch-underline { display: block; width: 100%; height: 6px; background: #F4BE22; border-radius: 999px; margin-top: 16px; }
@@ -431,13 +552,6 @@
     color: #FFFDF7;
   }
   .bd-rule { width: 100%; height: 6px; background: #FFD833; border-radius: 999px; margin-top: 14px; }
-  .bd-sub {
-    margin-top: 22px;
-    font-size: 16px;
-    font-weight: 500;
-    letter-spacing: 0.04em;
-    color: rgba(255, 252, 240, 0.78);
-  }
 
   /* =========================================================
      4. VERDE ESSÊNCIA & SNACK LÍQUIDO 300 ML (Quadro maior, sem Gemini!)
@@ -539,6 +653,7 @@
     padding: 48px 56px 56px;
   }
   .ve-glow { position: absolute; width: 680px; height: 520px; border-radius: 50%; background: radial-gradient(circle, rgba(36, 98, 76, 0.72) 0%, transparent 70%); z-index: 1; }
+  .ve-brand-kicker { position: relative; z-index: 2; color: #FACE48; margin-bottom: 24px; }
   .ve-logo { position: relative; z-index: 2; height: 184px; width: auto; margin-bottom: 42px; filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.24)); }
   .ve-rule { position: relative; z-index: 2; width: 56px; height: 1.5px; background: rgba(250, 206, 72, 0.72); margin-bottom: 30px; }
   .ve-manifesto { position: relative; z-index: 2; font-family: 'Fraunces', 'Georgia', serif; font-size: 39px; font-style: italic; font-weight: 400; line-height: 1.24; color: #F6F0DF; max-width: 680px; }
@@ -779,104 +894,200 @@
   .smile-ul { position: absolute; left: -6px; right: -6px; bottom: -2px; width: calc(100% + 12px); height: 22px; overflow: visible; filter: drop-shadow(0 3px 0 rgba(6, 64, 25, 0.14)); }
   .hill-base { position: absolute; left: 0; right: 0; bottom: -2px; width: 100%; height: 220px; z-index: 4; }
 
-  /* Opção 1 aprovada: Card arredondado 100% nítido + logo pop + selos (PC e celular!) */
+  /* Banana Kids v3 — Moldura ondulada "sticker" + folhas 3D + contraste WCAG AA/AAA */
   .kidzz-2 {
     position: relative;
     width: 100%;
     height: auto;
     min-height: 760px;
     overflow: hidden;
-    background: linear-gradient(180deg, #FFF6DC 0%, #FFF9E9 58%, #FFF5D6 100%);
-    padding: 156px 72px 86px;
+    background: linear-gradient(180deg, #FFFDF5 0%, #FFF7DB 58%, #FFF0B3 100%);
+    padding: 152px 72px 92px;
     display: flex;
     align-items: center;
     justify-content: center;
   }
   .kidzz-2 > .wave-over { height: 112px; }
+  .bk-sun-glow {
+    position: absolute;
+    right: 6%;
+    top: 52%;
+    transform: translateY(-50%);
+    width: 680px;
+    height: 680px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 224, 92, 0.34) 0%, rgba(255, 224, 92, 0.10) 48%, transparent 72%);
+    pointer-events: none;
+    z-index: 1;
+  }
   .bk-stage {
     position: relative;
     z-index: 4;
     width: 100%;
-    max-width: 1240px;
+    max-width: 1220px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 40px;
+    gap: 56px;
   }
   .pack-copy-side {
     position: relative;
-    left: auto;
-    top: auto;
-    flex: 0 0 385px;
-    max-width: 385px;
+    flex: 0 0 430px;
+    max-width: 430px;
     z-index: 7;
-    color: #09451D;
+    color: #421E05;
   }
   .bkids-logo {
-    height: 152px;
+    height: 158px;
     width: auto;
-    margin-bottom: 18px;
-    filter: drop-shadow(0 12px 20px rgba(120, 74, 0, 0.22));
+    margin-bottom: 22px;
+    filter: drop-shadow(0 12px 22px rgba(90, 42, 6, 0.22));
   }
-  .bk-badges {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 10px;
-    margin-bottom: 16px;
-  }
-  .bk-badge {
-    display: inline-flex;
-    align-items: center;
-    font-size: 12.5px;
+  .pack-title {
+    font-family: 'Fredoka', system-ui, sans-serif;
+    font-size: 56px;
     font-weight: 700;
-    color: #0E5828;
-    background: #E4F5E9;
-    border: 1px solid rgba(25, 122, 58, 0.22);
-    padding: 6px 14px;
-    border-radius: 999px;
+    line-height: 1.04;
+    margin-bottom: 20px;
   }
-  .pack-title { font-family: 'Fredoka', system-ui, sans-serif; font-size: 52px; font-weight: 700; line-height: 1.04; color: #09451D; margin-bottom: 16px; }
-  .pack-title span { color: #C98200; }
-  .pack-desc { font-size: 19px; line-height: 1.5; color: #3C5636; max-width: 360px; margin-bottom: 30px; }
-  .pack-cta {
+  .pack-title-top { display: block; color: #421E05; }
+  .pack-title-bot { display: block; color: #B84C00; }
+  .bk-smile-wrap { position: relative; display: inline-block; padding-bottom: 14px; }
+  .bk-smile-svg {
+    position: absolute;
+    left: 2%;
+    right: 2%;
+    bottom: -2px;
+    width: 96%;
+    height: 20px;
+    overflow: visible;
+  }
+  .pack-desc {
+    font-size: 19px;
+    font-weight: 500;
+    line-height: 1.52;
+    color: #4D3520;
+    max-width: 370px;
+    margin-bottom: 30px;
+  }
+  .bk-cta {
     display: inline-flex;
     align-items: center;
-    padding: 16px 32px;
+    gap: 8px;
+    padding: 16px 34px;
     border-radius: 999px;
-    background: #0D4B24;
-    color: #FFF9E8;
-    font-size: 15px;
+    background: linear-gradient(180deg, #1E9446 0%, #167A37 100%);
+    color: #FFFDF7;
+    font-size: 16px;
     font-weight: 800;
-    box-shadow: 0 12px 26px rgba(13, 75, 36, 0.24);
-    transition: transform 0.2s ease, background-color 0.2s ease;
+    box-shadow: 0 5px 0 #0F5426, 0 12px 24px rgba(15, 84, 38, 0.28);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
   }
-  .pack-cta:hover { transform: translateY(-2px); background: #146934; }
+  .bk-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 0 #0F5426, 0 16px 30px rgba(15, 84, 38, 0.34);
+    filter: brightness(1.04);
+  }
+  .bk-cta:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #0F5426, 0 6px 14px rgba(15, 84, 38, 0.24);
+  }
+
   .bk-card-wrap {
     position: relative;
     flex: 1;
-    max-width: 780px;
+    max-width: 650px;
+    display: flex;
+    justify-content: center;
   }
-  .bk-photo-card {
+  .bk-sticker-scene {
+    position: relative;
     width: 100%;
-    aspect-ratio: 4 / 3;
-    border-radius: 30px;
-    overflow: hidden;
-    border: 6px solid #FFFFFF;
-    box-shadow: 0 26px 58px rgba(126, 86, 12, 0.22), 0 6px 16px rgba(126, 86, 12, 0.12);
-    background: #EFE7D2;
+    max-width: 610px;
+    padding: 20px 10px;
   }
-  .pack-bg {
-    position: static;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 62%;
-    display: block;
-    filter: contrast(1.03) saturate(1.05);
-    mask-image: none;
-    -webkit-mask-image: none;
+  .bk-wavy-frame {
+    position: relative;
+    z-index: 3;
+    transform: rotate(-2deg);
+    filter: drop-shadow(0 24px 36px rgba(112, 70, 8, 0.22)) drop-shadow(0 6px 12px rgba(112, 70, 8, 0.12));
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .pack-blend { display: none; }
+  .bk-sticker-scene:hover .bk-wavy-frame { transform: rotate(-0.5deg) scale(1.015); }
+  .bk-wavy-svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .bk-svg-photo { filter: brightness(1.06) contrast(1.06) saturate(1.14); }
+
+  /* Folhas tropicais espiando em volta da moldura */
+  .bk-deco-leaf {
+    position: absolute;
+    pointer-events: none;
+    user-select: none;
+    z-index: 2;
+    filter: saturate(1.08) contrast(1.04) drop-shadow(0 10px 18px rgba(42, 68, 12, 0.22));
+  }
+  .bk-deco-leaf-tr {
+    width: 185px;
+    top: -12px;
+    right: -18px;
+    transform: rotate(36deg) scaleX(-1);
+  }
+  .bk-deco-leaf-bl {
+    width: 195px;
+    bottom: -4px;
+    left: -24px;
+    transform: rotate(-142deg);
+  }
+
+  /* Estrelinhas douradas sutis */
+  .bk-sparkle { position: absolute; z-index: 5; pointer-events: none; }
+  .bk-sparkle-1 { width: 32px; height: 32px; top: 14px; left: 56px; transform: rotate(8deg); }
+  .bk-sparkle-2 { width: 24px; height: 24px; bottom: 132px; right: -6px; transform: rotate(-12deg); }
+  .bk-sparkle-3 { width: 18px; height: 18px; top: 58px; left: 32px; opacity: 0.85; }
+
+  /* Selos táteis na borda da moldura */
+  .bk-sticker-pill {
+    position: absolute;
+    top: 66px;
+    left: -18px;
+    z-index: 6;
+    padding: 12px 22px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #1E9446 0%, #167A37 100%);
+    border: 4px solid #FFFFFF;
+    color: #FFFFFF;
+    font-family: 'Fredoka', system-ui, sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.12;
+    text-align: center;
+    transform: rotate(-9deg);
+    box-shadow: 0 12px 24px rgba(15, 76, 34, 0.28);
+  }
+  .bk-sticker-seal {
+    position: absolute;
+    right: -12px;
+    bottom: 24px;
+    z-index: 6;
+    width: 108px;
+    height: 108px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #FFE66B 0%, #FFD13B 68%, #F4B41A 100%);
+    border: 4px solid #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    color: #421E05;
+    font-family: 'Fredoka', system-ui, sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.05;
+    text-align: center;
+    transform: rotate(7deg);
+    box-shadow: 0 14px 26px rgba(120, 72, 6, 0.28);
+  }
+  .bk-sticker-seal svg { width: 42px; height: 11px; margin-top: 2px; }
 
   /* =========================================================
      6. CHIPS KING (Mascote MAIOR à esquerda + logo à direita; Ato 3 slogan sem tampar chips!)
@@ -909,9 +1120,8 @@
   .ck-mascot { position: relative; z-index: 2; width: 592px; height: auto; filter: drop-shadow(0 16px 24px rgba(56, 38, 12, 0.12)); transition: transform 0.35s ease; }
   .ck-1:hover .ck-mascot { transform: scale(1.03) rotate(-1deg); }
   .ck-1-brand { max-width: none; flex: 0.9; text-align: left; }
-  .ck-kicker { font-size: 12.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #8E7647; margin-bottom: 24px; white-space: nowrap; }
+  .ck-kicker { font-size: 12.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #6B5733; margin-bottom: 24px; white-space: nowrap; }
   .ck-logo { width: 355px; height: auto; margin-bottom: 24px; }
-  .ck-note { font-size: 19px; line-height: 1.56; color: #5C4E3C; max-width: 360px; }
 
   .ck-2 {
     position: relative;
@@ -1024,7 +1234,7 @@
   .ck-3-caption-band {
     position: relative;
     width: 100%;
-    background: linear-gradient(180deg, #4A9FD6 0%, #378DC5 55%, #2779B1 100%);
+    background: linear-gradient(180deg, #1D6EA3 0%, #165985 55%, #11446C 100%);
     color: #FFFDF7;
     padding: 62px 58px 104px;
     display: flex;
@@ -1106,10 +1316,11 @@
     padding: 68px 48px 40px;
   }
   .sabor-inner-frame { position: absolute; inset: 34px 44px; border: 1px solid rgba(176, 138, 72, 0.24); pointer-events: none; z-index: 1; }
-  .act-sabor .kicker { position: relative; z-index: 3; color: #7D6344; margin-bottom: 52px; }
+  .act-sabor .kicker { position: relative; z-index: 3; color: #5C4630; margin-bottom: 44px; }
   .sabor-logo { position: relative; z-index: 3; width: 450px; height: auto; margin-top: 10px; margin-bottom: 24px; filter: drop-shadow(0 6px 14px rgba(84, 54, 28, 0.10)); }
   .sabor-rule { position: relative; z-index: 3; width: 58px; height: 1.5px; background: #B89352; margin-bottom: 18px; }
-  .sabor-sub { position: relative; z-index: 3; font-family: 'Madelyn', 'Allura', cursive; font-size: 86px; font-weight: 300; line-height: 1.02; color: #69442B; }
+  .sabor-sub { position: relative; z-index: 3; font-family: 'Madelyn', cursive; font-size: 86px; font-weight: 300; line-height: 1.02; color: #5B3922; }
+  .act-sabor .dev-whisper { position: relative; z-index: 3; color: #5C4630; border: 1px solid rgba(92, 70, 48, 0.32); background: rgba(184, 147, 82, 0.10); margin-top: 22px; }
 
   /* =========================================================
      8. ITADAKIMASU (ITDK)
@@ -1174,7 +1385,7 @@
     transition: transform 0.2s linear;
   }
   .act-werush .kicker { position: relative; z-index: 4; color: rgba(255, 253, 248, 0.94); text-shadow: 0 2px 12px rgba(10, 36, 62, 0.6); margin-bottom: 24px; }
-  .werush-logo { position: relative; z-index: 4; width: 540px; height: auto; transform: scaleX(1.10); margin-bottom: 26px; filter: drop-shadow(0 12px 26px rgba(12, 40, 70, 0.36)); }
+  .werush-logo { position: relative; z-index: 4; width: 560px; height: auto; margin-bottom: 26px; filter: drop-shadow(0 12px 26px rgba(12, 40, 70, 0.36)); }
   .werush-tagline { position: relative; z-index: 4; font-size: 34px; font-weight: 700; letter-spacing: 0.04em; color: #FFFFFF; text-shadow: 0 3px 16px rgba(8, 30, 54, 0.75), 0 1px 4px rgba(8, 30, 54, 0.65); }
   .act-werush .dev-whisper { position: relative; z-index: 4; color: #FFFDF7; border: 1px solid rgba(255, 255, 255, 0.42); background: rgba(22, 62, 98, 0.28); }
 
@@ -1186,7 +1397,7 @@
     width: 100%;
     background:
       radial-gradient(ellipse 86% 52% at 50% 0%, rgba(162, 218, 252, 0.46) 0%, transparent 74%),
-      linear-gradient(180deg, #4A9FD6 0%, #2779B1 42%, #155382 100%);
+      linear-gradient(180deg, #1D6EA3 0%, #165985 45%, #0F3E63 100%);
     color: #F8F4EA;
     padding: 96px 84px 104px;
     overflow: hidden;
@@ -1206,30 +1417,6 @@
   .contact-script { font-family: 'Kaushan Script', cursive; font-size: 62px; color: #FFD43B; line-height: 0.96; display: block; transform: rotate(-2.5deg); transform-origin: left center; text-shadow: 0 3px 14px rgba(10, 44, 76, 0.34); }
   .contact-bold { font-family: 'Anton', system-ui, sans-serif; font-size: 86px; letter-spacing: 0.02em; line-height: 0.92; text-transform: uppercase; color: #FFFDF7; display: block; margin-top: 2px; text-shadow: 0 5px 18px rgba(10, 44, 76, 0.28); }
   .contact-intro { font-size: 19px; line-height: 1.65; color: rgba(255, 255, 255, 0.94); max-width: 450px; text-shadow: 0 1px 8px rgba(10, 44, 76, 0.24); }
-  .channels-panel { background: rgba(12, 52, 88, 0.28); border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 26px; padding: 40px 38px; backdrop-filter: blur(10px); box-shadow: 0 18px 40px rgba(8, 36, 64, 0.18); }
-  .ch-item { padding: 20px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.20); display: block; transition: transform 0.2s ease, opacity 0.2s ease; }
-  .ch-item:hover { transform: translateX(6px); }
-  .ch-item:first-child { padding-top: 0; }
-  .ch-item:last-of-type { border-bottom: none; }
-  .ch-label { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #FFD43B; margin-bottom: 6px; display: block; }
-  .ch-value { font-size: 24px; font-weight: 700; color: #FFFDF7; display: block; line-height: 1.25; }
-  .ch-sub { font-size: 14.5px; color: rgba(242, 249, 255, 0.88); margin-top: 4px; display: block; }
-  .wa-btn {
-    margin-top: 26px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    padding: 17px 28px;
-    border-radius: 999px;
-    background: #FFD43B;
-    color: #0E385A;
-    font-size: 16px;
-    font-weight: 800;
-    box-shadow: 0 12px 28px rgba(8, 36, 64, 0.26);
-    transition: transform 0.2s ease, background-color 0.2s ease;
-  }
-  .wa-btn:hover { transform: translateY(-2px); background: #ffe35c; }
   .site-footer {
     background: #0F3F66;
     padding: 32px 84px;
@@ -1244,30 +1431,8 @@
   .footer-left { display: flex; align-items: center; gap: 22px; }
   .footer-left img { height: 28px; width: auto; }
   .footer-placeholders { display: flex; align-items: center; gap: 22px; color: rgba(235, 245, 255, 0.80); }
-  .footer-placeholders .ph-muted { font-style: italic; color: rgba(235, 245, 255, 0.50); }
 
   /* Interactive floating WhatsApp button & Video modal */
-  .wa-fab {
-    position: fixed;
-    right: 24px;
-    bottom: 24px;
-    z-index: 60;
-    width: 56px;
-    height: 56px;
-    border-radius: 50%;
-    background: #1FA855;
-    color: #fff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 10px 26px rgba(31, 168, 85, 0.42);
-    opacity: 0;
-    pointer-events: none;
-    transform: translateY(16px);
-    transition: opacity 0.28s ease, transform 0.28s ease;
-  }
-  .wa-fab.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
-  .wa-fab:hover { transform: translateY(-3px) scale(1.06); }
   .video-modal {
     position: fixed;
     inset: 0;
@@ -1359,8 +1524,8 @@
   @media (min-width: 1400px) {
     .hero { height: clamp(860px, 100vh, 1040px); }
     .topbar { padding: 0 max(60px, calc((100% - 1340px) / 2 + 40px)); }
-    .brand-logo { height: 72px; }
-    .topbar.scrolled .brand-logo { height: 50px; }
+    .brand-logo { height: 58px; }
+    .topbar.scrolled .brand-logo { height: 46px; }
 
     .about-content {
       width: 50%;
@@ -1419,6 +1584,35 @@
   /* =========================================================
      VERSÃO CELULAR (max-width: 900px) — desktop intacto!
      ========================================================= */
+
+  /* =========================================================
+     TABLETS & NOTEBOOKS COMPACTOS (901px – 1279px)
+     ========================================================= */
+  @media (min-width: 901px) and (max-width: 1279px) {
+    .topbar { padding: 0 32px; }
+    .brand-logo { height: 50px; }
+    .nav { gap: 26px; }
+    .about-content { padding: 60px 32px 60px 44px; }
+    .about-bold { font-size: 82px; }
+    .varieties-scene { padding: 72px 36px 88px; }
+    .bunches-row { gap: 28px; }
+    .ve-overlay { padding: 18px 36px 110px; gap: 28px; }
+    .ve-title { font-size: 48px; }
+    .kidzz-2 { padding: 132px 36px 76px; }
+    .bk-stage { gap: 32px; }
+    .pack-copy-side { flex: 0 0 340px; max-width: 340px; }
+    .pack-title { font-size: 44px; }
+    .ck-1 { padding: 20px 36px; }
+    .ck-mascot { width: 460px; }
+    .soft-disc { width: 420px; height: 420px; }
+    .ck-3-caption-band { padding: 52px 36px 88px; }
+    .ck-3-script, .ck-3-sub { font-size: 38px; }
+    .real-spot { font-size: 56px; }
+    .contact-scene { padding: 76px 36px 88px; }
+    .contact-grid { gap: 40px; }
+    .site-footer { padding: 28px 36px; }
+  }
+
   @media (max-width: 900px) {
     body { min-width: 0; width: 100%; overflow-x: hidden; }
     .wave { display: block; width: 100%; height: auto; }
@@ -1426,33 +1620,34 @@
     /* Topbar compacta com botão de menu + WhatsApp */
     .topbar { height: 66px; padding: 0 18px; }
     .topbar.scrolled { height: 60px; }
-    .brand-logo { height: 32px; }
-    .topbar.scrolled .brand-logo { height: 30px; }
+    .brand-logo { height: 36px; }
+    .topbar.scrolled .brand-logo { height: 32px; }
     .nav { display: none; }
-    .nav-cta { padding: 9px 15px; font-size: 13px; }
+    .nav-cta { padding: 8px 14px; font-size: 13px; gap: 6px; }
     .menu-toggle { display: inline-flex; }
 
-    /* 1. HERO — mantém o encaixe EXATO de Da RAIZ para Sua MESA em escala equilibrada */
-    .hero { height: 680px; }
-    .hero-bg { filter: none; transform: translate3d(0, 0, 0); will-change: transform; }
+    /* 1. HERO v6 mobile — leitura natural de cima para baixo + folhas 3D */
+    .hero { height: clamp(580px, 88svh, 690px); }
+    .hero-bg { filter: brightness(0.96) contrast(1.06) saturate(0.84) hue-rotate(24deg); transform: translate3d(0, 0, 0); }
     .signature-stage {
-      top: 49%;
-      transform: translate(-50%, -50%) scale(0.39);
-      transform-origin: center center;
+      width: 88vw;
+      height: 360px;
+      top: 50%;
+      transform: translate(-50%, -48%);
     }
-    .word-raiz { font-size: 228px; left: 300px; top: 4px; }
-    .word-mesa { font-size: 228px; left: 272px; top: 314px; }
-    .word-da   { left: 132px; top: 50px; }
-    .word-para { left: 602px; top: 184px; }
-    .word-sua  { left: 102px; top: 356px; }
-    .origin-line {
-      bottom: 84px;
-      font-size: 11.5px;
-      letter-spacing: 0.05em;
-      text-align: center;
-      white-space: nowrap;
-    }
-    .scroll-btn { bottom: 28px; width: 40px; height: 40px; }
+    .journey-origin { left: 0; top: 4%; bottom: auto; }
+    .journey-da { font-size: 32px; margin-bottom: -4px; }
+    .journey-raiz { font-size: clamp(68px, 20vw, 90px); }
+    .journey-arc { left: 12%; top: 18%; width: 76%; height: 64%; }
+    .journey-para { font-size: clamp(46px, 13vw, 62px); top: 50%; }
+    .journey-dest { right: 0; bottom: 6%; top: auto; }
+    .journey-sua { font-size: 32px; margin-bottom: -4px; }
+    .journey-mesa { font-size: clamp(50px, 14.5vw, 66px); }
+    .hero-leaf-fg-main { width: 150px; left: -12%; top: 28%; bottom: auto; }
+    .hero-leaf-fg-base { width: 140px; left: -14%; bottom: -8%; }
+    .hero-leaf-fg-right { width: 145px; right: -14%; bottom: -8%; }
+    .scroll-btn { bottom: 26px; width: 40px; height: 40px; }
+    .hero-wave { height: 28px; }
 
     /* 2. QUEM SOMOS */
     .about-scene {
@@ -1600,7 +1795,7 @@
     .wc-1 { left: 10px; top: 28px; width: 104px; }
     .wc-2 { left: auto; right: 16px; top: 180px; width: 80px; opacity: 0.64; }
     .wc-3 { display: none; }
-    .kidzz-kicker { top: 130px; font-size: 10px; letter-spacing: 0.12em; padding: 0 20px; }
+    .kidzz-kicker { top: 130px; font-size: 11.5px; letter-spacing: 0.12em; padding: 0 20px; }
     .kidzz-logo-left {
       left: 0;
       right: 0;
@@ -1629,53 +1824,36 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 68px 18px 42px;
-      background: linear-gradient(180deg, #FFF6DC 0%, #FFF9E9 58%, #FFF5D6 100%);
+      padding: 72px 18px 54px;
+      background: linear-gradient(180deg, #FFFDF5 0%, #FFF7DB 58%, #FFF0B3 100%);
     }
     .kidzz-2 > .wave-over { height: 54px; }
-    .bk-stage {
-      flex-direction: column;
-      gap: 0;
-      width: 100%;
-    }
-    .bk-card-wrap {
-      order: 1;
-      width: 100%;
-      max-width: 390px;
-      margin: 46px auto 20px;
-    }
+    .bk-sun-glow { width: 340px; height: 340px; right: 50%; top: 28%; transform: translate(50%, -50%); }
+    .bk-stage { flex-direction: column; gap: 18px; width: 100%; }
+    .bk-card-wrap { order: 1; width: 100%; max-width: 390px; margin: 56px auto 12px; }
     .bkids-logo-mob {
       display: block;
       position: absolute;
       left: 50%;
-      top: -62px;
+      top: -70px;
       transform: translateX(-50%);
-      z-index: 7;
-      height: 108px;
+      z-index: 8;
+      height: 110px;
       width: auto;
       margin: 0;
-      filter: drop-shadow(0 10px 18px rgba(105, 58, 0, 0.26));
+      filter: drop-shadow(0 10px 18px rgba(90, 42, 6, 0.24));
     }
-    .bk-photo-card {
-      width: 100%;
-      aspect-ratio: 4 / 3.05;
-      border-radius: 24px;
-      border: 4px solid #FFFFFF;
-      box-shadow: 0 18px 40px rgba(126, 86, 12, 0.22), 0 4px 10px rgba(126, 86, 12, 0.12);
-    }
-    .pack-bg {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 62%;
-      mask-image: none;
-      -webkit-mask-image: none;
-    }
+    .bk-sticker-scene { padding: 12px 6px; }
+    .bk-deco-leaf-tr { width: 104px; top: -8px; right: -8px; }
+    .bk-deco-leaf-bl { width: 108px; bottom: -2px; left: -12px; }
+    .bk-sticker-pill { top: 24px; left: -4px; padding: 8px 14px; font-size: 12.5px; border-width: 3px; }
+    .bk-sticker-seal { width: 76px; height: 76px; right: -4px; bottom: 8px; font-size: 11px; border-width: 3px; }
+    .bk-sticker-seal svg { width: 28px; height: 8px; }
+    .bk-sparkle-1 { width: 22px; height: 22px; top: 8px; left: 32px; }
+    .bk-sparkle-2 { width: 16px; height: 16px; bottom: 92px; right: 0; }
+    .bk-sparkle-3 { display: none; }
     .pack-copy-side {
       order: 2;
-      position: relative;
-      left: auto;
-      top: auto;
       flex: none;
       width: 100%;
       max-width: 390px;
@@ -1684,12 +1862,10 @@
       margin: 0 auto;
     }
     .pack-copy-side .bkids-logo { display: none; }
-    .bk-badges { justify-content: center; gap: 8px; margin-bottom: 14px; }
-    .bk-badge { font-size: 11.5px; padding: 5px 12px; }
-    .pack-title { font-size: 36px; margin-bottom: 10px; }
-    .pack-desc { font-size: 15.5px; margin: 0 auto 22px; max-width: 290px; }
-    .pack-cta { width: 100%; max-width: 290px; justify-content: center; padding: 14px 24px; }
-    .pack-blend { display: none; }
+    .pack-title { font-size: 38px; margin-bottom: 14px; }
+    .bk-smile-svg { height: 14px; }
+    .pack-desc { font-size: 16px; margin: 0 auto 24px; max-width: 300px; }
+    .bk-cta { width: 100%; max-width: 280px; justify-content: center; padding: 14px 24px; font-size: 15px; }
 
     /* 6. CHIPS KING */
     .ck-1 { height: auto; padding: 54px 22px 46px; }
@@ -1697,7 +1873,7 @@
     .soft-disc { width: 270px; height: 270px; }
     .ck-mascot { width: 292px; }
     .ck-1-brand { text-align: center; max-width: 100%; }
-    .ck-kicker { font-size: 10.5px; margin-bottom: 16px; white-space: normal; }
+    .ck-kicker { font-size: 11.5px; margin-bottom: 16px; white-space: normal; }
     .ck-logo { width: 238px; margin: 0 auto; }
 
     .ck-2 { height: 390px; padding: 36px 24px; }
@@ -1733,7 +1909,7 @@
     /* 7. SABOR+ */
     .act-sabor { height: 430px; padding: 48px 24px 36px; }
     .sabor-inner-frame { inset: 16px; }
-    .act-sabor .kicker { font-size: 10px; margin-bottom: 34px; }
+    .act-sabor .kicker { font-size: 11.5px; margin-bottom: 34px; }
     .sabor-logo { width: 256px; margin-top: 0; margin-bottom: 18px; }
     .sabor-sub { font-size: 54px; }
 
@@ -1741,15 +1917,15 @@
     .act-itdk { height: 450px; padding: 36px 24px 48px; }
     .enso-ring { width: 280px; height: 280px; }
     .enso-ring-2 { width: 314px; height: 314px; }
-    .act-itdk .kicker { font-size: 10px; margin-bottom: 22px; }
+    .act-itdk .kicker { font-size: 11.5px; margin-bottom: 22px; }
     .itdk-logo { width: 238px; }
     .itdk-cat { height: 86px; right: -46px; bottom: -26px; }
-    .dev-whisper { font-size: 10px; padding: 5px 14px; margin-top: 34px; }
+    .dev-whisper { font-size: 11px; padding: 5px 14px; margin-top: 34px; }
 
     /* 9. weRush */
     .act-werush { height: 540px; padding: 44px 20px 62px; }
-    .act-werush .kicker { font-size: 10px; margin-bottom: 18px; }
-    .werush-logo { width: 268px; transform: scaleX(1.07); margin-bottom: 18px; }
+    .act-werush .kicker { font-size: 11.5px; margin-bottom: 18px; }
+    .werush-logo { width: 280px; margin-bottom: 18px; }
     .werush-tagline { font-size: 24px; }
     .werush-birds { width: 142px; left: 10px; bottom: 44px; }
 
@@ -1760,11 +1936,6 @@
     .contact-script { font-size: 42px; }
     .contact-bold { font-size: 56px; }
     .contact-intro { font-size: 16px; max-width: 100%; }
-    .channels-panel { padding: 28px 20px; border-radius: 22px; }
-    .ch-item { padding: 16px 0; }
-    .ch-value { font-size: 19px; }
-    .ch-value[style] { font-size: 16px !important; }
-    .wa-btn { padding: 15px 22px; font-size: 15px; }
 
     .site-footer {
       padding: 28px 20px 36px;
@@ -1776,7 +1947,6 @@
     .footer-placeholders { flex-direction: column; align-items: flex-start; gap: 6px; font-size: 12.5px; }
 
     /* Floating FAB & Video modal on mobile */
-    .wa-fab { right: 16px; bottom: 16px; width: 52px; height: 52px; }
     .video-modal { padding: 12px; }
   }
 

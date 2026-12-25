@@ -3,9 +3,8 @@
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isSubpage = document.body.classList.contains('subpage');
   const topbar = document.getElementById('topbar');
-  const waFab = document.getElementById('wa-fab');
 
-  // 1. Sticky topbar + floating WhatsApp button + subtle parallax (rAF + desktop only)
+  // 1. Sticky topbar + subtle parallax (rAF + desktop only)
   const parallaxEls = Array.from(document.querySelectorAll('.parallax'));
   const isMobileView = () => window.matchMedia('(max-width: 900px)').matches;
   let scrollTicking = false;
@@ -13,7 +12,6 @@
     scrollTicking = false;
     const y = window.scrollY;
     if (topbar) topbar.classList.toggle('scrolled', isSubpage || y > 40);
-    if (waFab) waFab.classList.toggle('visible', isSubpage ? y > 180 : y > 500);
     if (!prefersReduced && !isMobileView()) {
       parallaxEls.forEach((el) => {
         const pRect = el.parentElement.getBoundingClientRect();
@@ -209,7 +207,7 @@
   }
 })();
 
-// 7. Formulário de contato -> contato@souleal.com (via FormSubmit)
+// 9. Formulário de contato -> contato@souleal.com (via FormSubmit)
 (() => {
   const form = document.getElementById('contact-form');
   if (!form) return;
