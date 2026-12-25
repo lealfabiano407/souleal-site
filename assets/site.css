@@ -1579,6 +1579,7 @@
     .brand-logo { height: 62px; }
     .topbar.scrolled .brand-logo { height: 46px; }
 
+    .about-scene { height: clamp(780px, 52vw, 960px); }
     .about-content {
       width: 50%;
       padding: 74px 48px 74px max(84px, calc((100% - 1340px) / 2 + 40px));
