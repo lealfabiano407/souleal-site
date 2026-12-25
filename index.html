@@ -33,7 +33,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bilbo+Swash+Caps&family=Exo+2:wght@600;800&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Kaushan+Script&family=Montserrat:ital,wght@0,900;1,700&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="/assets/hero-poster-mobile-v4.webp" type="image/webp" media="(max-width: 900px)" fetchpriority="high">
 <link rel="preload" as="image" href="/assets/hero-poster-4k.webp" type="image/webp" media="(min-width: 901px)" fetchpriority="high">
-<link rel="stylesheet" href="/assets/site.css?v=49">
+<link rel="stylesheet" href="/assets/site.css?v=50">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -185,20 +185,31 @@
 
         <svg class="journey-arc" viewBox="0 0 1240 460" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <defs>
-            <linearGradient id="silkGoldA" x1="452" y1="148" x2="816" y2="366" gradientUnits="userSpaceOnUse">
+            <linearGradient id="silkGoldAura" x1="460" y1="143" x2="786" y2="368" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFD84D" stop-opacity="0"/>
+              <stop offset="16%" stop-color="#FFD84D" stop-opacity="0.34"/>
+              <stop offset="50%" stop-color="#FFF2B2" stop-opacity="0.46"/>
+              <stop offset="84%" stop-color="#FFD84D" stop-opacity="0.34"/>
+              <stop offset="100%" stop-color="#FFD84D" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="silkGoldCore" x1="460" y1="143" x2="786" y2="368" gradientUnits="userSpaceOnUse">
               <stop offset="0%" stop-color="#FFE678" stop-opacity="0"/>
-              <stop offset="14%" stop-color="#FFE678" stop-opacity="0.88"/>
-              <stop offset="50%" stop-color="#FFF5BD" stop-opacity="0.96"/>
-              <stop offset="86%" stop-color="#FFE678" stop-opacity="0.88"/>
+              <stop offset="12%" stop-color="#FFD84D" stop-opacity="0.92"/>
+              <stop offset="50%" stop-color="#FFF9D6" stop-opacity="1"/>
+              <stop offset="88%" stop-color="#FFD84D" stop-opacity="0.92"/>
               <stop offset="100%" stop-color="#FFE678" stop-opacity="0"/>
             </linearGradient>
-            <filter id="softGoldGlow" x="-10%" y="-20%" width="120%" height="140%">
-              <feGaussianBlur stdDeviation="1.4" result="blur"/>
-              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            <filter id="silkAuraBlur" x="-15%" y="-25%" width="130%" height="150%">
+              <feGaussianBlur stdDeviation="2.6"/>
+            </filter>
+            <filter id="silkCoreGlow" x="-15%" y="-25%" width="130%" height="150%">
+              <feGaussianBlur stdDeviation="0.9" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
             </filter>
           </defs>
-          <path class="journey-arc-path journey-arc-desk" d="M 452 150 C 566 138, 676 362, 816 362" stroke="url(#silkGoldA)" stroke-width="2" stroke-linecap="round" fill="none" filter="url(#softGoldGlow)"/>
-          <path class="journey-arc-path journey-arc-mob" d="M 430 176 C 535 194, 705 330, 818 352" stroke="url(#silkGoldA)" stroke-width="2" stroke-linecap="round" fill="none" filter="url(#softGoldGlow)"/>
+          <path class="journey-arc-path journey-arc-desk" d="M 460 143 C 615 144, 670 364, 786 368" stroke="url(#silkGoldAura)" stroke-width="5.2" stroke-linecap="round" fill="none" filter="url(#silkAuraBlur)"/>
+          <path class="journey-arc-path journey-arc-desk" d="M 460 143 C 615 144, 670 364, 786 368" stroke="url(#silkGoldCore)" stroke-width="2.1" stroke-linecap="round" fill="none" filter="url(#silkCoreGlow)"/>
+          <path class="journey-arc-path journey-arc-mob" d="M 430 176 C 535 194, 705 330, 818 352" stroke="url(#silkGoldCore)" stroke-width="2" stroke-linecap="round" fill="none" filter="url(#silkCoreGlow)"/>
         </svg>
 
         <span class="journey-para">para</span>

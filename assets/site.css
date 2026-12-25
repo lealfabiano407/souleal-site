@@ -111,7 +111,7 @@
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
   }
   .brand-logo {
-    height: 54px;
+    height: 58px;
     width: auto;
     filter: drop-shadow(0 4px 14px rgba(4, 18, 11, 0.65));
     transition: transform 0.25s ease, height 0.3s ease, filter 0.3s ease;
@@ -377,7 +377,7 @@
     position: absolute;
     top: 0;
     right: 0;
-    width: 52%;
+    width: 53.6%;
     height: 100%;
     overflow: hidden;
     z-index: 1;
@@ -386,13 +386,13 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center 74%;
-    transform: scale(1.06);
+    object-position: center 80%;
+    transform: scale(1);
     transform-origin: center 72%;
     filter: contrast(1.05) saturate(1.08);
     transition: transform 0.6s ease;
   }
-  .about-scene:hover .about-photo { transform: scale(1.09); }
+  .about-scene:hover .about-photo { transform: scale(1.02); }
   /* Fusão suave nas bordas superior, inferior e esquerda para integrar naturalmente com Hero e Variedades! */
   .about-photo-fade {
     position: absolute;
@@ -408,9 +408,9 @@
   .about-content {
     position: relative;
     z-index: 5;
-    width: 55%;
+    width: 50%;
     height: 100%;
-    padding: 74px 48px 74px 84px;
+    padding: 74px 42px 74px 72px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -443,11 +443,11 @@
   }
   .about-brush { width: 100%; height: 7px; background: #F4BE22; border-radius: 999px; margin-top: 12px; display: block; }
   .about-copy {
-    font-size: 21px;
+    font-size: 20.5px;
     font-weight: 500;
     line-height: 1.66;
     color: #2E3F38;
-    max-width: 530px;
+    max-width: 595px;
     margin-bottom: 38px;
   }
   .about-origin {
@@ -1576,16 +1576,16 @@
   @media (min-width: 1400px) {
     .hero { height: clamp(860px, 100vh, 1040px); }
     .topbar { padding: 0 max(60px, calc((100% - 1340px) / 2 + 40px)); }
-    .brand-logo { height: 58px; }
+    .brand-logo { height: 62px; }
     .topbar.scrolled .brand-logo { height: 46px; }
 
     .about-content {
       width: 50%;
       padding: 74px 48px 74px max(84px, calc((100% - 1340px) / 2 + 40px));
     }
-    .about-photo-wrap { width: 52%; }
-    .about-photo { object-position: center 72%; transform: scale(1.03); }
-    .about-scene:hover .about-photo { transform: scale(1.06); }
+    .about-photo-wrap { width: 53.6%; }
+    .about-photo { object-position: center 80%; transform: scale(1); }
+    .about-scene:hover .about-photo { transform: scale(1.02); }
 
     .ck-3-photo-band {
       background: #E9EAEB;
@@ -1674,7 +1674,7 @@
     /* Topbar compacta com botão de menu + WhatsApp */
     .topbar { height: 66px; padding: 0 18px; }
     .topbar.scrolled { height: 60px; }
-    .brand-logo { height: 36px; }
+    .brand-logo { height: 38px; }
     .topbar.scrolled .brand-logo { height: 32px; }
     .nav { display: none; }
     .nav-cta { padding: 8px 14px; font-size: 13px; gap: 6px; }
