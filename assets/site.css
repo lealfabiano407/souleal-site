@@ -198,9 +198,10 @@
     inset: 0;
     width: 100%;
     height: 100%;
-    z-index: 2;
+    z-index: 4;
     overflow: visible;
   }
+  .journey-arc-mob { display: none; }
   .journey-arc-path {
     stroke-dasharray: 620;
     stroke-dashoffset: 0;
@@ -933,16 +934,16 @@
     position: relative;
     z-index: 4;
     width: 100%;
-    max-width: 1220px;
+    max-width: 1400px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 56px;
+    gap: 24px;
   }
   .pack-copy-side {
     position: relative;
-    flex: 0 0 430px;
-    max-width: 430px;
+    flex: 0 0 370px;
+    max-width: 370px;
     z-index: 7;
     color: #421E05;
   }
@@ -1029,15 +1030,15 @@
   .bk-card-wrap {
     position: relative;
     flex: 1;
-    max-width: 650px;
+    max-width: 930px;
     display: flex;
     justify-content: center;
   }
   .bk-sticker-scene {
     position: relative;
     width: 100%;
-    max-width: 610px;
-    padding: 20px 10px;
+    max-width: 900px;
+    padding: 16px 8px;
   }
   .bk-wavy-frame {
     position: relative;
@@ -1059,15 +1060,15 @@
     filter: saturate(1.08) contrast(1.04) drop-shadow(0 10px 18px rgba(42, 68, 12, 0.22));
   }
   .bk-deco-leaf-tr {
-    width: 185px;
-    top: -12px;
-    right: -18px;
-    transform: rotate(36deg) scaleX(-1);
+    width: 200px;
+    top: 3%;
+    right: 3%;
+    transform: rotate(34deg) scaleX(-1);
   }
   .bk-deco-leaf-bl {
-    width: 195px;
-    bottom: -4px;
-    left: -24px;
+    width: 205px;
+    bottom: 2%;
+    left: 3%;
     transform: rotate(-142deg);
   }
 
@@ -1080,8 +1081,8 @@
   /* Selos táteis na borda da moldura */
   .bk-sticker-pill {
     position: absolute;
-    top: 66px;
-    left: -18px;
+    top: 12%;
+    left: 5%;
     z-index: 6;
     padding: 12px 22px;
     border-radius: 999px;
@@ -1098,8 +1099,8 @@
   }
   .bk-sticker-seal {
     position: absolute;
-    right: -12px;
-    bottom: 24px;
+    right: 5%;
+    bottom: 9%;
     z-index: 6;
     width: 108px;
     height: 108px;
@@ -1588,7 +1589,7 @@
     .slogan-right { right: max(34px, calc((100% - 1340px) / 2 + 34px)); }
 
     .bk-stage { max-width: 1420px; gap: 56px; }
-    .bk-card-wrap { max-width: 880px; }
+    .bk-card-wrap { max-width: 930px; }
 
     .ck-3-caption-band {
       padding: 62px max(58px, calc((100% - 1340px) / 2 + 40px)) 104px;
@@ -1675,7 +1676,9 @@
     .journey-origin { left: 0; top: 4%; bottom: auto; }
     .journey-da { font-size: 40px; margin-bottom: -2px; margin-left: 18.5%; }
     .journey-raiz { font-size: clamp(68px, 20vw, 88px); }
-    .journey-arc { inset: 0; width: 100%; height: 100%; opacity: 0.9; transform: translate(5%, -2%); }
+    .journey-arc { inset: 0; width: 100%; height: 100%; z-index: 2; opacity: 0.9; transform: translate(5%, -2%); }
+    .journey-arc-desk { display: none; }
+    .journey-arc-mob { display: block; }
     .journey-para { font-size: clamp(58px, 16vw, 76px); top: 49%; }
     .journey-dest { right: 0; bottom: 8%; top: auto; align-items: flex-start; }
     .journey-sua { font-size: 40px; margin-bottom: -2px; margin-left: 42%; }
@@ -1893,8 +1896,8 @@
     .bk-sticker-scene { padding: 12px 6px; }
     .bk-deco-leaf-tr { width: 104px; top: -8px; right: -8px; }
     .bk-deco-leaf-bl { width: 108px; bottom: -2px; left: -12px; }
-    .bk-sticker-pill { top: 24px; left: -4px; padding: 8px 14px; font-size: 12.5px; border-width: 3px; }
-    .bk-sticker-seal { width: 76px; height: 76px; right: -4px; bottom: 8px; font-size: 11px; border-width: 3px; }
+    .bk-sticker-pill { top: 8%; left: 3%; padding: 8px 14px; font-size: 12.5px; border-width: 3px; }
+    .bk-sticker-seal { width: 76px; height: 76px; right: 3%; bottom: 4%; font-size: 11px; border-width: 3px; }
     .bk-sticker-seal svg { width: 28px; height: 8px; }
     .bk-sparkle-1 { width: 22px; height: 22px; top: 8px; left: 32px; }
     .bk-sparkle-2 { width: 16px; height: 16px; bottom: 92px; right: 0; }
@@ -2167,27 +2170,27 @@
   .cf-ico { flex: 0 0 40px; height: 40px; border-radius: 50%; background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.32); display: grid; place-items: center; color: #FFD43B; }
   .cf-ico svg { width: 19px; height: 19px; }
   .cf-quick small { display: block; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #FFD43B; font-weight: 700; margin-bottom: 1px; }
-  .cf-panel { position: relative; background: linear-gradient(160deg, rgba(255, 255, 255, 0.20) 0%, rgba(12, 52, 88, 0.34) 100%); border: 1px solid rgba(255, 255, 255, 0.36); border-radius: 28px; padding: 38px 38px 32px; backdrop-filter: blur(12px); box-shadow: 0 22px 50px rgba(8, 36, 64, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.28); }
-  .cf-panel::before { content: ""; position: absolute; left: 38px; top: 0; width: 64px; height: 4px; border-radius: 0 0 6px 6px; background: #FFD43B; }
-  .cf-title { font-family: 'Anton', system-ui, sans-serif; font-weight: 400; font-size: 30px; letter-spacing: 0.03em; text-transform: uppercase; color: #FFFDF7; line-height: 1.05; margin: 0; }
-  .cf-sub { font-size: 15px; color: rgba(242, 249, 255, 0.9); margin: 8px 0 24px; }
+  .cf-panel { position: relative; background: linear-gradient(155deg, rgba(255, 255, 255, 0.14) 0%, rgba(10, 40, 68, 0.30) 100%); border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 26px; padding: 40px 38px 34px; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: 0 24px 56px rgba(4, 22, 42, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.28); }
+  .cf-panel::before { content: ""; position: absolute; left: 38px; top: 0; width: 52px; height: 3.5px; border-radius: 0 0 4px 4px; background: #FFD43B; }
+  .cf-title { font-family: 'Anton', system-ui, sans-serif; font-weight: 400; font-size: 33px; letter-spacing: 0.03em; text-transform: uppercase; color: #FFFDF7; line-height: 1.04; margin: 0; }
+  .cf-sub { font-size: 14.5px; color: rgba(235, 246, 255, 0.84); margin: 10px 0 26px; line-height: 1.5; }
   .cf-field { display: block; margin-bottom: 16px; }
-  .cf-field > span { display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #FFD43B; margin-bottom: 7px; }
-  .cf-field input, .cf-field textarea { width: 100%; font: inherit; font-size: 16px; color: #0E385A; background: rgba(255, 255, 255, 0.96); border: 2px solid transparent; border-radius: 14px; padding: 14px 16px; outline: none; box-shadow: 0 4px 14px rgba(8, 36, 64, 0.14); transition: border-color 0.2s ease; }
+  .cf-field > span { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #FFD43B; margin-bottom: 7px; }
+  .cf-field input, .cf-field textarea { width: 100%; font: inherit; font-size: 15.5px; color: #FFFDF7; background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.26); border-radius: 14px; padding: 14px 16px; outline: none; box-shadow: inset 0 1px 2px rgba(4, 20, 38, 0.14); transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease; }
   .cf-field textarea { min-height: 112px; resize: vertical; }
-  .cf-field input::placeholder, .cf-field textarea::placeholder { color: #7C93A8; }
-  .cf-field input:focus, .cf-field textarea:focus { border-color: #FFD43B; }
+  .cf-field input::placeholder, .cf-field textarea::placeholder { color: rgba(226, 240, 252, 0.64); }
+  .cf-field input:focus, .cf-field textarea:focus { background: rgba(255, 255, 255, 0.18); border-color: #FFD43B; box-shadow: 0 0 0 3px rgba(255, 212, 59, 0.18); }
   .cf-field .cf-invalid { border-color: #FF8A7A; }
   .cf-honey { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-  .cf-btn { margin-top: 6px; width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 17px 28px; border: 0; border-radius: 999px; background: #FFD43B; color: #0E385A; font: inherit; font-size: 16px; font-weight: 800; cursor: pointer; box-shadow: 0 10px 24px rgba(8, 36, 64, 0.28); transition: background-color 0.2s ease, transform 0.2s ease; }
-  .cf-btn:hover { background: #FFE066; transform: translateY(-2px); }
+  .cf-btn { margin-top: 8px; width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 16px 28px; border: 0; border-radius: 999px; background: linear-gradient(180deg, #FFE066 0%, #F4BE22 100%); color: #0D3252; font: inherit; font-size: 15.5px; font-weight: 800; cursor: pointer; box-shadow: 0 12px 26px rgba(4, 22, 42, 0.30); transition: filter 0.2s ease, transform 0.2s ease; }
+  .cf-btn:hover { filter: brightness(1.05); transform: translateY(-2px); }
   .cf-btn:disabled { opacity: 0.7; cursor: wait; transform: none; }
   .cf-status { min-height: 0; margin-top: 12px; text-align: center; font-size: 14.5px; font-weight: 600; color: #FFFDF7; }
   .cf-status:empty { display: none; }
   .cf-status.ok { color: #B9F5C8; }
   .cf-status.err { color: #FFC9C0; }
   .cf-status a { color: #FFD43B; text-decoration: underline; }
-  .cf-note { margin-top: 14px; text-align: center; font-size: 13px; color: rgba(242, 249, 255, 0.85); }
+  .cf-note { margin-top: 16px; text-align: center; font-size: 12.5px; color: rgba(226, 240, 252, 0.78); }
   .contact-grid > * { min-width: 0; }
   @media (max-width: 900px) {
     .contact-grid { grid-template-columns: minmax(0, 1fr); }
